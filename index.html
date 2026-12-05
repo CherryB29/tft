@@ -112,8 +112,8 @@ function draw(u){const c=TC[u.team],r=u.r;
 u.el.innerHTML=`<ellipse class="sd" cy="${r*.9}" rx="${r*.95}" ry="${r*.32}" fill="#000" opacity=".35"/><g class="bd">${shp(u.type,r,c,'rgba(255,255,255,.88)')}<circle cy="${-r*.5}" r="${r*.13}" fill="#fff" opacity=".85"/><circle class="sh" r="${r+3}" fill="#94a3b8" fill-opacity=".14" stroke="#cbd5e1" stroke-width="1.4" opacity="0"/><circle class="st" r="${r}" opacity="0"/></g><g class="ob"></g>`+u.buffs.map((b,i)=>`<circle cx="${(i-(u.buffs.length-1)/2)*7}" cy="${r+8}" r="2.4" fill="${BF[b][1]}"/>`).join('');
 u.E={};['sh','st','bd','ob','sd'].forEach(k=>u.E[k]=u.el.querySelector('.'+k));
 if(u.type=='orbit')u.E.ob.innerHTML=[0,1,2].map(()=>`<circle r="3.6" fill="${c}" stroke="#fff" stroke-width="1.2"/>`).join('');
-u.hb=ce('g',{});u.hb.innerHTML=`<rect x="-16" y="-1" width="32" height="8" rx="3" fill="#05070b" fill-opacity=".88" stroke="#fff" stroke-opacity=".5"/><rect x="-14.5" y=".5" width="4" height="5" rx="1.5" fill="${c}"/><rect class="hp" x="-9.5" y="1.5" width="24" height="3" rx="1.5" fill="#4ade80"/><rect class="sb" x="-9.5" y="-3.5" width="24" height="1.8" rx=".9" fill="#cbd5e1"/>`;$hl.appendChild(u.hb);
-u.hbf=u.hb.querySelector('.hp');u.hbs=u.hb.querySelector('.sb')}
+u.hb=ce('g',{});u.hb.innerHTML=`<rect x="-12" width="24" height="4" rx="2" fill="#05070b" fill-opacity=".7"/><rect class="hp" x="-12" width="24" height="4" rx="2" fill="#e8ecf4"/>`;$hl.appendChild(u.hb);
+u.hbf=u.hb.querySelector('.hp')}
 function mk(b){const d=D[b.type],g=[...new Set([...(b.buffs||[]),...(d.inh||[])])],gi=g.includes('giant'),sc=(b.sc||1)*d.sz*(gi?1.5:1);
 const u={...b,buffs:g,id:++uid,d,r:11*sc,max:d.hp*(b.hpm||1)*(gi?1.8:1),dmg:d.dmg*(gi?1.3:1),cd:Math.random()*.5,sk:b.type=='bomb'?0:d.skcd*(.4+Math.random()*.5),dir:b.team%2?-1:1,burn:0,pois:0,slow:0,guard:0,sh:g.includes('shield')?50:0,dash:0,flash:0,sq:0,kx:0,ky:0,lx:0,ly:0,lg:0,gt:0,stun:0,sti:0,th:0,od:0,spin:0,ttT:0,z:0,rsk:0,pre:null,hop:null,bounce:0,slam:0,t0:clk,dead:false};
 u.hp=u.max;u.el=document.createElementNS(NS,'g');draw(u);$ul.appendChild(u.el);vis(u);return u}
@@ -123,8 +123,8 @@ const sx=(1+u.sq*.6)*br*sb*zs,sy=(1-u.sq*.5)*br*sb*zs+(u.moving?.07*Math.sin(clk
 u.el.setAttribute('transform',`translate(${(u.x+u.lx).toFixed(1)},${(u.y+u.ly).toFixed(1)})`);
 u.E.bd.setAttribute('transform',`translate(0,${(-u.z).toFixed(1)}) rotate(${tl.toFixed(1)}) scale(${sx.toFixed(3)},${sy.toFixed(3)})`);
 const sc=Math.max(.45,1-u.z/70),cy=u.r*.9;u.E.sd.setAttribute('transform',`translate(0,${cy}) scale(${sc.toFixed(2)}) translate(0,${-cy})`);u.E.sd.setAttribute('opacity',Math.max(.12,.35-u.z/160).toFixed(2));
-u.hb.setAttribute('transform',`translate(${u.x.toFixed(1)},${(u.y-u.r-15-u.z*.6).toFixed(1)})`);
-const hr=Math.max(0,Math.min(1,u.hp/u.max));u.hbf.setAttribute('width',(24*hr).toFixed(1));u.hbf.setAttribute('fill',hr>.5?'#4ade80':hr>.25?'#facc15':'#f87171');u.hbs.setAttribute('width',(24*Math.min(1,u.sh/50)*(u.sh>0?1:0)).toFixed(1));
+u.hb.setAttribute('transform',`translate(${u.x.toFixed(1)},${(u.y-u.r-11-u.z*.6).toFixed(1)})`);
+const hr=Math.max(0,Math.min(1,u.hp/u.max));u.hbf.setAttribute('width',(24*hr).toFixed(1));u.hbf.setAttribute('fill',hr>.3?'#e8ecf4':'#f87171');
 u.E.sh.setAttribute('opacity',u.sh>0||u.guard>0?1:0);
 const s=u.flash>0?['#fff',.8]:u.stun>0?['#fff',.4]:u.burn>0?['#ff7a1a',.4]:u.pois>0?['#6fd13a',.4]:u.slow>0?['#8fdcff',.45]:['#000',0];u.E.st.setAttribute('fill',s[0]);u.E.st.setAttribute('opacity',s[1]);
 if(u.type=='orbit')[...u.E.ob.children].forEach((c,i)=>{const p=orb(u,i);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1))})}
