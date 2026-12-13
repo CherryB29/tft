@@ -1024,7 +1024,7 @@ const D = {
   meteor: { n: "운석", hp: 48, spd: 30, dmg: 3, range: 90, acd: 1.5, sz: 1.05, skcd: 9, acc: 6, ai: ["cluster", "kite", 130, 210], g: { h: 3, w: 3, f: 0.05 }, desc: "하늘에서 운석 셋을 떨어뜨려 서로 다른 적을 폭격해요" },
   frost: { n: "서리", hp: 65, spd: 32, dmg: 3, range: 80, acd: 1.4, sz: 1, skcd: 6, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 2.5, w: 3, f: 0.05 }, desc: "바닥을 얼려 서리 지대를 만들어요. 안의 적은 느려지고 피해를 입어요" },
   siren: { n: "매혹", hp: 60, spd: 34, dmg: 4, range: 90, acd: 1.4, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 100, 170], g: { h: 3, w: 3, f: 0.05 }, desc: "하트를 날려 적을 매혹해요. 매혹된 적은 공격하지 못하고 자신에게 걸어와요" },
-  launch: { n: "에어본", hp: 100, spd: 40, dmg: 8, range: 6, acd: 0.9, sz: 1.05, skcd: 6.5, acc: 7, ai: ["near", "rush"], g: { w: 5, q: 0.08, f: 0.05 }, desc: "어퍼컷으로 주변 적을 공중에 띄워요. 떠 있는 적은 행동할 수 없고, 착지하면 피해를 입어요" },
+  launch: { n: "에어본", hp: 115, spd: 40, dmg: 9, range: 6, acd: 0.9, sz: 1.05, skcd: 5.2, acc: 7, ai: ["near", "rush"], g: { w: 5, q: 0.08, f: 0.05 }, desc: "어퍼컷으로 주변 적을 공중에 띄워요. 떠 있는 적은 행동할 수 없고, 착지하면 피해를 입어요" },
   shroom: { n: "혼란", hp: 70, spd: 30, dmg: 3, range: 80, acd: 1.4, sz: 1.05, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 2.5, w: 3, f: 0.05 }, desc: "포자 폭탄을 던져요. 혼란에 빠진 적은 엉뚱한 곳으로 움직이고 아무에게나 공격과 스킬을 써요" },
   wraith: { n: "공포", hp: 58, spd: 38, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { h: 3.5, w: 4, f: 0.06 }, desc: "비명을 질러 주변 적을 공포에 빠뜨려요. 겁먹은 적은 공격하지 못하고 도망쳐요" },
   vine: { n: "속박", hp: 72, spd: 30, dmg: 5, range: 90, acd: 1.4, sz: 1, skcd: 6.5, acc: 6, ai: ["near", "kite", 90, 150], g: { w: 3, f: 0.05, h: 1 }, desc: "덩굴을 던져 적을 속박해요. 속박된 적은 움직이거나 돌진 스킬을 쓸 수 없어요" },
@@ -1091,8 +1091,8 @@ function artP(t, c, r = 11) {
   const k = sh(c, -0.5), l = sh(c, 0.45), m = sh(c, -0.22), o = `stroke="${k}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
   const f = (tag, a, fill = c) => `<${tag} ${a} fill="${fill}" ${o}/><${tag} ${a} fill="url(#shd)" stroke="none"/>`, W2 = `stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
   const A = {
-    dash: () => `<path d="M-9 7l-6 6h8zM9 7l6 6h-8z" fill="${k}"/>` + f("circle", 'r="11"') + `<path d="M-5.5 -1L0 -6.5L5.5 -1M-5.5 5.5L0 0L5.5 5.5" ${W2}/>`,
-    blink: () => `<path d="M-5 10l-2 5M5 10l2 5" stroke="${k}" stroke-width="2.4" stroke-linecap="round"/>` + f("path", 'd="M0 -14L12 10H-12Z"') + `<path d="M0 -3L4.5 5.5H-4.5Z" fill="#fff"/>`,
+    dash: () => `<path d="M-3.500 13Q0 23 3.500 13Z" fill="#ffd27a"/><path d="M-6 5L-15 14L-4.500 11ZM6 5L15 14L4.500 11Z" fill="${k}"/>` + f("path", 'd="M0 -16C6.500 -10 9.500 -2 9.500 6C9.500 11 5 14 0 14C-5 14 -9.500 11 -9.500 6C-9.500 -2 -6.500 -10 0 -16Z"') + `<path d="M0 -16C3 -13 4.800 -10.500 5.300 -7.500L-5.300 -7.500C-4.800 -10.500 -3 -13 0 -16Z" fill="${l}" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/><rect x="-1.900" y="-4" width="3.800" height="14" rx="1.900" fill="#fff" opacity=".92"/>`,
+    blink: () => f("path", 'd="M0 -15Q2.200 -2.200 15 0Q2.200 2.200 0 15Q-2.200 2.200 -15 0Q-2.200 -2.200 0 -15Z"') + `<circle r="3.600" fill="#fff"/><circle cx="9.500" cy="-9.500" r="1.800" fill="#fff" opacity=".9"/><circle cx="-9.500" cy="9.500" r="1.300" fill="#fff" opacity=".8"/>`,
     tank: () => f("rect", 'x="-11" y="-11" width="22" height="22" rx="4"') + `<rect x="-11" y="-11" width="22" height="6.5" rx="3" fill="#fff" opacity=".92"/><rect x="-6" y="-1" width="12" height="9" rx="2" fill="${k}" opacity=".45"/>`,
     snipe: () => [f("circle", 'r="8.5"') + `<circle r="3" fill="${k}" opacity=".5"/>`, `<rect x="-1.8" y="-27" width="3.6" height="23" rx="1" fill="${k}" ${o}/><rect x="-3.2" y="-29" width="6.4" height="4.5" rx="1" fill="#fff" stroke="${k}" stroke-width=".9"/><rect x="-3.2" y="-6" width="6.4" height="12" rx="2.4" fill="${c}" ${o}/><circle cy="-1" r="1.9" fill="#fff"/>`],
     heal: () => f("path", 'd="M-4.5 -11.5h9v7h7v9h-7v7h-9v-7h-7v-9h7z"') + `<circle r="2.6" fill="#fff"/>`,
@@ -1122,11 +1122,11 @@ function artP(t, c, r = 11) {
     meteor: () => `<path d="M-5 -10Q0 -23 5 -10Z" fill="#ffb347"/>` + f("polygon", `points="${poly(7, 12.5, -90, 0.85)}"`) + `<circle cx="-3" cy="-2" r="2.6" fill="${k}" opacity=".5"/><circle cx="4" cy="4" r="1.8" fill="${k}" opacity=".5"/>`,
     frost: () => f("polygon", `points="${poly(6, 12.5, 0)}"`) + `<path d="M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3" ${W2}/>`,
     siren: () => f("path", 'd="M0 13C-17 2 -14 -11 -6.5 -11C-3 -11 0 -8.5 0 -5C0 -8.5 3 -11 6.5 -11C14 -11 17 2 0 13Z"') + `<path d="M-8 -6.500Q-9.500 -3 -7 -1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
-    launch: () => f("path", 'd="M0 -15L14 -1V12H-14V-1Z"') + `<path d="M-6 3L0 -3L6 3M-6 9L0 3L6 9" ${W2}/>`,
+    launch: () => `<path d="M-13 12Q-17 2 -12.500 -8Q-13.500 2 -10 11Z" fill="#fff" opacity=".8"/><path d="M13 12Q17 2 12.500 -8Q13.500 2 10 11Z" fill="#fff" opacity=".8"/><rect x="-8" y="5" width="16" height="9" rx="2.500" fill="${k}"/><path d="M-8 9.500H8" stroke="#fff" stroke-width="1.400" opacity=".7"/>` + f("rect", 'x="-11" y="-13" width="22" height="20" rx="7.500"') + `<path d="M-5.500 -12.500V-2M0 -13V-2M5.500 -12.500V-2" stroke="${k}" stroke-width="1.300" stroke-linecap="round" opacity=".5"/>` + f("rect", 'x="-9.500" y="-1.500" width="15" height="6.500" rx="3.200"', l) + `<path d="M-6 -11Q-3 -12.500 0 -12.500" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".85"/>`,
     shroom: () => `<rect x="-4.200" y="0" width="8.400" height="12" rx="3" fill="#f3e9ff" stroke="${k}" stroke-width="1.200"/>` + f("path", 'd="M-13 1C-13 -14 13 -14 13 1Z"') + `<circle cx="-5" cy="-5" r="2.400" fill="#fff" opacity=".9"/><circle cx="4.500" cy="-7" r="1.800" fill="#fff" opacity=".9"/><circle cx="6" cy="-1.500" r="1.400" fill="#fff" opacity=".9"/>`,
     wraith: () => f("path", 'd="M-11 12V-2C-11 -15 11 -15 11 -2V12L7 8.500L3.500 12L0 8.500L-3.500 12L-7 8.500Z"') + `<ellipse cx="-4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/><ellipse cx="4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/><ellipse cy="4" rx="2" ry="2.600" fill="#1b1030"/>`,
-    vine: () => [0, 90, 180, 270].map((a) => `<path transform="rotate(${a})" d="M0 -6C4 -10 8 -12 10 -17" fill="none" stroke="${m}" stroke-width="2.800" stroke-linecap="round"/><circle transform="rotate(${a})" cx="10" cy="-17.500" r="1.800" fill="#fff"/>`).join("") + f("circle", 'r="8.500"') + `<circle r="3.200" fill="#fff"/><circle r="1.400" fill="${k}"/>`,
-    mute: () => f("path", 'd="M0 -13L12 0L0 13L-12 0Z"') + `<path d="M-7 0Q0 -6.500 7 0Q0 6.500 -7 0Z" fill="#fff"/><circle r="2.600" fill="${k}"/><path d="M-9 9L9 -9" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>`,
+    vine: () => [-58, 0, 58].map((a) => `<path transform="rotate(${a})" d="M0 -5C-4.500 -10 -4 -16 0 -20C4 -16 4.500 -10 0 -5Z" fill="${m}" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/>`).join("") + f("circle", 'r="9.500"') + `<circle r="4.600" fill="#fff" opacity=".92"/><circle r="2.200" fill="${k}"/>`,
+    mute: () => f("circle", 'r="11"') + `<path d="M-6.500 -2.600H-3.500L1.800 -6.800V6.800L-3.500 2.600H-6.500Z" fill="#fff"/><path d="M-7.500 8.500L7.500 -8.500" stroke="${k}" stroke-width="4.800" stroke-linecap="round"/><path d="M-7.500 8.500L7.500 -8.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>`,
     cloud: () => f("circle", 'cx="-6" cy="3" r="7"') + f("circle", 'cx="6" cy="3" r="7"') + f("circle", 'cy="-3" r="8"') + `<circle cx="-3" cy="0" r="1.7" fill="#fff"/><circle cx="3" cy="0" r="1.7" fill="#fff"/>`,
     sanct: () => `<ellipse cy="-14" rx="6" ry="2" fill="none" stroke="#ffe58f" stroke-width="2"/>` + f("circle", 'r="11"') + `<circle r="5.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="1.6" fill="#fff"/>`,
     swap: () => f("circle", 'r="11.5"') + `<path d="M-6 -3H5M2 -6l3 3-3 3M6 3H-5M-2 0l-3 3 3 3" ${W2}/>`,
@@ -1145,7 +1145,7 @@ function artP(t, c, r = 11) {
     clock: () => f("circle", 'r="11.5"') + `<circle r="7.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M0 0V-5M0 0L4 2" ${W2}/>`,
     rewind: () => f("circle", 'r="11.5"') + `<path d="M5 -3a6 6 0 1 0 1 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M6 -7v4h-4" ${W2}/>`,
     lava: () => f("circle", 'r="12"') + `<path d="M-6 -4L-1 0L-4 6M3 -6L1 -1L7 3" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round"/>`,
-    boomer: () => f("path", 'd="M-12 8L0 -8L12 8L7 9.5L0 0L-7 9.5Z"'),
+    boomer: () => f("path", 'd="M-13 5C-12 -5 -5 -12 5 -11.500C9.500 -11 12.500 -8.500 13.500 -5L8 -1.500C6 -3.500 3 -4.500 0 -3.500C-4 -2.500 -7.500 0 -8.500 7Z"') + `<circle cx="-9.800" cy="2.800" r="1.700" fill="${k}" opacity=".6"/><path d="M-9 -3C-6 -8 -1 -10 4 -9.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".75"/>`,
     mini: () => f("circle", 'r="10"', m) + `<path d="M-4 -3l4-5 4 5" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/>`
   };
   const v = (A[t] || A.dash)(), w = (x) => `<g transform="scale(${(r / 11).toFixed(3)})">${x}</g>`;
@@ -2400,6 +2400,41 @@ function think() {
     foc[t] = bst;
   }
 }
+// 지능적 타겟 가산점: 곧 잡을 적, 위협적인 적, 제어당한 적, 알 상태 불사조를 우선하고 현재 목표는 유지한다
+function smartBonus(u, o) {
+  let b = 0;
+  if (o.hp <= (u.dmg || 0) * 3) b += 70;
+  b += Math.min(60, (o.d.dmg || 0) / (o.d.acd || 1) * 6);
+  if (o === u.tgt) b += 45;
+  if (o.egg > 0) b += 60;
+  if (o.stun > 0 || o.air > 0 || o.chm > 0 || o.root > 0) b += 25;
+  if (o === foc[u.team] && u.d.ai[0] != "focus") b += 30;
+  return b;
+}
+// 위험지대 회피: 적이 만든 불/용암/독구름/얼음 지대 안에 있으면 벗어난다
+const HAZ = new Set(["fire", "lava", "cloud", "frost"]);
+function zoneAvoid(u, tg, dt) {
+  u.zvt = (u.zvt || 0) - dt;
+  if (u.zvt > 0) return u.zvv || null;
+  u.zvt = 0.12;
+  u.zvv = null;
+  let bx = 0, by = 0, inTg = false;
+  for (const z of ZN) {
+    if (!HAZ.has(z.k) || z.team === u.team) continue;
+    const dx = u.x - z.x, dy = u.y - z.y, q = Math.hypot(dx, dy) || 1;
+    if (q < z.r + u.r * 0.4 + 4) {
+      bx += dx / q * (1.2 - q / (z.r + 14));
+      by += dy / q * (1.2 - q / (z.r + 14));
+      if (tg && Math.hypot(tg.x - z.x, tg.y - z.y) < z.r + tg.r) inTg = true;
+    }
+  }
+  // 체력이 넉넉한 근접 유닛은 목표가 같은 지대 안에 있으면 감수하고 싸운다
+  if ((bx || by) && !(inTg && u.d.range < 30 && u.hp > u.max * 0.6)) {
+    const m = Math.hypot(bx, by) || 1;
+    u.zvv = [bx / m, by / m, 1.25];
+  }
+  return u.zvv;
+}
 function pick(u) {
   const k = u.d.ai[0];
   let best = null, bs = 1e9, any = null, as = 1e9;
@@ -2416,6 +2451,7 @@ function pick(u) {
     else if (k == "back") s = q - (BACK.has(o.type) ? 110 : 0);
     else if (k == "cluster") s = q * 0.35 - (o.dens || 1) * 40;
     else if (k == "focus") s = q - (o === foc[u.team] ? 200 : 0);
+    s -= smartBonus(u, o);
     if (s < bs) {
       bs = s;
       best = o;
@@ -2881,16 +2917,16 @@ const SK = {
   },
   // 에어본: 어퍼컷으로 주변 적을 띄운다 (착지 피해)
   launch(u, t, bd) {
-    if (t && t.team !== u.team && bd < 62) return u.sq = 0.5, pre(u, 0.22, () => {
+    if (t && t.team !== u.team && bd < 70) return u.sq = 0.5, pre(u, 0.22, () => {
       if (u.dead) return;
       u.sq = -0.45;
       dust(u.x, u.y + u.r * 0.7, 6, u.r + 6, 60);
       shake = Math.max(shake, 2.5);
       hstop(0.04);
-      for (const o of enemiesNear(u, 38)) {
-        if (cc(o, "air", 1, u, 12)) {
-          hit(u, o, 5, { nr: 1 });
-          push(o, u, 90);
+      for (const o of enemiesNear(u, 48)) {
+        if (cc(o, "air", 0.72, u, 24)) {
+          hit(u, o, 11, { nr: 1 });
+          push(o, u, 170);
         }
       }
     }, 0, t);
@@ -3534,7 +3570,7 @@ function step(dt) {
       u.air -= dt;
       u.pre = null;
       const k = 1 - Math.max(0, u.air) / u.airT;
-      u.z = 4 * Math.min(1, k) * (1 - Math.min(1, k)) * 52;
+      u.z = 4 * Math.min(1, k) * (1 - Math.min(1, k)) * 44;
       dmp(u, dt);
       if (u.air <= 0) {
         u.air = 0;
@@ -3544,6 +3580,8 @@ function step(dt) {
         dust(u.x, u.y + u.r * 0.7, 10, u.r + 10, 100);
         cracks(u.x, u.y + u.r * 0.6, 22);
         u.abt = 0.2;
+        u.stun = Math.max(u.stun > 0 ? u.stun : 0, 0.5); // 착지 직후 짧은 기절
+        u.sti = Math.max(u.sti || 0, 1.3);
         shake = Math.max(shake, 1.8);
         const src = u.ccs && u.ccs.air;
         if (u.aird > 0) hit(src && !src.dead ? src : null, u, u.aird, { nr: 1 });
@@ -3762,9 +3800,9 @@ function step(dt) {
         if (u.ld <= 0) {
           u.ld = 0.25;
           hit(u, t, 4, { nf: 1, nr: 1 });
-          u.lh = (u.lh || 0) + 6;
-          u.hp = Math.min(u.max, u.hp + 6);
-          u.sts.h += 6;
+          u.lh = (u.lh || 0) + 2.4;
+          u.hp = Math.min(u.max, u.hp + 2.4);
+          u.sts.h += 2.4;
           t.drn = 0.3;
           u.glw = 0.3;
           t.drc = TC[u.team];
@@ -3778,24 +3816,27 @@ function step(dt) {
           wave(u.x, u.y, u.r + 10, TC[u.team], 1.4);
           pt1(u.x + (Math.random() - 0.5) * u.r * 1.4, u.y - u.r * 0.3, 0, -50, sh(TC[u.team], 0.5), 0.7, 2.2);
           pt1(u.x + (Math.random() - 0.5) * u.r * 1.4, u.y - u.r * 0.3, 0, -62, sh(TC[u.team], 0.5), 0.8, 1.8);
-          if (u.lh >= 18) {
+          if (u.lh >= 7) {
             dn(u, "+" + Math.round(u.lh), TC[u.team]);
             u.lh = 0;
           }
         }
       }
     }
-    if (d.dg && u.dgc <= 0) for (const p of P) {
+    if ((d.dg || d.spd > 0 && ty != "sentry") && u.dgc <= 0) for (const p of P) {
       if (p.t === u && p.src.team !== u.team) {
         const q = Math.hypot(p.x - u.x, p.y - u.y);
         if (q < 78 && q > 1) {
-          const sg = Math.random() < 0.5 ? 1 : -1;
-          u.kx += -(u.y - p.y) / q * 560 * sg;
-          u.ky += (u.x - p.x) / q * 560 * sg;
-          u.sq = 0.5;
-          ghost(u, 0.24);
-          dust(u.x, u.y + u.r * 0.8, 3, u.r, 50);
-          u.dgc = 0.9 + Math.random() * 0.5;
+          // 벽에 가까운 쪽은 피하고 트인 쪽으로 비킨다
+          const nx = -(u.y - p.y) / q, ny = (u.x - p.x) / q, sp = d.dg ? 560 : 340;
+          const free = (sg) => Math.min(u.x + nx * sg * 60, W - u.x - nx * sg * 60, u.y + ny * sg * 60, H - u.y - ny * sg * 60);
+          const sg = free(1) >= free(-1) ? 1 : -1;
+          u.kx += nx * sp * sg;
+          u.ky += ny * sp * sg;
+          u.sq = 0.45;
+          ghost(u, 0.22);
+          dust(u.x, u.y + u.r * 0.8, 2, u.r, 40);
+          u.dgc = d.dg ? 0.9 + Math.random() * 0.5 : 2.2 + Math.random() * 1.2;
           break;
         }
       }
@@ -3836,7 +3877,7 @@ function step(dt) {
     }
     sprintAI(u, tg, bd, dt);
     const cs = ccSteer(u, dt);
-    let st = cs || (u.spt > 0 && u.spm == "flee" ? fleeSteer(u) : null) || steer(u, tg, bd, dt, hl, hd);
+    let st = cs || (u.spt > 0 && u.spm == "flee" ? fleeSteer(u) : null) || zoneAvoid(u, tg, dt) || steer(u, tg, bd, dt, hl, hd);
     if (!cs && u.spt > 0) st = [st[0], st[1], st[2] * SPRINT.mult];
     let wx = st[0], wy = st[1];
     const wl = Math.hypot(wx, wy);
