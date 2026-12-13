@@ -988,12 +988,11 @@ const $ = (s) => document.querySelector(s), NS = "http://www.w3.org/2000/svg", R
 
 // ======== 팀 색상 · 이름 · 기본 상수 ========
 const TC = ["#e5484d", "#3e8ef7", "#30a46c", "#f5a524"], TN = ["빨강", "파랑", "초록", "노랑"], SPD = 1.5;
-const W = 560, H = 640, BACK = new Set(["heal", "snipe", "summon", "chain", "mortar", "magnet", "banner", "aegis", "boomer", "hook", "meteor", "sanct", "engi", "volley"]), NOFLEE = new Set(["bomb", "berserk", "phoenix", "mini", "tank", "jelly", "spin"]), GUARD = new Set(["heal", "aegis", "banner", "sanct"]), TOP = { snipe: 2.3, banner: 1.9, mortar: 1.7, bomb: 1.5, phoenix: 1.3, hook: 1.2, leech: 1.3 };
+const W = 560, H = 640, BACK = new Set(["banner", "heal", "snipe", "summon", "chain", "mortar", "magnet", "aegis", "boomer", "hook", "meteor", "engi", "volley"]), NOFLEE = new Set(["bomb", "berserk", "phoenix", "mini", "tank", "jelly", "spin"]), GUARD = new Set(["banner", "heal", "aegis"]), TOP = { banner: 1.9, snipe: 2.3, mortar: 1.7, bomb: 1.5, phoenix: 1.3, hook: 1.2, leech: 1.3 };
 
 // ======== 유닛 데이터 (체력/속도/공격/AI 성향) ========
 const D = {
   dash: { aim: "body", n: "돌진", hp: 85, spd: 42, dmg: 9, range: 6, acd: 0.8, sz: 1, skcd: 4, acc: 8, dg: 1, ai: ["near", "rush"], g: { q: 0.05, f: 0.05 }, desc: "웅크렸다가 적에게 쏜살같이 돌진해 들이받아요" },
-  blink: { fs: 0.6, aim: "body", n: "점프", hp: 55, spd: 50, dmg: 10, range: 6, acd: 0.7, sz: 1, skcd: 6, acc: 10, dg: 1, ai: ["back", "flank"], g: { b: 6, q: 0.1, f: 0.07 }, desc: "공중으로 도약해 뒤쪽의 적에게 내려찍고, 착지 지점 주변을 광역으로 타격해요" },
   tank: { n: "방벽", hp: 220, spd: 28, dmg: 8, range: 6, acd: 1.3, sz: 1.35, skcd: 8.5, acc: 4.5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045, du: 1 }, desc: "도약해 내려찍어 주변을 날려 기절시키고 단단해져요" },
   snipe: { aim: "turret", mz: 28, n: "저격", hp: 45, spd: 36, dmg: 7, range: 140, acd: 1.4, sz: 1, skcd: 8.5, acc: 7, ai: ["focus", "kite", 120, 190], g: { w: 5, f: 0.06, h: 1.5 }, desc: "아군이 노리는 적을 멀리서 쏘고, 다가오면 물러나요" },
   heal: { n: "치유", hp: 65, spd: 44, dmg: 5, range: 80, acd: 1, sz: 1, skcd: 2.6, acc: 7, ai: ["near", "guard"], g: { h: 3.5, w: 3, f: 0.05 }, desc: "다친 아군을 따라다니며 회복시키고 상태이상을 씻어줘요" },
@@ -1012,12 +1011,9 @@ const D = {
   assassin: { fs: 0.3, aim: "body", n: "암살자", hp: 50, spd: 60, dmg: 9, range: 6, acd: 0.55, sz: 0.9, skcd: 9, acc: 11, dg: 1, ai: ["back", "flank"], g: { w: 8, f: 0.1, b: 2 }, desc: "모습을 감추고 뒤를 노려요. 은신 중 첫 공격은 3.2배 피해" },
   mortar: { aim: "turret", mz: 26, n: "포격", hp: 60, spd: 26, dmg: 4, range: 110, acd: 1.6, sz: 1.1, skcd: 3.8, acc: 5, ai: ["cluster", "kite", 130, 210], g: { b: 1.5, q: 0.07, f: 0.04, du: 1 }, desc: "포탄을 쏘아 올려 뭉친 적을 폭격해요" },
   magnet: { n: "중력", hp: 108, spd: 30, dmg: 6, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "중력장으로 적을 끌어모은 뒤 터뜨려요" },
-  banner: { n: "군기", hp: 100, spd: 34, dmg: 5, range: 6, acd: 1, sz: 1.1, skcd: 11.5, acc: 6, ai: ["near", "guard"], g: { w: 6, f: 0.045 }, desc: "주변 아군이 더 빠르고 세져요. 함성으로 가속" },
   jelly: { n: "젤리", hp: 115, spd: 40, dmg: 8, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, ai: ["near", "rush"], g: { q: 0.22, f: 0.07 }, desc: "맞을수록 작은 젤리로 갈라져 튀어나와요" },
   boomer: { aim: "body", mz: 8, n: "부메랑", hp: 44, spd: 38, dmg: 3.4, range: 90, acd: 1.5, sz: 1, skcd: 4.6, acc: 8, dg: 1, ai: ["near", "kite", 100, 170], g: { w: 10, f: 0.07 }, desc: "부메랑을 던져 오가는 길의 적을 두 번 베어요" },
-  fly: { aim: "body", n: "비행", hp: 62, spd: 78, dmg: 5.5, range: 6, acd: 0.3, sz: 0.8, skcd: 99, acc: 9, ai: ["near", "orbit", 35, 65], of: 0.4, g: { h: 2.5, f: 0.2 }, desc: "적 주위를 빠르게 선회하다 급강하하며 연달아 찌르고 빠져요" },
   bat: { n: "박쥐", hp: 64, spd: 70, dmg: 4, range: 6, acd: 0.35, sz: 0.85, skcd: 99, acc: 9, inh: ["vamp"], ai: ["weak", "orbit", 30, 60], of: 0.5, g: { h: 3, f: 0.2, w: 5 }, desc: "약한 적 주위를 날며 물어뜯고, 피를 빨아 체력을 회복해요" },
-  comet: { fs: 0.8, aim: "body", n: "혜성", hp: 70, spd: 44, dmg: 6, range: 6, acd: 0.8, sz: 1, skcd: 5, acc: 8, ai: ["near", "flank"], g: { f: 0.07, w: 6 }, desc: "일직선으로 꿰뚫으며 지나가는 길의 적을 모두 베어요" },
   laser: { aim: "turret", mz: 22, n: "광선", hp: 58, spd: 30, dmg: 0, range: 6, acd: 9, sz: 1.05, skcd: 4.6, acc: 6, ai: ["near", "kite", 110, 190], g: { w: 3, f: 0.05, h: 1 }, desc: "에너지를 모아 일직선으로 발사해요. 선 위의 적을 모두 관통해요" },
   counter: { n: "반격", hp: 110, spd: 36, dmg: 8, range: 6, acd: 0.9, sz: 1.1, skcd: 6.5, acc: 6, ai: ["near", "rush"], g: { q: 0.08, f: 0.05, w: 3 }, desc: "자세를 잡으면 받는 피해를 줄이고, 때린 적에게 되돌려줘요" },
   bubble: { n: "거품", hp: 62, spd: 34, dmg: 4, range: 70, acd: 1.3, sz: 1, skcd: 5.5, acc: 7, ai: ["near", "kite", 90, 150], g: { h: 4, w: 3, f: 0.05 }, desc: "적을 거품에 가둬 잠시 움직이지 못하게 하고, 터질 때 피해를 줘요" },
@@ -1027,34 +1023,113 @@ const D = {
   launch: { n: "에어본", hp: 115, spd: 40, dmg: 9, range: 6, acd: 0.9, sz: 1.05, skcd: 5.2, acc: 7, ai: ["near", "rush"], g: { w: 5, q: 0.08, f: 0.05 }, desc: "어퍼컷으로 주변 적을 공중에 띄워요. 떠 있는 적은 행동할 수 없고, 착지하면 피해를 입어요" },
   shroom: { n: "혼란", hp: 70, spd: 30, dmg: 3, range: 80, acd: 1.4, sz: 1.05, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 2.5, w: 3, f: 0.05 }, desc: "포자 폭탄을 던져요. 혼란에 빠진 적은 엉뚱한 곳으로 움직이고 아무에게나 공격과 스킬을 써요" },
   wraith: { n: "공포", hp: 58, spd: 38, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { h: 3.5, w: 4, f: 0.06 }, desc: "비명을 질러 주변 적을 공포에 빠뜨려요. 겁먹은 적은 공격하지 못하고 도망쳐요" },
-  vine: { n: "속박", hp: 72, spd: 30, dmg: 5, range: 90, acd: 1.4, sz: 1, skcd: 6.5, acc: 6, ai: ["near", "kite", 90, 150], g: { w: 3, f: 0.05, h: 1 }, desc: "덩굴을 던져 적을 속박해요. 속박된 적은 움직이거나 돌진 스킬을 쓸 수 없어요" },
   mute: { n: "침묵", hp: 56, spd: 34, dmg: 4, range: 100, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["near", "kite", 100, 170], g: { h: 2.5, w: 3, f: 0.05 }, desc: "저주로 적의 입을 막아요. 침묵된 적은 스킬을 쓸 수 없고 기본 공격만 해요" },
+  reaper: { n: "처형자", hp: 80, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 40% 이하의 적에게 순간 도약해 처형 일격을 날려요. 적을 처치하면 스킬 쿨다운이 초기화돼요" },
+  banner: { n: "군기", hp: 100, spd: 34, dmg: 5, range: 6, acd: 1, sz: 1.1, skcd: 11.5, acc: 6, ai: ["near", "guard"], g: { w: 6, f: 0.045 }, desc: "주변 아군이 더 빠르고 세져요. 함성으로 가속" },
+  carpet: { aim: "body", n: "폭격기", hp: 55, spd: 40, dmg: 3, range: 70, acd: 1.5, sz: 1, skcd: 7, acc: 6, ai: ["cluster", "kite", 100, 170], g: { h: 5, w: 4, f: 0.05 }, desc: "적 진영 위로 일렬로 폭탄을 연달아 투하해요" },
+  volley: { aim: "body", n: "속사", hp: 50, spd: 38, dmg: 4, range: 120, acd: 1.1, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 100, 160], g: { w: 5, f: 0.06, h: 1 }, desc: "화살을 4연발로 연달아 쏘고, 가까워지면 물러나요" },
+  blink: { fs: 0.6, aim: "body", n: "점프", hp: 55, spd: 50, dmg: 10, range: 6, acd: 0.7, sz: 1, skcd: 6, acc: 10, dg: 1, ai: ["back", "flank"], g: { b: 6, q: 0.1, f: 0.07 }, desc: "공중으로 도약해 뒤쪽의 적에게 내려찍고, 착지 지점 주변을 광역으로 타격해요" },
+  twister: { n: "돌풍", hp: 68, spd: 34, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 6.5, acc: 7, ai: ["cluster", "kite", 80, 140], g: { h: 3, w: 5, f: 0.06 }, desc: "움직이는 회오리를 날려요. 휘말린 적은 빨려 들어가며 피해를 입고, 끝날 때 멀리 날아가요" },
   tide: { n: "젖음", hp: 62, spd: 36, dmg: 3, range: 100, acd: 1.2, sz: 1, skcd: 8, acc: 6, ai: ["near", "kite", 90, 150], g: { h: 2.5, w: 3, f: 0.05 }, desc: "물풍선으로 적을 흠뻑 적셔요. 젖은 적은 전기에 1.5배 피해+감전, 얼음에 얼어붙고, 불은 꺼져요. 불·용암 지대도 꺼요" },
   tempest: { n: "낙뢰", hp: 52, spd: 32, dmg: 4, range: 110, acd: 1.5, sz: 1, skcd: 8.5, acc: 6, ai: ["weak", "kite", 110, 170], g: { h: 3, w: 3, f: 0.05 }, desc: "젖은 적을 우선으로 최대 3명에게 벼락을 내려요. 젖은 적은 더 큰 피해를 받고 감전돼요" },
   oil: { n: "기름", hp: 60, spd: 33, dmg: 3, range: 100, acd: 1.3, sz: 1, skcd: 9, acc: 6, ai: ["cluster", "kite", 100, 170], g: { h: 2, w: 3, f: 0.05 }, desc: "기름 웅덩이를 깔아 적을 느리게 해요. 불이나 용암, 화상 유닛이 닿으면 폭발적으로 불타올라요" },
-  purify: { n: "정화", hp: 70, spd: 36, dmg: 3, range: 90, acd: 1.3, sz: 1, skcd: 6, acc: 6, ai: ["near", "kite", 90, 150], g: { h: 2.5, w: 3, f: 0.05 }, desc: "상태이상에 걸린 아군을 정화하고, 잠시 같은 제어에 면역이 되게 해요" },
-  exec: { n: "처형", hp: 105, spd: 38, dmg: 9, range: 6, acd: 0.95, sz: 1.05, skcd: 7.5, acc: 7, ai: ["weak", "rush"], g: { w: 5, q: 0.08, f: 0.05 }, desc: "제어당한 적에게 1.8배 피해. 체력 15% 이하의 적은 즉시 처형해요. 약한 적에게 도약해 덮쳐요" },
   link: { n: "연결", hp: 66, spd: 34, dmg: 3, range: 90, acd: 1.3, sz: 1, skcd: 10, acc: 6, ai: ["near", "kite", 100, 160], g: { h: 2, w: 3, f: 0.05 }, desc: "다친 아군과 튼튼한 아군을 연결해요. 연결된 동안 받는 피해의 40%를 서로 나눠 받아요" },
+  tow: { aim: "body", mz: 14, n: "견인", hp: 64, spd: 34, dmg: 4, range: 100, acd: 1.3, sz: 1, skcd: 8, acc: 6, ai: ["back", "kite", 120, 200], g: { w: 6, f: 0.06 }, desc: "후방의 적을 사슬로 낚아채 가장 강한 근접 아군 앞으로 끌어와요. 끌려온 적은 기절하고, 아군은 바로 공격해요" },
+  net: { n: "포획", hp: 66, spd: 34, dmg: 3, range: 100, acd: 1.3, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 100, 170], g: { h: 2, w: 3, f: 0.05 }, desc: "그물을 던져 적을 속박해요. 끌려오거나 제어당한 적은 침묵과 기절까지 걸려 완전히 잡혀요" },
+  crush: { n: "분쇄", hp: 125, spd: 32, dmg: 8, range: 6, acd: 1.1, sz: 1.15, skcd: 8, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.09, f: 0.05 }, desc: "붙잡힌 적(끌려오거나 제어당한 적)을 우선으로 들어 올려 적 무리 한복판에 내던져요. 맞은 적들은 튕겨 나가요" },
   cloud: { n: "독안개", hp: 75, spd: 30, dmg: 3, range: 80, acd: 1.4, sz: 1.05, skcd: 5.5, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 3, w: 3, f: 0.05 }, desc: "독구름을 깔아요. 구름 안의 적은 계속 중독돼요" },
-  sanct: { n: "성역", hp: 75, spd: 36, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 7, ai: ["near", "guard"], g: { h: 3, w: 3, f: 0.05 }, desc: "다친 아군 발밑에 성역을 펼쳐, 머무는 동안 천천히 회복시켜요" },
-  swap: { fs: 0.8, n: "교환", hp: 70, spd: 44, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 6, acc: 8, ai: ["back", "flank"], g: { b: 3, w: 6, f: 0.09 }, desc: "먼 적과 자리를 맞바꿔 내 진영 한가운데로 끌어들이고 기절시켜요" },
   engi: { n: "공병", hp: 62, spd: 34, dmg: 6, range: 6, acd: 1, sz: 1, skcd: 6, acc: 7, ai: ["near", "kite", 70, 120], g: { b: 2, w: 4, f: 0.06 }, desc: "자동 포탑을 설치해요. 포탑은 최대 둘까지, 가까운 적을 쏴요" },
-  volley: { aim: "body", n: "속사", hp: 50, spd: 38, dmg: 4, range: 120, acd: 1.1, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 100, 160], g: { w: 5, f: 0.06, h: 1 }, desc: "화살을 4연발로 연달아 쏘고, 가까워지면 물러나요" },
-  reaper: { n: "처형자", hp: 80, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력이 낮은 적에게 순간 도약해 처형 일격을 날려요" },
   sentry: { aim: "turret", mz: 16, n: "포탑", hp: 40, spd: 0, dmg: 4, range: 130, acd: 0.55, sz: 0.9, skcd: 99, acc: 6, ai: ["near", "kite", 0, 999], desc: "" },
-  twister: { n: "돌풍", hp: 68, spd: 34, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 6.5, acc: 7, ai: ["cluster", "kite", 80, 140], g: { h: 3, w: 5, f: 0.06 }, desc: "움직이는 회오리를 날려요. 휘말린 적은 빨려 들어가며 피해를 입고, 끝날 때 멀리 날아가요" },
-  bolt: { n: "낙뢰", hp: 55, spd: 32, dmg: 3, range: 80, acd: 1.5, sz: 1, skcd: 6, acc: 6, ai: ["focus", "kite", 120, 190], g: { h: 3, w: 3, f: 0.05 }, desc: "가장 튼튼한 적에게 번개를 내리꽂아 기절시켜요. 주변도 감전돼요" },
   spike: { n: "가시", hp: 82, spd: 36, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 5, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 5, f: 0.08 }, desc: "땅에서 가시를 일직선으로 솟구치게 해 지나는 길의 적을 밀어내요" },
-  carpet: { aim: "body", n: "폭격기", hp: 55, spd: 40, dmg: 3, range: 70, acd: 1.5, sz: 1, skcd: 7, acc: 6, ai: ["cluster", "kite", 100, 170], g: { h: 5, w: 4, f: 0.05 }, desc: "적 진영 위로 일렬로 폭탄을 연달아 투하해요" },
-  taunt: { n: "도발", hp: 160, spd: 30, dmg: 7, range: 6, acd: 1.1, sz: 1.25, skcd: 8, acc: 5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045 }, desc: "함성으로 주변 적의 시선을 끌고, 잠시 단단해져요" },
+  taunt: { n: "도발", hp: 130, spd: 30, dmg: 6, range: 6, acd: 1.2, sz: 1.2, skcd: 14, acc: 5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045 }, desc: "함성으로 주변 적의 시선을 끌고, 잠시 단단해져요" },
   gunner: { aim: "turret", mz: 22, n: "기관총", hp: 55, spd: 22, dmg: 1.6, range: 115, acd: 0.17, sz: 1.05, skcd: 99, acc: 5, ai: ["near", "kite", 90, 150], g: { w: 3, f: 0.04 }, desc: "느리지만 쉴 새 없이 총알을 난사해요" },
   shotgun: { aim: "turret", mz: 20, n: "산탄", hp: 80, spd: 40, dmg: 5, range: 6, acd: 0.9, sz: 1, skcd: 4, acc: 8, ai: ["near", "rush"], g: { b: 2, w: 4, f: 0.07 }, desc: "가까이 붙어 부채꼴로 산탄을 쏴요. 가까울수록 아파요" },
   curse: { n: "저주", hp: 70, spd: 32, dmg: 5, range: 90, acd: 1.5, sz: 1, skcd: 5, acc: 6, ai: ["focus", "kite", 110, 180], g: { h: 3, w: 4, f: 0.05 }, desc: "적에게 저주 표식을 새겨, 한동안 받는 피해를 크게 늘려요" },
   clock: { n: "시계", hp: 80, spd: 34, dmg: 6, range: 6, acd: 1, sz: 1, skcd: 7, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 4, f: 0.06 }, desc: "시간이 뒤틀리는 영역을 펼쳐요. 안의 적은 느려지고 아군은 빨라져요. 시계를 따라 움직여요" },
-  rewind: { n: "회귀", hp: 75, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 5, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
+  rewind: { n: "회귀", hp: 75, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 18, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
   lava: { n: "용암", hp: 100, spd: 40, dmg: 7, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, lava: 1, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.08, f: 0.06 }, desc: "지나온 자리에 용암을 남겨, 밟은 적을 불태워요" },
   mini: { n: "꼬마", hp: 18, spd: 62, dmg: 5, range: 6, acd: 0.7, sz: 0.6, skcd: 99, acc: 9, ai: ["near", "rush"], g: { b: 4, f: 0.1 }, desc: "" }
 };
+
+// ======== 유닛 모션 성격 ========
+// 걷기/대기/공격 반응/발자취/타격 연출을 유닛마다 다르게 한다.
+// b·bp 걸음 튀김(높이/날카로움) | h·hf 떠다니기 | w 좌우 기울기 | q 걸을 때 찌그러짐 | ib·ibf 숨쉬기
+// ln 이동 방향 기울임 | vib 떨림 | tr·trr 발자취 종류/빈도 | atk 공격 반응 | imp 타격 연출
+const ARCH = {
+  plain: { ib: 0.03, ibf: 2.4, ln: 5 },
+  sprint: { b: 3, bp: 0.8, w: 6, q: 0.12, ib: 0.04, ibf: 3.6, ln: 14, f: 0.075, tr: "dust", trr: 6, atk: "lunge", imp: "blunt" },
+  heavy: { b: 1.8, bp: 1.4, w: 2.5, q: 0.18, ib: 0.03, ibf: 1.4, ln: 3, f: 0.045, tr: "dust", trr: 3, atk: "stomp", imp: "blunt" },
+  agile: { b: 3.4, bp: 0.7, w: 9, q: 0.1, ib: 0.05, ibf: 3.4, ln: 10, f: 0.08, tr: "puff", trr: 4, atk: "lunge", imp: "pierce" },
+  float: { h: 3, hf: 2, w: 5, ib: 0.035, ibf: 2, ln: 7, tr: "sparkle", trr: 5, atk: "pulse", imp: "holy" },
+  ooze: { q: 0.28, w: 2, b: 1.2, bp: 0.6, ib: 0.08, ibf: 2.2, ln: 3, tr: "drip", trr: 5, atk: "bounce", imp: "splash" },
+  mech: { b: 0.8, w: 1.5, q: 0.05, vib: 1, ib: 0.015, ibf: 9, ln: 2, tr: "spark", trr: 2.5, atk: "recoil", imp: "pierce" },
+  spirit: { h: 4, hf: 1.5, w: 8, ib: 0.06, ibf: 1.7, ln: 9, tr: "wisp", trr: 5, atk: "lunge", imp: "ghost" },
+  flame: { h: 2.4, hf: 4.5, w: 4, ib: 0.07, ibf: 7, ln: 8, tr: "ember", trr: 8, atk: "lunge", imp: "flame" },
+  bouncer: { b: 3.8, bp: 0.55, q: 0.3, w: 8, ib: 0.05, ibf: 3, ln: 6, tr: "puff", trr: 3, atk: "bounce", imp: "blunt" }
+};
+// 유닛 → [기본 성격, 덮어쓰기]
+const MOT = {
+  dash: ["sprint", { ln: 18, f: 0.085 }],
+  tank: ["heavy", { b: 2.2, q: 0.2, trr: 3.5 }],
+  snipe: ["mech", { vib: 0.2, b: 0.5, tr: null, atk: "recoil", ib: 0.02 }],
+  heal: ["float", { h: 3.2, hf: 1.8, tr: "sparkle", atk: "pulse" }],
+  summon: ["float", { h: 2.6, hf: 2.6, w: 7, imp: "holy", atk: "pulse" }],
+  bomb: ["bouncer", { b: 4.4, vib: 0.8, tr: "spark", trr: 8, atk: "lunge", imp: "flame", ibf: 9 }],
+  hook: ["agile", { w: 13, ln: 12, tr: null, atk: "lunge", imp: "pierce" }],
+  spin: ["sprint", { w: 3, ln: 4, tr: "dust", atk: "twist", imp: "pierce", ibf: 5 }],
+  chain: ["float", { h: 2, hf: 6, vib: 1.3, tr: "elec", trr: 6, atk: "pulse", imp: "elec" }],
+  nova: ["float", { h: 2.6, hf: 2.4, ib: 0.08, ibf: 3.2, tr: "puff", atk: "pulse", imp: "holy" }],
+  trap: ["agile", { b: 1.4, q: 0.26, w: 4, ln: 16, tr: "dust", trr: 3, atk: "lunge", imp: "blunt" }],
+  orbit: ["mech", { b: 1.2, vib: 0.3, tr: null, atk: "pulse", imp: "blunt", ib: 0.04, ibf: 3 }],
+  leech: ["ooze", { tr: "drip", atk: "pulse", imp: "splash", ib: 0.1, ibf: 3 }],
+  berserk: ["sprint", { b: 2.6, q: 0.15, vib: 0.9, ln: 16, tr: "ember", trr: 7, atk: "lunge", imp: "blunt", ibf: 6 }],
+  phoenix: ["flame", { h: 3, hf: 4, tr: "ember", trr: 9, atk: "lunge", imp: "flame" }],
+  aegis: ["heavy", { b: 1.4, q: 0.1, tr: "sparkle", trr: 2, atk: "pulse", imp: "holy" }],
+  assassin: ["agile", { b: 1.4, q: 0.06, w: 4, ln: 18, tr: "smoke", trr: 5, atk: "lunge", imp: "pierce", ib: 0.02 }],
+  mortar: ["mech", { b: 1.3, w: 2, vib: 0.5, tr: "smoke", trr: 2, atk: "recoil", imp: "blunt" }],
+  magnet: ["float", { h: 3.2, hf: 3.2, vib: 0.7, tr: "spark", trr: 4, atk: "pulse", imp: "elec" }],
+  jelly: ["ooze", { q: 0.34, b: 1.6, ib: 0.1, ibf: 2.8, tr: "drip", atk: "bounce", imp: "splash" }],
+  boomer: ["agile", { w: 11, ln: 8, tr: "puff", atk: "twist", imp: "pierce" }],
+  bat: ["spirit", { h: 4.5, hf: 8, w: 16, ib: 0.08, ibf: 8, ln: 16, tr: "wisp", trr: 6, atk: "lunge", imp: "pierce" }],
+  laser: ["mech", { vib: 1.2, b: 0.6, tr: "spark", trr: 3, atk: "recoil", imp: "pierce" }],
+  counter: ["heavy", { b: 1.2, q: 0.1, w: 1.5, tr: "dust", trr: 2, atk: "pulse", imp: "blunt" }],
+  bubble: ["float", { h: 4.2, hf: 1.8, w: 3, tr: "bubble", trr: 4, atk: "pulse", imp: "splash" }],
+  meteor: ["flame", { h: 2, hf: 2.6, w: 3, ib: 0.05, ibf: 3, tr: "ember", trr: 5, atk: "recoil", imp: "flame" }],
+  frost: ["float", { h: 2.6, hf: 1.6, vib: 0.2, tr: "frost", trr: 5, atk: "pulse", imp: "frost" }],
+  siren: ["float", { h: 3.6, hf: 1.6, w: 6, tr: "heart", trr: 3, atk: "pulse", imp: "holy" }],
+  launch: ["bouncer", { b: 3, bp: 0.7, q: 0.16, w: 6, ln: 8, tr: "dust", trr: 4, atk: "upper", imp: "blunt" }],
+  shroom: ["bouncer", { b: 2.6, q: 0.34, w: 9, tr: "spore", trr: 4, atk: "bounce", imp: "toxic" }],
+  wraith: ["spirit", { h: 4.2, hf: 1.4, w: 9, tr: "wisp", trr: 5, atk: "lunge", imp: "ghost" }],
+  mute: ["float", { h: 2.2, hf: 3.2, vib: 0.3, tr: null, atk: "pulse", imp: "pierce" }],
+  tide: ["ooze", { q: 0.26, b: 1.8, tr: "drip", trr: 6, atk: "bounce", imp: "splash" }],
+  tempest: ["float", { h: 3, hf: 3.2, vib: 0.9, tr: "elec", trr: 5, atk: "pulse", imp: "elec" }],
+  oil: ["ooze", { q: 0.22, b: 0.9, ib: 0.06, ibf: 1.8, tr: "drip", trr: 4, atk: "bounce", imp: "toxic" }],
+  link: ["float", { h: 2.2, hf: 2.2, w: 7, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
+  tow: ["mech", { b: 1.3, vib: 0.6, w: 3, tr: "spark", trr: 3, atk: "recoil", imp: "pierce" }],
+  net: ["agile", { b: 3, w: 8, q: 0.12, tr: "puff", trr: 4, atk: "bounce", imp: "pierce" }],
+  crush: ["heavy", { b: 2.8, q: 0.22, w: 3, ln: 5, tr: "dust", trr: 5, atk: "stomp", imp: "blunt" }],
+  cloud: ["float", { h: 3.2, hf: 1.7, tr: "smoke", trr: 4, atk: "pulse", imp: "toxic" }],
+  engi: ["mech", { b: 1.6, vib: 0.7, w: 5, tr: "spark", trr: 3, atk: "recoil", imp: "pierce" }],
+  sentry: ["mech", { vib: 0.2, tr: null, ib: 0.01 }],
+  spike: ["heavy", { b: 2.1, w: 6, q: 0.15, tr: "dust", trr: 4, atk: "stomp", imp: "pierce" }],
+  taunt: ["heavy", { b: 1.8, q: 0.14, w: 3, tr: "dust", trr: 3, atk: "stomp", imp: "blunt" }],
+  gunner: ["mech", { vib: 1.1, b: 0.7, tr: "spark", trr: 3, atk: "recoil", imp: "pierce" }],
+  shotgun: ["heavy", { b: 1.5, q: 0.14, w: 5, tr: "dust", trr: 3, atk: "recoil", imp: "blunt" }],
+  curse: ["spirit", { h: 3.2, hf: 2.4, w: 6, tr: "wisp", trr: 4, atk: "pulse", imp: "ghost" }],
+  clock: ["mech", { b: 0.5, vib: 0.4, ib: 0.04, ibf: 6, tr: "sparkle", trr: 3, atk: "pulse", imp: "holy" }],
+  rewind: ["agile", { vib: 0.6, b: 2.4, w: 5, ln: 10, tr: "sparkle", trr: 5, atk: "lunge", imp: "pierce" }],
+  volley: ["agile", { b: 2, w: 6, ln: 12, vib: 0.2, tr: null, atk: "recoil", imp: "pierce" }],
+  blink: ["bouncer", { b: 4.4, bp: 0.5, q: 0.22, w: 6, ln: 10, tr: "sparkle", trr: 5, atk: "bounce", imp: "blunt" }],
+  twister: ["float", { h: 1.8, hf: 4, w: 12, ln: 12, tr: "puff", trr: 7, atk: "twist", imp: "pierce" }],
+  reaper: ["agile", { b: 1.8, w: 5, ln: 14, tr: "smoke", trr: 5, atk: "lunge", imp: "pierce", ib: 0.02 }],
+  banner: ["heavy", { b: 1.4, q: 0.1, w: 4, ln: 6, tr: "sparkle", trr: 3, atk: "pulse", imp: "holy" }],
+  carpet: ["float", { h: 3.6, hf: 2.4, w: 3, ln: 14, tr: "smoke", trr: 6, atk: "recoil", imp: "blunt" }],
+  lava: ["heavy", { b: 1.6, q: 0.2, w: 3, tr: "ember", trr: 5, atk: "stomp", imp: "flame" }]
+};
+for (const t in D) {
+  const [a, o] = MOT[t] || ["plain", {}];
+  D[t].g = Object.assign({}, D[t].g, ARCH[a], o);
+}
 
 // ======== 버프(강화) 데이터 ========
 const BF = { fire: ["화상", "#f2784b", "공격하면 불이 붙어 지속 피해를 줘요. 독에 걸린 적은 폭발해요"], ice: ["둔화", "#5cc8f2", "공격하면 적이 느려져요. 불을 꺼요"], poison: ["독", "#8bc34a", "공격하면 적이 독에 걸려요"], vamp: ["흡혈", "#d6406f", "준 피해의 일부를 회복해요"], thorn: ["가시", "#2fb5a3", "맞으면 때린 상대에게 피해를 돌려줘요"], rage: ["광폭", "#ff6b6b", "공격이 훨씬 빨라져요"], giant: ["거대화", "#a78bfa", "커지고 체력과 공격력이 늘어요"], shield: ["방어막", "#94a3b8", "처음 50 피해를 막아줘요"], split: ["분열", "#f472b6", "죽으면 작은 분신 둘로 나뉘어요"], haste: ["가속", "#facc15", "더 빨리 움직이고 스킬이 자주 나가요"], crit: ["치명타", "#ffd166", "일정 확률로 두 배의 피해를 줘요"], shock: ["감전", "#7dd3fc", "공격하면 번개가 근처 적들에게 연쇄돼요. 독, 화상, 흡혈 같은 적중 효과도 그대로 적용돼요"], regen: ["재생", "#4ade80", "시간이 지나면 체력이 차올라요"], armor: ["강철", "#cbd5e1", "받는 피해가 줄어들어요"], boom: ["자폭", "#fb7185", "죽을 때 폭발해 주변 적에게 피해를 줘요"] };
@@ -1098,7 +1173,6 @@ function artP(t, c, r = 11) {
   const f = (tag, a, fill = c) => `<${tag} ${a} fill="${fill}" ${o}/><${tag} ${a} fill="url(#shd)" stroke="none"/>`, W2 = `stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
   const A = {
     dash: () => `<path d="M-3.500 13Q0 23 3.500 13Z" fill="#ffd27a"/><path d="M-6 5L-15 14L-4.500 11ZM6 5L15 14L4.500 11Z" fill="${k}"/>` + f("path", 'd="M0 -16C6.500 -10 9.500 -2 9.500 6C9.500 11 5 14 0 14C-5 14 -9.500 11 -9.500 6C-9.500 -2 -6.500 -10 0 -16Z"') + `<path d="M0 -16C3 -13 4.800 -10.500 5.300 -7.500L-5.300 -7.500C-4.800 -10.500 -3 -13 0 -16Z" fill="${l}" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/><rect x="-1.900" y="-4" width="3.800" height="14" rx="1.900" fill="#fff" opacity=".92"/>`,
-    blink: () => f("path", 'd="M0 -15Q2.200 -2.200 15 0Q2.200 2.200 0 15Q-2.200 2.200 -15 0Q-2.200 -2.200 0 -15Z"') + `<circle r="3.600" fill="#fff"/><circle cx="9.500" cy="-9.500" r="1.800" fill="#fff" opacity=".9"/><circle cx="-9.500" cy="9.500" r="1.300" fill="#fff" opacity=".8"/>`,
     tank: () => f("rect", 'x="-11" y="-11" width="22" height="22" rx="4"') + `<rect x="-11" y="-11" width="22" height="6.5" rx="3" fill="#fff" opacity=".92"/><rect x="-6" y="-1" width="12" height="9" rx="2" fill="${k}" opacity=".45"/>`,
     snipe: () => [f("circle", 'r="8.5"') + `<circle r="3" fill="${k}" opacity=".5"/>`, `<rect x="-1.8" y="-27" width="3.6" height="23" rx="1" fill="${k}" ${o}/><rect x="-3.2" y="-29" width="6.4" height="4.5" rx="1" fill="#fff" stroke="${k}" stroke-width=".9"/><rect x="-3.2" y="-6" width="6.4" height="12" rx="2.4" fill="${c}" ${o}/><circle cy="-1" r="1.9" fill="#fff"/>`],
     heal: () => f("path", 'd="M-4.5 -11.5h9v7h7v9h-7v7h-9v-7h-7v-9h7z"') + `<circle r="2.6" fill="#fff"/>`,
@@ -1117,11 +1191,8 @@ function artP(t, c, r = 11) {
     assassin: () => f("path", 'd="M0 -13L8 10L0 5L-8 10Z"', k) + `<path d="M0 -13L8 10L0 5Z" fill="${c}"/><path d="M-12 -7L-3 5M12 -7L3 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`,
     mortar: () => [`<circle cx="-9" cy="10" r="3.4" fill="${k}"/><circle cx="9" cy="10" r="3.4" fill="${k}"/>` + f("ellipse", 'cy="4" rx="13" ry="8"'), `<rect x="-5" y="-23" width="10" height="24" rx="2" fill="${k}" ${o}/><rect x="-6.500" y="-26" width="13" height="5" rx="1.200" fill="#fff" stroke="${k}" stroke-width=".9"/>` + f("circle", 'r="5"')],
     magnet: () => `<path d="M-9 8V-2A9 9 0 0 1 9 -2V8" fill="none" stroke="${k}" stroke-width="10.5"/><path d="M-9 8V-2A9 9 0 0 1 9 -2V8" fill="none" stroke="${c}" stroke-width="7.5"/><rect x="-12.500" y="3" width="7" height="8" fill="#fff" stroke="${k}"/><rect x="5.500" y="3" width="7" height="8" fill="#fff" stroke="${k}"/>`,
-    banner: () => f("ellipse", 'cy="9" rx="8" ry="5"') + `<rect x="-1" y="-21" width="2" height="30" fill="${k}"/>` + f("path", 'd="M1 -20L16 -14L1 -8Z"'),
     jelly: () => `<path d="M-11 6C-14 -6 -6 -12 0 -12C7 -12 14 -6 11 6C9 11 -9 11 -11 6Z" fill="${c}" fill-opacity=".88" ${o}/><path d="M-11 6C-14 -6 -6 -12 0 -12C7 -12 14 -6 11 6C9 11 -9 11 -11 6Z" fill="url(#shd)"/><path d="M-6 -6C-4 -9 0 -9 2 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`,
-    fly: () => `<ellipse cx="-9" cy="2" rx="8" ry="3.4" transform="rotate(-28 -9 2)" fill="#fff" fill-opacity=".8" stroke="${k}" stroke-width="1"/><ellipse cx="9" cy="2" rx="8" ry="3.4" transform="rotate(28 9 2)" fill="#fff" fill-opacity=".8" stroke="${k}" stroke-width="1"/>` + f("ellipse", 'cy="2" rx="6" ry="9"') + `<path d="M-5.5 1h11M-5 6h10" stroke="${k}" stroke-width="2"/><circle cy="-8" r="4" fill="${c}" ${o}/><path d="M0 11l-2 5h4z" fill="${k}"/>`,
     bat: () => f("path", 'd="M0 -3C-5 -11 -15 -8 -17 0C-13 -1 -11 1 -9 5C-7 2 -4 3 0 8C4 3 7 2 9 5C11 1 13 -1 17 0C15 -8 5 -11 0 -3Z"') + f("circle", 'cy="1" r="5.5"') + `<path d="M-4 -5l-1-6 4 3M4 -5l1-6-4 3" fill="${k}"/><circle cx="-2" cy="0" r="1.2" fill="#fff"/><circle cx="2" cy="0" r="1.2" fill="#fff"/>`,
-    comet: () => `<path d="M-4 8L0 21L4 8Z" fill="${l}" opacity=".75"/>` + f("path", 'd="M0 -15C8 -7 10 2 6 10L0 7L-6 10C-10 2 -8 -7 0 -15Z"') + `<path d="M0 -8L3 2H-3Z" fill="#fff"/>`,
     laser: () => [f("rect", 'x="-9.5" y="-9.5" width="19" height="19" rx="5"') + `<circle r="3.2" fill="${k}" opacity=".5"/>`, `<rect x="-2.6" y="-23" width="5.2" height="17" rx="1.6" fill="${k}" ${o}/><rect x="-4" y="-25" width="8" height="4" rx="1.2" fill="#fff" stroke="${k}" stroke-width=".9"/><circle r="4.6" fill="${c}" ${o}/><circle r="1.8" fill="#fff"/>`],
     counter: () => f("polygon", `points="${poly(6, 12.5, 0)}"`) + `<circle r="5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="22 11"/><path d="M4 -6.5l3.5 1.5-3 3z" fill="#fff"/>`,
     bubble: () => `<circle r="12" fill="${c}" fill-opacity=".5" stroke="${k}" stroke-width="1.4"/><circle r="12" fill="url(#shd)"/><path d="M-7 -3a7.5 7.5 0 0 1 5-5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="5" r="2.2" fill="#fff" fill-opacity=".85"/><circle cx="-5" cy="6" r="1.2" fill="#fff" fill-opacity=".7"/>`,
@@ -1131,25 +1202,24 @@ function artP(t, c, r = 11) {
     launch: () => `<path d="M-13 12Q-17 2 -12.500 -8Q-13.500 2 -10 11Z" fill="#fff" opacity=".8"/><path d="M13 12Q17 2 12.500 -8Q13.500 2 10 11Z" fill="#fff" opacity=".8"/><rect x="-8" y="5" width="16" height="9" rx="2.500" fill="${k}"/><path d="M-8 9.500H8" stroke="#fff" stroke-width="1.400" opacity=".7"/>` + f("rect", 'x="-11" y="-13" width="22" height="20" rx="7.500"') + `<path d="M-5.500 -12.500V-2M0 -13V-2M5.500 -12.500V-2" stroke="${k}" stroke-width="1.300" stroke-linecap="round" opacity=".5"/>` + f("rect", 'x="-9.500" y="-1.500" width="15" height="6.500" rx="3.200"', l) + `<path d="M-6 -11Q-3 -12.500 0 -12.500" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".85"/>`,
     shroom: () => `<rect x="-4.200" y="0" width="8.400" height="12" rx="3" fill="#f3e9ff" stroke="${k}" stroke-width="1.200"/>` + f("path", 'd="M-13 1C-13 -14 13 -14 13 1Z"') + `<circle cx="-5" cy="-5" r="2.400" fill="#fff" opacity=".9"/><circle cx="4.500" cy="-7" r="1.800" fill="#fff" opacity=".9"/><circle cx="6" cy="-1.500" r="1.400" fill="#fff" opacity=".9"/>`,
     wraith: () => f("path", 'd="M-11 12V-2C-11 -15 11 -15 11 -2V12L7 8.500L3.500 12L0 8.500L-3.500 12L-7 8.500Z"') + `<ellipse cx="-4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/><ellipse cx="4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/><ellipse cy="4" rx="2" ry="2.600" fill="#1b1030"/>`,
-    vine: () => [-58, 0, 58].map((a) => `<path transform="rotate(${a})" d="M0 -5C-4.500 -10 -4 -16 0 -20C4 -16 4.500 -10 0 -5Z" fill="${m}" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/>`).join("") + f("circle", 'r="9.500"') + `<circle r="4.600" fill="#fff" opacity=".92"/><circle r="2.200" fill="${k}"/>`,
     mute: () => f("circle", 'r="11"') + `<path d="M-6.500 -2.600H-3.500L1.800 -6.800V6.800L-3.500 2.600H-6.500Z" fill="#fff"/><path d="M-7.500 8.500L7.500 -8.500" stroke="${k}" stroke-width="4.800" stroke-linecap="round"/><path d="M-7.500 8.500L7.500 -8.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>`,
+    reaper: () => f("path", 'd="M-10 9L-10 -2C-10 -11 10 -11 10 -2L10 9L5 6L0 9L-5 6Z"') + `<circle cx="-3.5" cy="-2" r="1.9" fill="#fff"/><circle cx="3.5" cy="-2" r="1.9" fill="#fff"/><path d="M14 -15V11" stroke="${k}" stroke-width="2.2" stroke-linecap="round"/><path d="M14 -15Q4 -17 3 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
+    banner: () => f("ellipse", 'cy="9" rx="8" ry="5"') + `<rect x="-1" y="-21" width="2" height="30" fill="${k}"/>` + f("path", 'd="M1 -20L16 -14L1 -8Z"'),
+    carpet: () => f("path", 'd="M0 -14L4 -4L15 3L15 6L4 3L3 10L7 13L7 15L0 13L-7 15L-7 13L-3 10L-4 3L-15 6L-15 3L-4 -4Z"') + `<circle cy="-4" r="2" fill="#fff"/>`,
+    volley: () => f("circle", 'r="9"') + `<path d="M-11 -9Q-18 0 -11 9" fill="none" stroke="${k}" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -13V7M-4 -8L0 -13L4 -8" ${W2}/>`,
+    blink: () => f("path", 'd="M0 -15Q2.200 -2.200 15 0Q2.200 2.200 0 15Q-2.200 2.200 -15 0Q-2.200 -2.200 0 -15Z"') + `<circle r="3.600" fill="#fff"/><circle cx="9.500" cy="-9.500" r="1.800" fill="#fff" opacity=".9"/><circle cx="-9.500" cy="9.500" r="1.300" fill="#fff" opacity=".8"/>`,
+    twister: () => f("ellipse", 'cy="-8" rx="11" ry="3.4"') + f("ellipse", 'cy="-1" rx="8" ry="3"') + f("ellipse", 'cy="6" rx="5" ry="2.6"') + `<circle cy="12" r="1.6" fill="${k}"/>`,
     tide: () => f("path", 'd="M0 -15C8 -5 11 1 11 6C11 12 6 15 0 15C-6 15 -11 12 -11 6C-11 1 -8 -5 0 -15Z"') + `<ellipse cx="-4" cy="3" rx="2.200" ry="4.200" fill="#fff" opacity=".7" transform="rotate(18 -4 3)"/><circle cx="3.500" cy="9" r="1.400" fill="#fff" opacity=".6"/>`,
     tempest: () => f("path", 'd="M-12 4C-14 -3 -9 -7 -4 -6C-3 -12 6 -12 8 -6C13 -6 15 1 12 4C10 7 -10 7 -12 4Z"') + `<path d="M2 -1L-4 8H0L-2 15L6 4H2Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/>`,
     oil: () => `<rect x="-3.500" y="-15" width="7" height="6" rx="1.500" fill="${k}"/><rect x="-5" y="-17" width="10" height="3.500" rx="1.500" fill="${l}" stroke="${k}" stroke-width="1"/>` + f("circle", 'cx="0" cy="3" r="11"') + `<path d="M-8 3C-8 -1 8 -1 8 3C8 9 -8 9 -8 3Z" fill="#2b1d12" opacity=".92"/><ellipse cx="-3.800" cy="1.800" rx="2" ry="1.100" fill="#fff" opacity=".6"/>`,
-    purify: () => `<circle r="14" fill="${rg("#fff3c4")}" opacity=".9"/>` + f("circle", 'r="9.500"') + `<path d="M0 -6.500C4 -3 4 3 0 7C-4 3 -4 -3 0 -6.500Z" fill="#fff"/><path d="M0 -13V-10.500M0 13V10.500M-13 0H-10.500M13 0H10.500" stroke="#fff3c4" stroke-width="1.800" stroke-linecap="round"/>`,
-    exec: () => `<path d="M10 -9Q19.500 -4 10 7Q13.500 -1.500 10 -9Z" fill="#e6edf5" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/>` + f("path", 'd="M-10 12V-2C-10 -10 -5 -14.500 0 -14.500C5 -14.500 10 -10 10 -2V12Z"') + `<rect x="-6.500" y="-6" width="13" height="4.600" rx="2" fill="${k}"/><rect x="-4.500" y="-5" width="3" height="1.600" rx=".8" fill="#fff" opacity=".85"/><rect x="1.500" y="-5" width="3" height="1.600" rx=".8" fill="#fff" opacity=".85"/>`,
     link: () => [-5, 5].map((x) => `<circle cx="${x}" r="7.600" fill="none" stroke="${k}" stroke-width="6.400"/>`).join("") + [-5, 5].map((x) => `<circle cx="${x}" r="7.600" fill="none" stroke="${c}" stroke-width="4"/>`).join("") + `<path d="M-1.500 -7.200A7.600 7.600 0 0 1 3.500 -6.700" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>`,
+    tow: () => `<path d="M0 -13V8" stroke="${k}" stroke-width="5.200" stroke-linecap="round"/><path d="M0 -13V8" stroke="${l}" stroke-width="2.600" stroke-linecap="round"/><path d="M-9.500 2C-9 9 -4 13 0 13C4 13 9 9 9.500 2" fill="none" stroke="${k}" stroke-width="5.400" stroke-linecap="round"/><path d="M-9.500 2C-9 9 -4 13 0 13C4 13 9 9 9.500 2" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M-5.500 -6H5.500" stroke="${k}" stroke-width="4.800" stroke-linecap="round"/><path d="M-5.500 -6H5.500" stroke="${l}" stroke-width="2.200" stroke-linecap="round"/><circle cy="-15" r="3.600" fill="none" stroke="${k}" stroke-width="3.200"/><circle cy="-15" r="3.600" fill="none" stroke="#fff" stroke-width="1.400"/>`,
+    net: () => f("circle", 'r="11"') + `<circle r="6.400" fill="none" stroke="#fff" stroke-width="1.300" opacity=".85"/><path d="M-11 0H11M0 -11V11M-7.800 -7.800L7.800 7.800M7.800 -7.800L-7.800 7.800" stroke="#fff" stroke-width="1.200" opacity=".75"/><circle r="1.800" fill="#fff"/>`,
+    crush: () => `<path d="M-14 3L-9 -4V9ZM14 3L9 -4V9Z" fill="${k}"/>` + f("path", 'd="M-10 12V-3C-10 -11 -5 -14 0 -14C5 -14 10 -11 10 -3V12Z"') + `<rect x="-8" y="-9" width="16" height="5" rx="2.200" fill="${k}"/><path d="M-6 -2L-3.500 3M0 -2V4M6 -2L3.500 3" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".75"/>` + f("rect", 'x="-14.500" y="-1" width="7" height="9" rx="3"', l) + f("rect", 'x="7.500" y="-1" width="7" height="9" rx="3"', l),
     cloud: () => f("circle", 'cx="-6" cy="3" r="7"') + f("circle", 'cx="6" cy="3" r="7"') + f("circle", 'cy="-3" r="8"') + `<circle cx="-3" cy="0" r="1.7" fill="#fff"/><circle cx="3" cy="0" r="1.7" fill="#fff"/>`,
-    sanct: () => `<ellipse cy="-14" rx="6" ry="2" fill="none" stroke="#ffe58f" stroke-width="2"/>` + f("circle", 'r="11"') + `<circle r="5.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle r="1.6" fill="#fff"/>`,
-    swap: () => f("circle", 'r="11.5"') + `<path d="M-6 -3H5M2 -6l3 3-3 3M6 3H-5M-2 0l-3 3 3 3" ${W2}/>`,
     engi: () => f("rect", 'x="-11" y="-6" width="22" height="16" rx="4"') + `<circle cy="3" r="4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 2"/><path d="M-8 -6a8 6 0 0 1 16 0z" fill="#ffd166" stroke="${k}" stroke-width="1.2"/>`,
-    volley: () => f("circle", 'r="9"') + `<path d="M-11 -9Q-18 0 -11 9" fill="none" stroke="${k}" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -13V7M-4 -8L0 -13L4 -8" ${W2}/>`,
-    reaper: () => f("path", 'd="M-10 9L-10 -2C-10 -11 10 -11 10 -2L10 9L5 6L0 9L-5 6Z"') + `<circle cx="-3.5" cy="-2" r="1.9" fill="#fff"/><circle cx="3.5" cy="-2" r="1.9" fill="#fff"/><path d="M14 -15V11" stroke="${k}" stroke-width="2.2" stroke-linecap="round"/><path d="M14 -15Q4 -17 3 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
     sentry: () => [f("rect", 'x="-9" y="-6" width="18" height="12" rx="3"') + `<circle r="2.4" fill="#fff"/>`, `<rect x="-2" y="-18" width="4" height="14" rx="1.5" fill="${k}" ${o}/>` + f("circle", 'r="4"')],
-    twister: () => f("ellipse", 'cy="-8" rx="11" ry="3.4"') + f("ellipse", 'cy="-1" rx="8" ry="3"') + f("ellipse", 'cy="6" rx="5" ry="2.6"') + `<circle cy="12" r="1.6" fill="${k}"/>`,
-    bolt: () => f("path", 'd="M0 -13L10 0L0 13L-10 0Z"') + `<path d="M2.5 -7L-3.5 1H0.5L-1.5 8L4 -1H0.5Z" fill="#fff"/>`,
     spike: () => f("polygon", `points="${poly(10, 13.5, -90, 0.55)}"`) + `<circle r="3" fill="#fff"/>`,
-    carpet: () => f("path", 'd="M0 -14L4 -4L15 3L15 6L4 3L3 10L7 13L7 15L0 13L-7 15L-7 13L-3 10L-4 3L-15 6L-15 3L-4 -4Z"') + `<circle cy="-4" r="2" fill="#fff"/>`,
     taunt: () => `<path d="M-9 -9L-13 -17M9 -9L13 -17" stroke="${k}" stroke-width="3" stroke-linecap="round"/>` + f("rect", 'x="-11" y="-11" width="22" height="22" rx="7"') + `<path d="M-6 -3L-2 0M6 -3L2 0" ${W2}/><path d="M-4 6Q0 9 4 6" ${W2}/>`,
     gunner: () => [f("rect", 'x="-10" y="-8" width="20" height="16" rx="5"') + `<circle r="2.4" fill="#fff"/>`, `<rect x="-5.5" y="-21" width="4" height="15" rx="1.4" fill="${k}" ${o}/><rect x="1.5" y="-21" width="4" height="15" rx="1.4" fill="${k}" ${o}/>`],
     shotgun: () => [f("rect", 'x="-10" y="-9" width="20" height="18" rx="5"') + `<circle r="2.4" fill="#fff"/>`, `<rect x="-5" y="-20" width="10" height="14" rx="2" fill="${k}" ${o}/><rect x="-5" y="-22" width="10" height="4" rx="1.5" fill="#fff" stroke="${k}" stroke-width=".9"/>`],
@@ -1313,10 +1383,25 @@ const BX = {
 function draw(u) {
   if (!ROS.includes(u)) ROS.push(u);
   const c = TC[u.team], r = u.r, ap = artP(u.type, c, r), au = u.buffs.map((b) => AUR[b] ? `<g class="a-${b}">${AUR[b](r)}</g>` : "").join("");
-  u.el.innerHTML = (u.type == "banner" ? `<circle r="110" fill="${c}" fill-opacity=".05" stroke="${c}" stroke-opacity=".3" stroke-dasharray="4 7"/>` : "") + `<ellipse cy="${r * 0.9}" rx="${r * 1.7}" ry="${r * 0.75}" fill="${c}" fill-opacity=".16"/><ellipse class="sd" cy="${r * 0.9}" rx="${r * 0.95}" ry="${r * 0.32}" fill="#000" opacity=".35"/><g class="bd">${ap[0]}<g class="tr">${ap[1]}</g><circle class="sh" r="${r + 3}" fill="#94a3b8" fill-opacity=".14" stroke="#cbd5e1" stroke-width="1.4" opacity="0"/><circle class="st" r="${r}" opacity="0"/>${au}</g><g class="ob"></g><g class="ss" opacity="0">${[0, 1, 2, 3].map(() => `<polygon points="${poly(10, 4.6, -90, 0.46)}" fill="#ffe58f" stroke="#fff" stroke-width=".7" stroke-linejoin="round"/>`).join("")}</g><g class="eg" opacity="0"><circle r="${r * 1.9}" fill="${rg("#ff9a2a")}" opacity=".6"/><ellipse rx="${r * 0.72}" ry="${r * 0.92}" fill="#fff3df" stroke="${c}" stroke-width="2"/><circle cx="${-r * 0.32}" cy="${r * 0.62}" r="${r * 0.11}" fill="#ffb25a"/><circle cx="${r * 0.3}" cy="${r * 0.55}" r="${r * 0.14}" fill="#ffb25a"/><circle cx="${-r * 0.02}" cy="${r * 0.74}" r="${r * 0.08}" fill="#ffb25a"/><path d="M${-r * 0.1} ${-r * 0.9}l${r * 0.2} ${r * 0.3}l${-r * 0.2} ${r * 0.25}l${r * 0.18} ${r * 0.3}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${r * 0.08} ${-r * 0.35}l${r * 0.3} ${r * 0.08}l${r * 0.08} ${r * 0.28}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${-r * 0.1} ${r * 0.18}l${-r * 0.32} ${r * 0.06}l${-r * 0.06} ${r * 0.26}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g><g class="sf"><ellipse class="fr" rx="${r * 0.9}" ry="${r * 0.3}" fill="none" stroke="#ffe58f" stroke-width="1.2" stroke-opacity=".55" opacity="0"/><g class="fz" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.5}" ry="${r * 0.6}" fill="${rg("#bfe9ff")}"/>${[0, 1, 2].map(() => `<g><circle r="4.5" fill="${rg("#dff6ff")}"/><circle r="1.2" fill="#fff"/></g>`).join("")}</g><g class="fb" opacity="0"><circle r="${r * 2}" fill="${rg("#ff7a1a")}"/><circle cy="${-r * 0.15}" r="${r * 1.1}" fill="${rg("#ffd27a")}"/>${[0, 1, 2, 3].map(() => `<ellipse rx="${r * 0.34}" ry="${r * 0.5}" fill="${rg("#ff9a2a")}"/>`).join("")}${[0, 1].map(() => `<ellipse rx="${r * 0.2}" ry="${r * 0.3}" fill="${rg("#ffe08a")}"/>`).join("")}</g><g class="fp" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.4}" ry="${r * 0.55}" fill="${rg("#7ccf3a")}"/><circle r="${r * 1.6}" fill="${rg("#8bd44a")}"/>${[0, 1, 2].map(() => `<circle r="${r * 0.45}" fill="${rg("#9be15d")}"/>`).join("")}${[0, 1, 2].map(() => `<g><circle r="2.2" fill="#8fd14f" fill-opacity=".28" stroke="#d8f5a8" stroke-width=".8"/><circle cx="-.7" cy="-.7" r=".6" fill="#fff" fill-opacity=".85"/></g>`).join("")}${[0, 1].map(() => `<path d="M0 -3C2 0 2 2 0 3C-2 2 -2 0 0 -3Z" fill="#7fc93f"/>`).join("")}</g><g class="fd" opacity="0"><circle r="${r + 4}" fill="none" stroke="#ff4f8b" stroke-width="1.6" stroke-opacity=".7"/><circle class="fd2" r="3" fill="#ff4f8b"/></g><g class="fm" opacity="0"><circle r="10" fill="${rg("#ff4d6d")}"/><circle r="5" fill="none" stroke="#ff6b81" stroke-width="1.4"/><circle r="1.7" fill="#fff"/></g><g class="fh" opacity="0">${[0, 1].map(() => '<path d="M0 3.2C-4.6 0 -4.2 -3.2 -2.1 -3.2C-1 -3.2 0 -2.2 0 -1C0 -2.2 1 -3.2 2.1 -3.2C4.2 -3.2 4.6 0 0 3.2Z" fill="#ff8fc0"/>').join("")}</g><g class="fq" opacity="0">${[0, 1, 2].map(() => '<g><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#4a2f7a" stroke-width="4" stroke-linecap="round"/><circle cy="4.6" r="2" fill="#4a2f7a"/><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#e2c8ff" stroke-width="2" stroke-linecap="round"/><circle cy="4.6" r="1.1" fill="#e2c8ff"/></g>').join("")}</g><g class="ff" opacity="0"><g><path d="M0 -5.5V-0.5" fill="none" stroke="#4a3a9a" stroke-width="5" stroke-linecap="round"/><circle cy="4" r="2.5" fill="#4a3a9a"/><path d="M0 -5.5V-0.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cy="4" r="1.4" fill="#fff"/></g>${[0, 1].map(() => '<path d="M0 -4C2.5 -1 3 1 0 3C-3 1 -2.5 -1 0 -4Z" fill="#9fd8ff" stroke="#fff" stroke-width=".6"/>').join("")}</g><g class="fo" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.35}" ry="${r * 0.55}" fill="${rg("#6fae3a")}"/>${[0, 1, 2, 3, 4].map((i) => {
-    const a = i * 1.2566 + 0.3, bx = Math.cos(a) * r, by = r * 0.9 + Math.sin(a) * r * 0.42, ex = bx * 1.05 + Math.cos(a + 1.1) * 4, ey = by - r * (0.9 + 0.35 * (i * 37 % 3) / 3), d = `M${bx.toFixed(1)} ${by.toFixed(1)}Q${(bx + Math.cos(a + 1.6) * 6).toFixed(1)} ${((by + ey) / 2).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-    return `<path d="${d}" fill="none" stroke="#4f7f2a" stroke-width="3.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8bc34a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="2.6" ry="1.5" fill="#a5d66a" transform="rotate(-30 ${ex.toFixed(1)} ${ey.toFixed(1)})"/>`;
-  }).join("")}</g><g class="fsl" opacity="0"><circle r="6.5" fill="#1f2547" fill-opacity=".85" stroke="#9aa7ff" stroke-width="1.6"/><circle cx="-2.8" r="1" fill="#cfd6ff"/><circle r="1" fill="#cfd6ff"/><circle cx="2.8" r="1" fill="#cfd6ff"/><path d="M-4.6 4.6L4.6 -4.6" stroke="#ff6b81" stroke-width="1.8" stroke-linecap="round"/></g><g class="fa" opacity="0">${[0, 1].map(() => '<path d="M-5 3L0 -2L5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>').join("")}<path d="M-9 0V12M9 0V12M0 4V16" stroke="#e8f4ff" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".7"/></g><g class="fw" opacity="0"><circle r="${r * 1.5}" fill="${rg("#6ec8ff")}"/>${[0, 1, 2].map(() => `<path d="M0 -3C2.200 -.5 2.600 1.600 0 3C-2.600 1.600 -2.200 -.5 0 -3Z" fill="#8fdcff" stroke="#e6f6ff" stroke-width=".5"/>`).join("")}</g></g>` + u.buffs.map((b, i) => `<circle cx="${(i - (u.buffs.length - 1) / 2) * 7}" cy="${r + 8}" r="2.4" fill="${BF[b][1]}"/>`).join("");
+  u.el.innerHTML = (u.type == "banner" ? `<circle r="110" fill="${c}" fill-opacity=".05" stroke="${c}" stroke-opacity=".3" stroke-dasharray="4 7"/>` : "") + `<ellipse cy="${r * 0.9}" rx="${r * 1.7}" ry="${r * 0.75}" fill="${c}" fill-opacity=".16"/><ellipse class="sd" cy="${r * 0.9}" rx="${r * 0.95}" ry="${r * 0.32}" fill="#000" opacity=".35"/><g class="bd">${ap[0]}<g class="tr">${ap[1]}</g><circle class="sh" r="${r + 3}" fill="#94a3b8" fill-opacity=".14" stroke="#cbd5e1" stroke-width="1.4" opacity="0"/><circle class="st" r="${r}" opacity="0"/>${au}</g><g class="ob"></g><g class="ss" opacity="0">${[0, 1, 2, 3].map(() => `<polygon points="${poly(10, 4.6, -90, 0.46)}" fill="#ffe58f" stroke="#fff" stroke-width=".7" stroke-linejoin="round"/>`).join("")}</g><g class="eg" opacity="0"><circle r="${r * 1.9}" fill="${rg("#ff9a2a")}" opacity=".6"/><ellipse rx="${r * 0.72}" ry="${r * 0.92}" fill="#fff3df" stroke="${c}" stroke-width="2"/><circle cx="${-r * 0.32}" cy="${r * 0.62}" r="${r * 0.11}" fill="#ffb25a"/><circle cx="${r * 0.3}" cy="${r * 0.55}" r="${r * 0.14}" fill="#ffb25a"/><circle cx="${-r * 0.02}" cy="${r * 0.74}" r="${r * 0.08}" fill="#ffb25a"/><path d="M${-r * 0.1} ${-r * 0.9}l${r * 0.2} ${r * 0.3}l${-r * 0.2} ${r * 0.25}l${r * 0.18} ${r * 0.3}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${r * 0.08} ${-r * 0.35}l${r * 0.3} ${r * 0.08}l${r * 0.08} ${r * 0.28}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${-r * 0.1} ${r * 0.18}l${-r * 0.32} ${r * 0.06}l${-r * 0.06} ${r * 0.26}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g><g class="sf"><ellipse class="fr" rx="${r * 0.9}" ry="${r * 0.3}" fill="none" stroke="#ffe58f" stroke-width="1.2" stroke-opacity=".55" opacity="0"/><g class="fz" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.5}" ry="${r * 0.6}" fill="${rg("#bfe9ff")}"/>${[0, 1, 2].map(() => `<g><circle r="4.5" fill="${rg("#dff6ff")}"/><circle r="1.2" fill="#fff"/></g>`).join("")}</g><g class="fb" opacity="0"><circle r="${r * 2}" fill="${rg("#ff7a1a")}"/><circle cy="${-r * 0.15}" r="${r * 1.1}" fill="${rg("#ffd27a")}"/>${[0, 1, 2, 3].map(() => `<ellipse rx="${r * 0.34}" ry="${r * 0.5}" fill="${rg("#ff9a2a")}"/>`).join("")}${[0, 1].map(() => `<ellipse rx="${r * 0.2}" ry="${r * 0.3}" fill="${rg("#ffe08a")}"/>`).join("")}</g><g class="fp" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.4}" ry="${r * 0.55}" fill="${rg("#7ccf3a")}"/><circle r="${r * 1.6}" fill="${rg("#8bd44a")}"/>${[0, 1, 2].map(() => `<circle r="${r * 0.45}" fill="${rg("#9be15d")}"/>`).join("")}${[0, 1, 2].map(() => `<g><circle r="2.2" fill="#8fd14f" fill-opacity=".28" stroke="#d8f5a8" stroke-width=".8"/><circle cx="-.7" cy="-.7" r=".6" fill="#fff" fill-opacity=".85"/></g>`).join("")}${[0, 1].map(() => `<path d="M0 -3C2 0 2 2 0 3C-2 2 -2 0 0 -3Z" fill="#7fc93f"/>`).join("")}</g><g class="fd" opacity="0"><circle r="${r + 4}" fill="none" stroke="#ff4f8b" stroke-width="1.6" stroke-opacity=".7"/><circle class="fd2" r="3" fill="#ff4f8b"/></g><g class="fm" opacity="0"><circle r="10" fill="${rg("#ff4d6d")}"/><circle r="5" fill="none" stroke="#ff6b81" stroke-width="1.4"/><circle r="1.7" fill="#fff"/></g><g class="fh" opacity="0">${[0, 1].map(() => '<path d="M0 3.2C-4.6 0 -4.2 -3.2 -2.1 -3.2C-1 -3.2 0 -2.2 0 -1C0 -2.2 1 -3.2 2.1 -3.2C4.2 -3.2 4.6 0 0 3.2Z" fill="#ff8fc0"/>').join("")}</g><g class="fq" opacity="0">${[0, 1, 2].map(() => '<g><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#4a2f7a" stroke-width="4" stroke-linecap="round"/><circle cy="4.6" r="2" fill="#4a2f7a"/><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#e2c8ff" stroke-width="2" stroke-linecap="round"/><circle cy="4.6" r="1.1" fill="#e2c8ff"/></g>').join("")}</g><g class="ff" opacity="0"><g><path d="M0 -5.5V-0.5" fill="none" stroke="#4a3a9a" stroke-width="5" stroke-linecap="round"/><circle cy="4" r="2.5" fill="#4a3a9a"/><path d="M0 -5.5V-0.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cy="4" r="1.4" fill="#fff"/></g>${[0, 1].map(() => '<path d="M0 -4C2.5 -1 3 1 0 3C-3 1 -2.5 -1 0 -4Z" fill="#9fd8ff" stroke="#fff" stroke-width=".6"/>').join("")}</g><g class="fo" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.55}" ry="${r * 0.64}" fill="${rg("#dfe9ff")}"/>${(() => {
+    const cy = r * 0.9, rx = r * 1.45, ry = r * 0.58, N = 8, f1 = (n) => n.toFixed(1);
+    let d = "";
+    for (let i = 0; i < N; i++) {
+      const a = i / N * 6.283 + 0.2;
+      d += `M0 ${f1(cy)}L${f1(Math.cos(a) * rx)} ${f1(cy + Math.sin(a) * ry)}`;
+    }
+    for (const k of [0.34, 0.66, 1]) for (let i = 0; i <= N; i++) {
+      const a = i / N * 6.283 + 0.2, x = Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k;
+      if (i == 0) d += `M${f1(x)} ${f1(y)}`;
+      else {
+        const am = (i - 0.5) / N * 6.283 + 0.2;
+        d += `Q${f1(Math.cos(am) * rx * k * 0.86)} ${f1(cy + Math.sin(am) * ry * k * 0.86)} ${f1(x)} ${f1(y)}`;
+      }
+    }
+    d += `M${f1(-rx * 0.95)} ${f1(cy)}Q${f1(-r * 1.15)} ${f1(-r * 0.2)} ${f1(-r * 0.4)} ${f1(-r * 1.05)}M${f1(rx * 0.95)} ${f1(cy)}Q${f1(r * 1.15)} ${f1(-r * 0.2)} ${f1(r * 0.4)} ${f1(-r * 1.05)}M${f1(-r * 0.5)} ${f1(cy + ry * 0.4)}Q${f1(-r * 0.12)} ${f1(-r * 0.1)} ${f1(-r * 0.1)} ${f1(-r * 1)}M${f1(r * 0.5)} ${f1(cy + ry * 0.4)}Q${f1(r * 0.12)} ${f1(-r * 0.1)} ${f1(r * 0.1)} ${f1(-r * 1)}`;
+    for (const [y0, w] of [[0.55, 0.8], [0.05, 0.92], [-0.45, 0.58]]) d += `M${f1(-r * w)} ${f1(r * y0)}Q0 ${f1(r * (y0 + 0.14))} ${f1(r * w)} ${f1(r * y0)}`;
+    return `<path d="${d}" fill="none" stroke="#6b7690" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path d="${d}" fill="none" stroke="#f4f8ff" stroke-width="1" stroke-linecap="round"/>`;
+  })()}</g><g class="fsl" opacity="0"><circle r="6.5" fill="#1f2547" fill-opacity=".85" stroke="#9aa7ff" stroke-width="1.6"/><circle cx="-2.8" r="1" fill="#cfd6ff"/><circle r="1" fill="#cfd6ff"/><circle cx="2.8" r="1" fill="#cfd6ff"/><path d="M-4.6 4.6L4.6 -4.6" stroke="#ff6b81" stroke-width="1.8" stroke-linecap="round"/></g><g class="fa" opacity="0">${[0, 1].map(() => '<path d="M-5 3L0 -2L5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>').join("")}<path d="M-9 0V12M9 0V12M0 4V16" stroke="#e8f4ff" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".7"/></g><g class="fw" opacity="0"><circle r="${r * 1.5}" fill="${rg("#6ec8ff")}"/>${[0, 1, 2].map(() => `<path d="M0 -3C2.200 -.5 2.600 1.600 0 3C-2.600 1.600 -2.200 -.5 0 -3Z" fill="#8fdcff" stroke="#e6f6ff" stroke-width=".5"/>`).join("")}</g></g>` + u.buffs.map((b, i) => `<circle cx="${(i - (u.buffs.length - 1) / 2) * 7}" cy="${r + 8}" r="2.4" fill="${BF[b][1]}"/>`).join("");
   u.E = {};
   ["sh", "st", "bd", "ob", "sd", "tr", "ss", "sf", "eg"].forEach((k) => u.E[k] = u.el.querySelector("." + k));
   u.E.a = {};
@@ -1343,10 +1428,10 @@ function mk(b) {
 function vis(u) {
   const g = u.d.g || {}, v = Math.hypot(u.vx, u.vy), sp = Math.min(1, v / 50);
   const k = Math.min(1, (clk - u.t0) / 0.28), sb = k >= 1 ? 1 : 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2), br = mode == "edit" ? 1 + 0.03 * Math.sin(clk * 3 + u.id) : 1;
-  const Z = u.z + (g.b ? Math.abs(Math.sin(u.ph)) * g.b * sp : 0) + (g.h ? Math.sin(clk * 2.2 + u.id) * g.h : 0), sq = u.sq + (u.chm > 0 ? 0.11 * Math.pow(Math.max(0, Math.sin(clk * 12)), 4) : 0) + (u.root > 0 ? 0.13 * Math.sin(clk * 17 + u.id) : 0) + (u.cfs > 0 ? 0.09 * Math.sin(clk * 7 + u.id) : 0) + (u.air > 0 ? -0.32 * Math.abs(1 - 2 * (1 - Math.max(0, u.air) / u.airT)) : 0) + (g.q ? g.q * (Math.sin(u.ph * 2) * sp + 0.25 * Math.sin(clk * 3 + u.id)) : 0);
+  const Z = u.z + (u.oz || 0) + (g.b ? Math.pow(Math.abs(Math.sin(u.ph)), g.bp || 1) * g.b * sp : 0) + (g.h ? Math.sin(clk * (g.hf || 2.2) + u.id) * g.h : 0), brt = g.ib ? g.ib * Math.sin(clk * (g.ibf || 2.4) + u.id) * (1 - sp * 0.6) : 0, sq = u.sq + brt + (u.chm > 0 ? 0.11 * Math.pow(Math.max(0, Math.sin(clk * 12)), 4) : 0) + (u.root > 0 ? 0.13 * Math.sin(clk * 17 + u.id) : 0) + (u.cfs > 0 ? 0.09 * Math.sin(clk * 7 + u.id) : 0) + (u.air > 0 ? -0.32 * Math.abs(1 - 2 * (1 - Math.max(0, u.air) / u.airT)) : 0) + (g.q ? g.q * (Math.sin(u.ph * 2) * sp + 0.25 * Math.sin(clk * 3 + u.id)) : 0);
   const ez = u.rsk > 0 ? u.rsk < 0.5 ? 2 * u.rsk * u.rsk : 1 - Math.pow(-2 * u.rsk + 2, 2) / 2 : 0, zs = 1 + Z / 110, sx = (1 + sq * 0.6) * br * sb * zs, sy = (1 - sq * 0.5) * br * sb * zs;
-  const tl = u.tl + (g.w ? g.w * Math.sin(u.ph) * sp : 0) + (g.r ? u.rollA : 0) + (u.d.aim == "body" ? u.fa : 0) + (u.spin > 0 ? clk * 1100 : 0) + 360 * ez;
-  u.el.setAttribute("transform", `translate(${(u.x + u.lx).toFixed(1)},${(u.y + u.ly).toFixed(1)})`);
+  const tl = u.tl + (u.ot || 0) + (g.ln ? g.ln * Math.max(-1, Math.min(1, u.vx / 55)) : 0) + (g.vib ? g.vib * Math.sin(clk * 57 + u.id) * (0.35 + sp) : 0) + (g.w ? g.w * Math.sin(u.ph) * sp : 0) + (g.r ? u.rollA : 0) + (u.d.aim == "body" ? u.fa : 0) + (u.spin > 0 ? clk * 1100 : 0) + 360 * ez;
+  u.el.setAttribute("transform", `translate(${(u.x + u.lx + (u.ox || 0)).toFixed(1)},${(u.y + u.ly + (u.oy || 0)).toFixed(1)})`);
   sa(u.el, "opacity", u.cloak > 0 ? 0.3 : 1);
   u.E.bd.setAttribute("transform", `translate(0,${(-Z).toFixed(1)}) rotate(${(tl + (u.stun > 0 ? Math.sin(clk * 14) * 7 : 0) + (u.cfs > 0 ? Math.sin(clk * 9 + u.id) * 16 : 0) + (u.fear > 0 ? Math.sin(clk * 45) * 5 : 0) + (u.air > 0 ? (() => {
     const k = 1 - Math.max(0, u.air) / u.airT, e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -1364,7 +1449,7 @@ function vis(u) {
   sa(u.hbl, "width", (24 * u.lgw).toFixed(1));
   sa(u.hbf, "fill", hr > 0.3 ? "#e8ecf4" : "#f87171");
   sa(u.E.sh, "opacity", u.sh > 0 || u.guard > 0 || u.cnt > 0 ? 1 : 0);
-  const s = u.egg > 0 ? ["#000", 0] : u.flash > 0 ? ["#fff", 0.8] : u.stun > 0 ? ["#ffe58f", 0.14 + 0.08 * Math.sin(clk * 22)] : u.air > 0 ? ["#e8f4ff", 0.22] : u.chm > 0 ? ["#ff7eb6", 0.26 + 0.1 * Math.sin(clk * 8)] : u.fear > 0 ? ["#7c5cd6", 0.3] : u.cfs > 0 ? [`hsl(${clk * 320 % 360 | 0},90%,66%)`, 0.28] : u.root > 0 ? ["#7cb342", 0.26] : u.sil > 0 ? ["#9aa7ff", 0.22] : u.wet > 0 ? ["#4db8ff", 0.2] : u.drn > 0 ? [u.drc || "#ff4f8b", 0.3 + 0.15 * Math.sin(clk * 34)] : u.glw > 0 ? [u.glc || "#58d68d", 0.32] : u.burn > 0 ? ["#ff7a1a", 0.4] : u.pois > 0 ? ["#6fd13a", 0.4] : u.slow > 0 ? ["#8fdcff", 0.45] : ["#000", 0];
+  const s = u.egg > 0 ? ["#000", 0] : u.flash > 0 ? ["#fff", 0.8] : u.stun > 0 ? ["#ffe58f", 0.14 + 0.08 * Math.sin(clk * 22)] : u.air > 0 ? ["#e8f4ff", 0.22] : u.chm > 0 ? ["#ff7eb6", 0.26 + 0.1 * Math.sin(clk * 8)] : u.fear > 0 ? ["#7c5cd6", 0.3] : u.cfs > 0 ? [`hsl(${clk * 320 % 360 | 0},90%,66%)`, 0.28] : u.root > 0 ? ["#dfe9ff", 0.22] : u.sil > 0 ? ["#9aa7ff", 0.22] : u.wet > 0 ? ["#4db8ff", 0.2] : u.drn > 0 ? [u.drc || "#ff4f8b", 0.3 + 0.15 * Math.sin(clk * 34)] : u.glw > 0 ? [u.glc || "#58d68d", 0.32] : u.burn > 0 ? ["#ff7a1a", 0.4] : u.pois > 0 ? ["#6fd13a", 0.4] : u.slow > 0 ? ["#8fdcff", 0.45] : ["#000", 0];
   sa(u.E.st, "fill", s[0]);
   sa(u.E.st, "opacity", s[1]);
   statusFx(u, Z);
@@ -1521,7 +1606,9 @@ function statusFx(u, Z) {
     });
   } else A(ff, 0);
   if (on.o) {
+    const ak = Math.min(1, (clk - (u.rts || 0)) / 0.2), pop = 1 + 0.4 * Math.pow(1 - ak, 2), st = Math.sin(clk * 15 + u.id) * 1.6;
     A(fo, Math.min(1, u.root * 3).toFixed(2));
+    fo.setAttribute("transform", `translate(0 ${(-Z * 0.6).toFixed(1)}) rotate(${st.toFixed(1)}) scale(${pop.toFixed(3)})`);
   } else A(fo, 0);
   if (on.l) {
     A(fsl, 1);
@@ -1742,7 +1829,7 @@ function wave(x, y, r, c, w = 2.5) {
     g.setAttribute("opacity", (1 - k * k).toFixed(2));
   });
 }
-function impact(x, y, ang, c, a) {
+function impact(x, y, ang, c, a, style, team) {
   flashAt(x, y, 7 + Math.min(8, a * 0.25), c, 0.1);
   const ln = ce("g", {});
   for (let i = -1; i <= 1; i++) {
@@ -1757,6 +1844,79 @@ function impact(x, y, ang, c, a) {
   burst(x, y, c, Math.min(5, 2 + (a / 9 | 0)), 110, 0.32, 1.6);
   if (a >= 10) wave(x, y, 12 + a * 0.5, c, 1.4);
   if (a >= 16) smoke(x, y + 4, "#9aa3b5", 2, 9);
+  const P = pal(team);
+  if (style == "blunt") {
+    dust(x, y + 4, 3, 8, 50);
+    wave(x, y, 9 + Math.min(10, a * 0.4), c, 1.4);
+  } else if (style == "flame") for (let i = 0; i < 4; i++) pt1(x, y, (Math.random() - 0.5) * 40, -30 - Math.random() * 30, i % 2 ? P.y : P.s, 0.6, 1.6, -40);
+  else if (style == "frost") for (let i = 0; i < 5; i++) pt1(x, y, (Math.random() - 0.5) * 70, (Math.random() - 0.5) * 50, "#e8f8ff", 0.7, 1.4, 90);
+  else if (style == "elec") sparks(x, y, ang, P.h, 6, 16, 6.28);
+  else if (style == "toxic") for (let i = 0; i < 4; i++) pt1(x, y, (Math.random() - 0.5) * 50, -20 - Math.random() * 20, P.s, 0.7, 1.8, 220);
+  else if (style == "splash") for (let i = 0; i < 6; i++) {
+    const aa = ang + (Math.random() - 0.5) * 2.2, v = 50 + Math.random() * 60;
+    pt1(x, y, Math.cos(aa) * v, Math.sin(aa) * v - 30, P.h, 0.55, 1.5, 300);
+  } else if (style == "holy") for (let i = 0; i < 4; i++) pt1(x + (Math.random() - 0.5) * 10, y, (Math.random() - 0.5) * 16, -24 - Math.random() * 14, "#fff3c4", 0.7, 1.4, -10);
+  else if (style == "ghost") for (let i = 0; i < 3; i++) pt1(x, y, (Math.random() - 0.5) * 20, -14 - Math.random() * 10, P.h, 1, 1.8, -6);
+  else if (style == "pierce") {
+    const e = ce("line", { stroke: "#fff", "stroke-width": 1.6, "stroke-linecap": "round" });
+    fx(e, 0.14, (k) => {
+      e.setAttribute("x1", (x - Math.cos(ang) * 26 * (1 - k)).toFixed(1));
+      e.setAttribute("y1", (y - Math.sin(ang) * 26 * (1 - k)).toFixed(1));
+      e.setAttribute("x2", (x + Math.cos(ang) * 8).toFixed(1));
+      e.setAttribute("y2", (y + Math.sin(ang) * 8).toFixed(1));
+      e.setAttribute("opacity", (1 - k).toFixed(2));
+    });
+  }
+}
+// 공격 순간의 몸짓: 유닛 성격(atk)에 따라 반동/돌진/튀기/회전이 달라진다
+function atkFx(u, ux, uy) {
+  const a = u.d.g.atk;
+  if (a == "lunge") {
+    u.ox = (u.ox || 0) + ux * 7;
+    u.oy = (u.oy || 0) + uy * 7;
+    u.sq = -0.3;
+  } else if (a == "recoil") {
+    u.ox = (u.ox || 0) - ux * 5;
+    u.oy = (u.oy || 0) - uy * 5;
+    u.sq = 0.32;
+  } else if (a == "pulse") u.sq = -0.22;
+  else if (a == "bounce") {
+    u.oz = (u.oz || 0) + 7;
+    u.sq = 0.28;
+  } else if (a == "stomp") {
+    u.oz = (u.oz || 0) + 6;
+    u.sq = 0.4;
+    dust(u.x, u.y + u.r * 0.8, 2, u.r, 40);
+  } else if (a == "twist") u.ot = (u.ot || 0) + 220 * (Math.random() < 0.5 ? 1 : -1);
+  else if (a == "upper") {
+    u.oz = (u.oz || 0) + 9;
+    u.oy = (u.oy || 0) - 3;
+    u.sq = -0.36;
+  }
+}
+// 이동 중 남기는 발자취: 유닛 성격(tr)에 따라 먼지/불씨/물방울/반짝임/전기 등
+function trailFx(u) {
+  const t = u.d.g.tr, P = pal(u.team), r = u.r, x = u.x + (Math.random() - 0.5) * r, y = u.y + r * 0.6 + (Math.random() - 0.5) * 3;
+  if (t == "dust" || t == "puff") dust(x, y, 1, r * 0.8, t == "dust" ? 26 : 16);
+  else if (t == "sparkle") pt1(x, u.y + (Math.random() - 0.5) * r, (Math.random() - 0.5) * 10, -8, P.y, 0.7, 1.3, -4);
+  else if (t == "ember") pt1(x, u.y - r * 0.2, (Math.random() - 0.5) * 14, -26, P.s, 0.65, 1.5, -30);
+  else if (t == "drip") pt1(x, u.y + r * 0.4, (Math.random() - 0.5) * 8, 6, P.h, 0.5, 1.4, 260);
+  else if (t == "smoke") smoke(x, y, "#7d8497", 1, 6);
+  else if (t == "wisp") pt1(x, u.y - r * 0.1, (Math.random() - 0.5) * 8, -12, P.h, 1, 1.6, -4);
+  else if (t == "spark") pt1(x, u.y + (Math.random() - 0.5) * r, (Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60, "#ffe08a", 0.25, 1.1, 0);
+  else if (t == "elec") sparks(x, u.y, Math.random() * 6.28, P.h, 2, 9, 6.28);
+  else if (t == "frost") pt1(x, y, (Math.random() - 0.5) * 8, 4, "#e8f8ff", 0.8, 1.3, 20);
+  else if (t == "spore") pt1(x, u.y, (Math.random() - 0.5) * 12, -10, Math.random() < 0.5 ? "#d9a6ff" : "#9ee37d", 0.9, 1.6, -4);
+  else if (t == "heart") heartFx(x, u.y - r * 0.5, 0.45, 0.7, "#ff8fc0", 0, -10);
+  else if (t == "bubble") {
+    const e = ce("circle", { fill: "none", stroke: P.h, "stroke-width": 0.9 }), bx = x, by = u.y;
+    fx(e, 0.8, (k) => {
+      e.setAttribute("cx", (bx + Math.sin(k * 8) * 2).toFixed(1));
+      e.setAttribute("cy", (by - k * 14).toFixed(1));
+      e.setAttribute("r", (1.4 + k * 2).toFixed(1));
+      e.setAttribute("opacity", (1 - k).toFixed(2));
+    });
+  }
 }
 function smoke(x, y, c, n, R2) {
   for (let i = 0; i < n; i++) {
@@ -1840,14 +2000,6 @@ function hit(s, u, a, o = {}) {
       u.wsc = clk + 1.2;
       stn(u, 0.45);
       sparks(u.x, u.y, 0, "#bfe9ff", 8, 24, 6.28);
-    }
-  }
-  // 처형자: 제어당한 적에게 1.8배, 체력 15% 이하면 처형
-  if (s && s.type == "exec" && !dot && !o.nr) {
-    if (isCC(u)) a *= 1.8;
-    if (u.hp - a < u.max * 0.15) {
-      a = Math.max(a, u.hp + 1);
-      burst(u.x, u.y, "#fff", 8, 140, 0.4, 2);
     }
   }
   if (u.guard > 0) a *= 0.4;
@@ -1950,7 +2102,7 @@ function hit(s, u, a, o = {}) {
   u.flash = 0.09;
   u.sq = Math.min(0.5, 0.15 + a / 50);
   const ang = s ? Math.atan2(u.y - s.y, u.x - s.x) : Math.random() * 6.28, big = a >= 18;
-  impact(u.x, u.y, ang, s ? TC[s.team] : "#fff", a);
+  impact(u.x, u.y, ang, s ? TC[s.team] : "#fff", a, s && s.d.g ? s.d.g.imp : null, s ? s.team : 0);
   if (a > 0) dn(u, Math.max(1, Math.round(a)), big ? "#ffd166" : "#fff", big);
   if (big) {
     hstop(0.04);
@@ -2229,6 +2381,12 @@ function kill(u) {
     return;
   }
   if (u.last && u.last !== u) u.last.sts.k++;
+  // 처형자: 적을 처치하면 스킬 쿨다운 초기화
+  if (u.last && u.last.type == "reaper" && !u.last.dead && u.last.team !== u.team) {
+    u.last.sk = 0;
+    flashAt(u.last.x, u.last.y, u.last.r + 8, "#fff", 0.2);
+    wave(u.last.x, u.last.y, u.last.r + 10, TC[u.last.team], 1.6);
+  }
   u.sts.die = bT;
   soul(u);
   u.dead = true;
@@ -2298,7 +2456,8 @@ function cc(o, k, t, src, extra) {
   } else if (k == "fear") {
     o.pre = null;
   } else if (k == "root") {
-    burst(o.x, o.y + o.r * 0.8, "#9ccc65", 8, 70, 0.4, 1.8);
+    o.rts = clk;
+    burst(o.x, o.y + o.r * 0.8, "#f4f8ff", 8, 70, 0.4, 1.6);
   }
   return true;
 }
@@ -2609,29 +2768,6 @@ const SK = {
       });
     }
   },
-  blink(u, t, bd) {
-    if (t && bd > 45) return pre(u, 0.14, () => {
-      if (t.dead) return;
-      const q = Math.hypot(t.x - u.x, t.y - u.y) || 1, k = (t.r + u.r + 3) / q;
-      wave(u.x, u.y, 16, TC[u.team], 1.5);
-      burst(u.x, u.y + u.r * 0.6, "rgba(255,255,255,.5)", 6, 80, 0.4);
-      hopTo(u, t.x + (t.x - u.x) * k, t.y + (t.y - u.y) * k, 0.46, 38, (v) => {
-        wave(v.x, v.y, 62, TC[v.team], 3);
-        wave(v.x, v.y, 34, "#fff", 1.4);
-        flashAt(v.x, v.y, 48, TC[v.team], 0.3);
-        cracks(v.x, v.y, 44);
-        burst(v.x, v.y + v.r * 0.6, "rgba(255,255,255,.5)", 10, 130, 0.4);
-        sparks(v.x, v.y, 0, "#fff", 8, 20, 6.28);
-        shake = Math.max(shake, 2.5);
-        for (const o of enemiesNear(v, 60)) {
-          const dd = Math.hypot(o.x - v.x, o.y - v.y);
-          hit(v, o, Math.max(8, 14 * (1 - dd / 90)));
-          push(o, v, 220 * Math.max(0.3, 1 - dd / 110));
-        }
-        v.cd = 0;
-      });
-    });
-  },
   tank(u, t, bd) {
     if (t && bd < 70) {
       u.slam = 0.34;
@@ -2875,17 +3011,6 @@ const SK = {
       return 1;
     }
   },
-  banner(u, t) {
-    if (t) {
-      wave(u.x, u.y, 110, TC[u.team], 2.5);
-      u.bounce = 0.35;
-      for (const o of units) if (!o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 110) {
-        o.th = 3;
-        wave(o.x, o.y, 14, TC[u.team], 1.5);
-      }
-      return 1;
-    }
-  },
   meteor(u, t, bd) {
     if (t && bd < 300) {
       const c = TC[u.team], ts = units.filter((o) => !o.dead && !(o.cloak > 0) && o.team !== u.team && Math.hypot(o.x - u.x, o.y - u.y) < 320).sort(() => Math.random() - 0.5).slice(0, 3);
@@ -3019,17 +3144,6 @@ const SK = {
     }, 1);
   },
   // 속박: 덩굴 투척
-  vine(u, t, bd) {
-    if (t && t.team !== u.team && bd > 30 && bd < 180) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const tx = t.x, ty = t.y;
-      toss(u, tx, ty, "#8bc34a", () => {
-        wave(tx, ty, 32, "#9ccc65", 2.5);
-        for (const o of near(tx, ty, u.team, 32)) if (cc(o, "root", 2.6, u)) hit(u, o, 4, { nr: 1 });
-      });
-      u.bounce = 0.3;
-    }, 0, t);
-  },
   // 침묵: 스킬 봉인
   mute(u, t, bd) {
     if (t && t.team !== u.team && bd > 20 && bd < 190) return pre(u, 0.25, () => {
@@ -3112,39 +3226,7 @@ const SK = {
     }, 0, t);
   },
   // 정화: 상태이상 아군 정화 + 잠시 면역
-  purify(u) {
-    const NEG = ["stun", "chm", "cfs", "fear", "root", "sil", "burn", "pois", "slow", "drn", "mk", "wet"];
-    const al = units.filter((o) => !o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 150 && NEG.some((k) => o[k] > 0)).sort((a, b) => NEG.filter((k) => b[k] > 0).length - NEG.filter((k) => a[k] > 0).length)[0];
-    if (!al) return;
-    return pre(u, 0.2, () => {
-      if (al.dead) return;
-      for (const k of NEG) al[k] = 0;
-      al.ci = al.ci || {};
-      for (const k in CC) al.ci[k] = clk + 2.2;
-      al.sti = Math.max(al.sti || 0, 2.2);
-      const h0 = al.hp;
-      al.hp = Math.min(al.max, al.hp + 10);
-      u.sts.h += al.hp - h0;
-      beam(u.x, u.y, al.x, al.y, "#fff3c4", 2, 0.3);
-      wave(al.x, al.y, 28, "#ffe9a0", 2);
-      flashAt(al.x, al.y, 32, "#fff3c4", 0.3);
-      sparks(al.x, al.y, -1.57, "#fff", 8, 26, 6.28);
-      plusFx(al.x, al.y, 3);
-    }, 0);
-  },
   // 처형: 약한/제어당한 적에게 도약
-  exec(u, t, bd) {
-    if (t && t.team !== u.team && bd > 60 && bd < 200 && (t.hp < t.max * 0.7 || isCC(t) || t.wet > 0 || bd > 110)) return pre(u, 0.18, () => {
-      if (t.dead) return;
-      const q = Math.hypot(t.x - u.x, t.y - u.y) || 1, k = (t.r + u.r + 2) / q;
-      hopTo(u, t.x - (t.x - u.x) * k, t.y - (t.y - u.y) * k, 0.4, 30, (v) => {
-        wave(v.x, v.y, 36, TC[v.team], 2.5);
-        cracks(v.x, v.y, 30);
-        shake = Math.max(shake, 2);
-        for (const e of near(v.x, v.y, v.team, v.r + 14)) hit(v, e, v.dmg * 1.2, { nr: 1 });
-      });
-    }, 0, t);
-  },
   // 연결: 다친 아군과 튼튼한 아군의 피해 분담
   link(u) {
     const al = units.filter((o) => !o.dead && o.team === u.team && o !== u && !(o.lnt > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 230);
@@ -3168,63 +3250,98 @@ const SK = {
       }
     }, 1);
   },
-  cloud(u, t, bd) {
-    if (t && bd > 40 && bd < 230) return pre(u, 0.25, () => {
+  // 견인: 후방의 적을 가장 강한 근접 아군 앞으로 끌어온다
+  tow(u, t, bd) {
+    if (!t || t.team === u.team || bd > 280 || bd < 60) return;
+    const an = units.filter((o) => !o.dead && o.team === u.team && o !== u && o.d.range < 30 && Math.hypot(o.x - t.x, o.y - t.y) < 330).sort((a, b) => b.dmg - a.dmg)[0] || u;
+    return pre(u, 0.15, () => {
+      if (t.dead || an.dead) return;
+      const mp = mzp(u), e = ce("line", { stroke: "#e8ecf4", "stroke-width": 2.4, "stroke-linecap": "round" }), tx = t.x, ty = t.y;
+      fx(e, 0.3, (k) => {
+        const q = Math.min(1, k * 3.5);
+        e.setAttribute("x1", mp[0]);
+        e.setAttribute("y1", mp[1]);
+        e.setAttribute("x2", mp[0] + (tx - mp[0]) * q);
+        e.setAttribute("y2", mp[1] + (ty - mp[1]) * q);
+        e.setAttribute("opacity", k < 0.5 ? 1 : 1 - (k - 0.5) * 2);
+      });
+      later(0.1, () => {
+        if (t.dead || u.dead || an.dead) return;
+        const q = Math.hypot(t.x - an.x, t.y - an.y) || 1;
+        hit(u, t, 6, { nr: 1 });
+        t.pre = null;
+        t.hop = null;
+        t.dash = 0;
+        t.spin = 0;
+        t.slam = 0;
+        t.grav = 0;
+        t.pl = { t: 0, dur: Math.max(0.25, Math.min(0.55, q / 600)), sx: t.x, sy: t.y, ux: (t.x - an.x) / q, uy: (t.y - an.y) / q, h: an };
+        wave(t.x, t.y, 22, "#e8ecf4", 2);
+        sparks(t.x, t.y, Math.atan2(an.y - t.y, an.x - t.x), "#fff", 8, 26, 1);
+      });
+    }, 0, t);
+  },
+  // 포획: 그물 (끌려오거나 제어당한 적은 완전히 포획)
+  net(u, t, bd) {
+    if (t && t.team !== u.team && bd > 30 && bd < 190) return pre(u, 0.25, () => {
       if (t.dead) return;
-      const tx = t.x + t.vx * 0.3, ty = t.y + t.vy * 0.3;
-      toss(u, tx, ty, "#9ccc65", () => zone(tx, ty, u, 58, 6, "#8bc34a", (o, z) => {
-        if (o.team !== z.team) {
-          dmgT(o, 2.5, "#b6e36b", z.src);
-          o.drn = 0.6;
-          o.drc = "#8bc34a";
-          pt1(o.x, o.y, (Math.random() - 0.5) * 30, -26, "#9ccc65", 0.6, 2.2);
+      const tx = t.x + t.vx * 0.2, ty = t.y + t.vy * 0.2;
+      toss(u, tx, ty, "#cfd6e4", () => {
+        wave(tx, ty, 42, "#cfd6e4", 2.2);
+        for (const o of near(tx, ty, u.team, 42)) {
+          const caught = o.pld > clk || o.stun > 0 || o.air > 0 || o.root > 0;
+          cc(o, "root", caught ? 2.6 : 1.8, u);
+          if (caught) {
+            stn(o, 1);
+            cc(o, "sil", 2.6, u);
+          }
+          const g = ce("g", {}), ox = o.x, oy = o.y, rr = o.r + 10;
+          g.appendChild(ce("circle", { r: rr, fill: "none", stroke: "#fff", "stroke-width": 1.3 }));
+          g.appendChild(ce("path", { d: `M${-rr} 0H${rr}M0 ${-rr}V${rr}M${-rr * 0.7} ${-rr * 0.7}L${rr * 0.7} ${rr * 0.7}M${rr * 0.7} ${-rr * 0.7}L${-rr * 0.7} ${rr * 0.7}`, stroke: "#fff", "stroke-width": 1.1, fill: "none" }));
+          fx(g, caught ? 1.2 : 0.8, (k) => {
+            g.setAttribute("transform", `translate(${(o.dead ? ox : o.x).toFixed(1)} ${(o.dead ? oy : o.y).toFixed(1)}) scale(${(0.6 + 0.4 * Math.min(1, k * 6)).toFixed(2)})`);
+            g.setAttribute("opacity", (k < 0.6 ? 0.85 : 1 - (k - 0.6) / 0.4).toFixed(2));
+          });
         }
-      }, 0, "cloud"));
+      });
       u.bounce = 0.3;
     }, 0, t);
   },
-  sanct(u, t) {
-    let b = null, r = 0.85;
-    for (const o of units) if (!o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 170 && o.hp / o.max < r) {
-      r = o.hp / o.max;
-      b = o;
-    }
-    if (b) {
-      zone(b.x, b.y, u, 60, 5, "#7dffb0", (o, z) => {
-        if (o.team === z.team && o.hp < o.max) {
-          o.hp = Math.min(o.max, o.hp + 4);
-          plusFx(o.x, o.y - 4, 1);
+  // 분쇄: 붙잡힌 적을 들어 적 무리 한복판에 던진다
+  crush(u) {
+    const c = units.filter((o) => !o.dead && o.team !== u.team && !(o.cloak > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 72 + o.r).sort((a, b) => (b.pld > clk || isCC(b)) - (a.pld > clk || isCC(a)) || Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))[0];
+    if (!c) return;
+    return pre(u, 0.25, () => {
+      if (c.dead || u.dead) return;
+      const others = units.filter((o) => !o.dead && o.team !== u.team && o !== c);
+      let lx, ly;
+      if (others.length) {
+        const cx = others.reduce((a, o) => a + o.x, 0) / others.length, cy = others.reduce((a, o) => a + o.y, 0) / others.length, q = Math.hypot(cx - u.x, cy - u.y) || 1, d = Math.min(130, q);
+        lx = u.x + (cx - u.x) / q * d;
+        ly = u.y + (cy - u.y) / q * d;
+      } else {
+        lx = u.x + (c.x - u.x) * 2;
+        ly = u.y + (c.y - u.y) * 2;
+      }
+      for (const k of ["pre", "hop", "pl"]) c[k] = null;
+      c.dash = c.spin = c.slam = c.stun = 0;
+      hit(u, c, 6, { nr: 1 });
+      wave(c.x, c.y, c.r + 14, "#fff", 2);
+      hopTo(c, lx, ly, 0.55, 52, (v) => {
+        wave(v.x, v.y, 40, TC[u.team], 2.5);
+        dust(v.x, v.y + v.r * 0.7, 10, v.r + 10, 100);
+        cracks(v.x, v.y + v.r * 0.6, 26);
+        shake = Math.max(shake, 3.5);
+        hstop(0.05);
+        hit(u, v, 18, { nr: 1 });
+        stn(v, 0.7);
+        for (const e of near(v.x, v.y, u.team, 38)) if (e !== v) {
+          hit(u, e, 12, { nr: 1 });
+          push(e, v, 170);
+          stn(e, 0.4);
         }
-      }, 0, "heal");
-      u.bounce = 0.3;
-      return 1;
-    }
-  },
-  swap(u, t, bd) {
-    if (t && bd > 80 && bd < 260) return pre(u, 0.2, () => {
-      if (t.dead) return;
-      const ax = u.x, ay = u.y, bx = t.x, by = t.y;
-      portal(ax, ay, TC[u.team]);
-      portal(bx, by, TC[u.team]);
-      beam(ax, ay, bx, by, TC[u.team], 2, 0.25);
-      u.x = bx;
-      u.y = by;
-      t.x = ax;
-      t.y = ay;
-      u.vx = u.vy = t.vx = t.vy = 0;
-      t.pre = null;
-      stn(t, 0.6);
-      hit(u, t, 8, { nr: 1 });
-      shake = Math.max(shake, 2);
-    }, 0, t);
-  },
-  engi(u, t) {
-    if (t && units.filter((o) => o.owner === u.id && !o.dead).length < 2) return pre(u, 0.3, () => {
-      const a = Math.random() * 6.28;
-      pend.push({ x: u.x, y: u.y, team: u.team, type: "sentry", buffs: [...u.buffs], lv: u.lv, owner: u.id, hopTo: { x: u.x + Math.cos(a) * 40, y: u.y + Math.sin(a) * 40 } });
-      portal(u.x, u.y, TC[u.team]);
-      u.bounce = 0.3;
-    });
+      });
+    }, 0);
   },
   volley(u, t, bd) {
     if (t && bd < 170) return pre(u, 0.2, () => {
@@ -3234,18 +3351,28 @@ const SK = {
       });
     }, 0, t);
   },
-  reaper(u, t, bd) {
-    if (t && t.hp < t.max * 0.35 && bd < 220) return pre(u, 0.15, () => {
+  blink(u, t, bd) {
+    if (t && bd > 45) return pre(u, 0.14, () => {
       if (t.dead) return;
-      hopTo(u, t.x, t.y, 0.3, 26, (v) => {
-        if (!t.dead) {
-          hit(v, t, 40);
-          wave(v.x, v.y, 34, "#fff", 2.5);
-          sparks(v.x, v.y, 0, "#fff", 10, 26, 6.28);
+      const q = Math.hypot(t.x - u.x, t.y - u.y) || 1, k = (t.r + u.r + 3) / q;
+      wave(u.x, u.y, 16, TC[u.team], 1.5);
+      burst(u.x, u.y + u.r * 0.6, "rgba(255,255,255,.5)", 6, 80, 0.4);
+      hopTo(u, t.x + (t.x - u.x) * k, t.y + (t.y - u.y) * k, 0.46, 38, (v) => {
+        wave(v.x, v.y, 62, TC[v.team], 3);
+        wave(v.x, v.y, 34, "#fff", 1.4);
+        flashAt(v.x, v.y, 48, TC[v.team], 0.3);
+        cracks(v.x, v.y, 44);
+        burst(v.x, v.y + v.r * 0.6, "rgba(255,255,255,.5)", 10, 130, 0.4);
+        sparks(v.x, v.y, 0, "#fff", 8, 20, 6.28);
+        shake = Math.max(shake, 2.5);
+        for (const o of enemiesNear(v, 60)) {
+          const dd = Math.hypot(o.x - v.x, o.y - v.y);
+          hit(v, o, Math.max(8, 14 * (1 - dd / 90)));
+          push(o, v, 220 * Math.max(0.3, 1 - dd / 110));
         }
         v.cd = 0;
       });
-    }, 0, t);
+    });
   },
   twister(u, t, bd) {
     if (t && bd > 30 && bd < 240) return pre(u, 0.25, () => {
@@ -3273,30 +3400,71 @@ const SK = {
       u.bounce = 0.3;
     }, 0, t);
   },
-  bolt(u, t, bd) {
-    if (t && bd < 300) {
-      const o = units.filter((e) => !e.dead && !(e.cloak > 0) && e.team !== u.team && Math.hypot(e.x - u.x, e.y - u.y) < 320).sort((a, b) => b.hp - a.hp)[0] || t;
-      return pre(u, 0.25, () => {
-        if (o.dead) return;
-        const tx = o.x, ty = o.y, m = ce("circle", { cx: tx, cy: ty, fill: pal(u.team).h, "fill-opacity": 0.1, stroke: pal(u.team).h, "stroke-width": 1.6 });
-        fx(m, 0.7, (k) => {
-          m.setAttribute("r", (30 - 18 * k).toFixed(1));
-          m.setAttribute("opacity", (0.4 + 0.6 * Math.abs(Math.sin(k * 16))).toFixed(2));
-        });
-        later(0.7, () => {
-          zap({ x: tx + 14, y: ty - 250 }, { x: tx, y: ty });
-          zap({ x: tx - 10, y: ty - 130 }, { x: tx, y: ty });
-          flashAt(tx, ty, 60, pal(u.team).h, 0.35);
-          wave(tx, ty, 46, pal(u.team).h, 3);
-          shake = Math.max(shake, 3.5);
-          flash = Math.max(flash, 0.3);
-          for (const e of near(tx, ty, u.team, 26)) {
-            hit(u, e, e === o ? 24 : 12, { nr: 1 });
-            stn(e, 0.5);
+  reaper(u, t, bd) {
+    if (t && t.hp < t.max * 0.4 && bd < 220) return pre(u, 0.15, () => {
+      if (t.dead) return;
+      hopTo(u, t.x, t.y, 0.3, 26, (v) => {
+        if (!t.dead) {
+          hit(v, t, 40);
+          wave(v.x, v.y, 34, "#fff", 2.5);
+          sparks(v.x, v.y, 0, "#fff", 10, 26, 6.28);
+        }
+        v.cd = 0;
+      });
+    }, 0, t);
+  },
+  banner(u, t) {
+    if (t) {
+      wave(u.x, u.y, 110, TC[u.team], 2.5);
+      u.bounce = 0.35;
+      for (const o of units) if (!o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 110) {
+        o.th = 3;
+        wave(o.x, o.y, 14, TC[u.team], 1.5);
+      }
+      return 1;
+    }
+  },
+  carpet(u, t, bd) {
+    if (t && bd < 260) {
+      const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd, ox = u.x, oy = u.y, c = TC[u.team];
+      beam(ox, oy, ox + dx * 260, oy + dy * 260, c, 1.2, 0.4);
+      return pre(u, 0.4, () => {
+        for (let i = 0; i < 6; i++) later(i * 0.1, () => {
+          const x = ox + dx * (50 + i * 38), y = oy + dy * (50 + i * 38);
+          fireball(x, y, 26, u.team);
+          wave(x, y, 30, c, 2);
+          decal(x, y, 16, "#000", 0.3);
+          shake = Math.max(shake, 1.8);
+          for (const e of near(x, y, u.team, 26)) {
+            hit(u, e, 12, { nr: 1 });
+            push(e, { x, y }, 180);
           }
         });
-      }, 0, o);
+      }, 0, t);
     }
+  },
+  cloud(u, t, bd) {
+    if (t && bd > 40 && bd < 230) return pre(u, 0.25, () => {
+      if (t.dead) return;
+      const tx = t.x + t.vx * 0.3, ty = t.y + t.vy * 0.3;
+      toss(u, tx, ty, "#9ccc65", () => zone(tx, ty, u, 58, 6, "#8bc34a", (o, z) => {
+        if (o.team !== z.team) {
+          dmgT(o, 2.5, "#b6e36b", z.src);
+          o.drn = 0.6;
+          o.drc = "#8bc34a";
+          pt1(o.x, o.y, (Math.random() - 0.5) * 30, -26, "#9ccc65", 0.6, 2.2);
+        }
+      }, 0, "cloud"));
+      u.bounce = 0.3;
+    }, 0, t);
+  },
+  engi(u, t) {
+    if (t && units.filter((o) => o.owner === u.id && !o.dead).length < 2) return pre(u, 0.3, () => {
+      const a = Math.random() * 6.28;
+      pend.push({ x: u.x, y: u.y, team: u.team, type: "sentry", buffs: [...u.buffs], lv: u.lv, owner: u.id, hopTo: { x: u.x + Math.cos(a) * 40, y: u.y + Math.sin(a) * 40 } });
+      portal(u.x, u.y, TC[u.team]);
+      u.bounce = 0.3;
+    });
   },
   spike(u, t, bd) {
     if (t && bd < 230) {
@@ -3321,35 +3489,15 @@ const SK = {
       }, 0, t);
     }
   },
-  carpet(u, t, bd) {
-    if (t && bd < 260) {
-      const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd, ox = u.x, oy = u.y, c = TC[u.team];
-      beam(ox, oy, ox + dx * 260, oy + dy * 260, c, 1.2, 0.4);
-      return pre(u, 0.4, () => {
-        for (let i = 0; i < 6; i++) later(i * 0.1, () => {
-          const x = ox + dx * (50 + i * 38), y = oy + dy * (50 + i * 38);
-          fireball(x, y, 26, u.team);
-          wave(x, y, 30, c, 2);
-          decal(x, y, 16, "#000", 0.3);
-          shake = Math.max(shake, 1.8);
-          for (const e of near(x, y, u.team, 26)) {
-            hit(u, e, 12, { nr: 1 });
-            push(e, { x, y }, 180);
-          }
-        });
-      }, 0, t);
-    }
-  },
   taunt(u, t, bd) {
-    const es = enemiesNear(u, 130);
+    const es = enemiesNear(u, 100);
     if (es.length) {
       es.forEach((o) => {
         o.tgt = u;
-        o.rt = 2.5;
+        o.rt = 1.6;
       });
-      u.guard = 2.5;
-      wave(u.x, u.y, 130, TC[u.team], 2.5);
-      wave(u.x, u.y, 70, "#fff", 1.2);
+      u.guard = 1.5;
+      wave(u.x, u.y, 100, TC[u.team], 2.5);
       u.bounce = 0.35;
       shake = Math.max(shake, 1.5);
       return 1;
@@ -3426,19 +3574,6 @@ const SK = {
       return 1;
     }
   },
-  comet(u, t, bd) {
-    if (t && bd > 60 && bd < 260) {
-      const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd;
-      beam(u.x, u.y, u.x + dx * 170, u.y + dy * 170, TC[u.team], 1.6, 0.25);
-      return pre(u, 0.25, () => {
-        u.dvx = dx;
-        u.dvy = dy;
-        u.dash = 0.5;
-        u.hs2 = new Set();
-        burst(u.x, u.y, TC[u.team], 8, 120, 0.3);
-      });
-    }
-  },
   laser(u, t, bd) {
     if (t && bd < 230) {
       const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd, c = TC[u.team], e = ce("line", { stroke: c, "stroke-dasharray": "5 5" });
@@ -3510,7 +3645,7 @@ const MOB = new Set(Object.keys(SK).filter((k) => /hopTo\(u|u\.dash =|u\.slam =|
 
 // ======== 기본 질주: 사거리 차이로 싸움이 안 될 때 추격/도주를 위해 잠깐 빨라진다 ========
 // 젖음 + 전기 상호작용 대상 (공격자 종류)
-const ELEC_T = new Set(["bolt", "chain", "tempest"]);
+const ELEC_T = new Set(["chain", "tempest"]);
 // 제어(CC) 상태 여부: 처형자 추가 피해 판정용
 const isCC = (u) => u.stun > 0 || u.air > 0 || u.chm > 0 || u.root > 0 || u.fear > 0 || u.cfs > 0 || u.sil > 0 || u.slow > 0;
 // 연결(피해 분담) 선
@@ -3799,6 +3934,7 @@ function step(dt) {
         u.pl = null;
         u.stun = 0.7;
         u.sti = 1.6;
+        u.pld = clk + 3; // 끌려온 직후: 포획/분쇄 연계 대상
         if (!h.dead) h.cd = 0;
         wave(u.x, u.y, u.r + 16, "#e8ecf4", 2.5);
         sparks(u.x, u.y, Math.atan2(u.y - by, u.x - bx), "#fff", 10, 24, 1.4);
@@ -4113,6 +4249,7 @@ function step(dt) {
         shake = Math.max(shake, 2.5);
       }
       u.cd = d.acd / rv / bz;
+      atkFx(u, ux, uy);
       if (d.range > 40) shoot(u, tg, dm, false);
       else {
         u.lg = 0.12;
@@ -4174,7 +4311,13 @@ function step(dt) {
         if (g.du && sp > 20) burst(u.x, u.y + u.r * 0.8, "rgba(255,255,255,.5)", 3, 50, 0.4, 1.6);
       }
       if (Math.abs(u.vx) > 14) u.dir = u.vx > 0 ? 1 : -1;
+      if (g.tr && Math.random() < dt * (g.trr || 3) * Math.min(1.6, sp / 40)) trailFx(u);
     }
+    const dk = Math.exp(-13 * dt);
+    u.ox = (u.ox || 0) * dk;
+    u.oy = (u.oy || 0) * dk;
+    u.oz = (u.oz || 0) * dk;
+    u.ot = (u.ot || 0) * dk;
     if (g.r) u.rollA += sp * dt / u.r * 57.3 * (u.vx >= 0 ? 1 : -1);
     u.moving = sp > 10;
   }
@@ -4598,7 +4741,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ======== UI: 유닛 목록 · 정보 패널 ========
-const ROLE = { dash: "돌격", blink: "암살", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", banner: "지원", jelly: "탱커", boomer: "원거리", fly: "기동", bat: "흡혈", comet: "관통", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", twister: "제어", bolt: "제압", spike: "제어", carpet: "포격", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", sanct: "지원", swap: "제압", engi: "설치", volley: "원거리", reaper: "처형", sentry: "설치물", siren: "매혹", launch: "에어본", shroom: "혼란", wraith: "공포", vine: "속박", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", purify: "정화", exec: "처형", link: "연결" };
+const ROLE = { dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", launch: "에어본", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격" };
 const II = { und: '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3"/>', red: '<path d="M15 14l5-5-5-5M20 9H10a6 6 0 1 0 0 12h3"/>', rnd: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>', clr: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', ff: '<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', rs: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', ed: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>' };
 let tab = "u", lastBuff = null, dirty = false, lastTeam = -1, HS = [], hi = -1;
 const $$ = (s) => document.querySelectorAll(s), fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
