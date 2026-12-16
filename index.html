@@ -1001,7 +1001,7 @@ const D = {
   hook: { aim: "body", mz: 20, n: "갈고리", hp: 70, spd: 40, dmg: 8, range: 6, acd: 0.9, sz: 1, skcd: 7, acc: 7, ai: ["back", "kite", 130, 230], g: { w: 12, f: 0.07 }, desc: "멀리 있는 적을 내 앞까지 끌어와 기절시키고 바로 때려요" },
   spin: { n: "회오리", hp: 100, spd: 38, dmg: 7, range: 6, acd: 1, sz: 1.1, skcd: 7.5, acc: 6, ai: ["near", "orbit", 50, 100], g: { w: 7, q: 0.08, f: 0.06 }, desc: "빙글빙글 맴돌다 회전하며 뛰어들어 베어요" },
   chain: { n: "번개", hp: 55, spd: 38, dmg: 7, range: 100, acd: 1.3, sz: 1, skcd: 5, acc: 7, ai: ["cluster", "kite", 90, 150], g: { b: 2, w: 6, f: 0.12 }, desc: "뭉친 적 사이로 번개를 튕겨 연쇄 감전시켜요" },
-  nova: { n: "파동", hp: 90, spd: 34, dmg: 6, range: 6, acd: 1.2, sz: 1.1, skcd: 6, acc: 6, ai: ["near", "skirm"], g: { q: 0.1, f: 0.04, h: 1 }, desc: "치고 빠지며 파동으로 적을 밀치고 느리게 해요" },
+  nova: { n: "파동", hp: 90, spd: 34, dmg: 6, range: 6, acd: 1.2, sz: 1.1, skcd: 6, acc: 6, ai: ["near", "skirm"], g: { q: 0.1, f: 0.04, h: 1 }, desc: "치고 빠지며 넓은 파동으로 적을 강하게 밀치고 아프게 때리며 느리게 해요" },
   trap: { n: "함정", hp: 60, spd: 40, dmg: 6, range: 6, acd: 1, sz: 1, skcd: 2.2, acc: 9, ai: ["near", "skirm"], g: { b: 3, w: 8, f: 0.14 }, desc: "치고 빠지며 지뢰를 깔아요. 밟으면 터져요" },
   orbit: { n: "수호", hp: 120, spd: 36, dmg: 0, range: 6, acd: 9, sz: 1.1, skcd: 8, acc: 6, ai: ["near", "rush"], g: { h: 2, f: 0.04 }, desc: "구슬 셋이 주위를 돌며 닿는 적을 튕겨내요" },
   leech: { n: "흡수", hp: 68, spd: 40, dmg: 5, range: 6, acd: 1, sz: 1, skcd: 9, acc: 7, ai: ["weak", "orbit", 70, 110], g: { q: 0.16, f: 0.06 }, desc: "약한 적에게 줄을 이어 체력을 빨아 내 체력으로 채워요" },
@@ -1010,7 +1010,7 @@ const D = {
   aegis: { n: "방패수", hp: 125, spd: 34, dmg: 6, range: 6, acd: 1, sz: 1.15, skcd: 7, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.045, h: 1 }, desc: "주변 아군에게 보호막을 씌워 줘요" },
   assassin: { fs: 0.3, aim: "body", n: "암살자", hp: 50, spd: 60, dmg: 9, range: 6, acd: 0.55, sz: 0.9, skcd: 9, acc: 11, dg: 1, ai: ["back", "flank"], g: { w: 8, f: 0.1, b: 2 }, desc: "모습을 감추고 뒤를 노려요. 은신 중 첫 공격은 3.2배 피해" },
   mortar: { aim: "turret", mz: 26, n: "포격", hp: 60, spd: 26, dmg: 4, range: 110, acd: 1.6, sz: 1.1, skcd: 3.8, acc: 5, ai: ["cluster", "kite", 130, 210], g: { b: 1.5, q: 0.07, f: 0.04, du: 1 }, desc: "포탄을 쏘아 올려 뭉친 적을 폭격해요" },
-  magnet: { n: "중력", hp: 108, spd: 30, dmg: 6, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "중력장으로 적을 끌어모은 뒤 터뜨려요" },
+  magnet: { n: "중력", hp: 108, spd: 30, dmg: 6, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "넓은 중력장으로 적을 강하게 끌어모은 뒤 터뜨려요" },
   jelly: { n: "젤리", hp: 115, spd: 40, dmg: 8, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, ai: ["near", "rush"], g: { q: 0.22, f: 0.07 }, desc: "맞을수록 작은 젤리로 갈라져 튀어나와요" },
   boomer: { aim: "body", mz: 8, n: "부메랑", hp: 44, spd: 38, dmg: 3.4, range: 90, acd: 1.5, sz: 1, skcd: 4.6, acc: 8, dg: 1, ai: ["near", "kite", 100, 170], g: { w: 10, f: 0.07 }, desc: "부메랑을 던져 오가는 길의 적을 두 번 베어요" },
   bat: { n: "박쥐", hp: 64, spd: 70, dmg: 4, range: 6, acd: 0.35, sz: 0.85, skcd: 99, acc: 9, inh: ["vamp"], ai: ["weak", "orbit", 30, 60], of: 0.5, g: { h: 3, f: 0.2, w: 5 }, desc: "약한 적 주위를 날며 물어뜯고, 피를 빨아 체력을 회복해요" },
@@ -1025,7 +1025,7 @@ const D = {
   mute: { n: "침묵", hp: 56, spd: 34, dmg: 4, range: 100, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["near", "kite", 100, 170], g: { h: 2.5, w: 3, f: 0.05 }, desc: "저주로 적의 입을 막아요. 침묵된 적은 스킬을 쓸 수 없고 기본 공격만 해요" },
   swap: { fs: 0.8, n: "교환", hp: 70, spd: 44, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 6, acc: 8, ai: ["back", "flank"], g: { b: 3, w: 6, f: 0.09 }, desc: "먼 적과 자리를 맞바꿔 내 진영 한가운데로 끌어들이고 기절시켜요" },
   sanct: { n: "성역", hp: 75, spd: 36, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 7, ai: ["near", "guard"], g: { h: 3, w: 3, f: 0.05 }, desc: "다친 아군 발밑에 성역을 펼쳐, 머무는 동안 천천히 회복시켜요" },
-  reaper: { n: "처형자", hp: 80, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 40% 이하의 적에게 순간 도약해 처형 일격을 날려요. 적을 처치하면 스킬 쿨다운이 초기화돼요" },
+  reaper: { n: "처형자", hp: 77, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 15% 이하의 적에게 순간 도약해 처형해요. 처형하면 체력을 조금 회복하고 스킬 쿨다운이 초기화돼요" },
   banner: { n: "군기", hp: 100, spd: 34, dmg: 5, range: 6, acd: 1, sz: 1.1, skcd: 11.5, acc: 6, ai: ["near", "guard"], g: { w: 6, f: 0.045 }, desc: "주변 아군이 더 빠르고 세져요. 함성으로 가속" },
   carpet: { aim: "body", n: "폭격기", hp: 55, spd: 40, dmg: 3, range: 70, acd: 1.5, sz: 1, skcd: 7, acc: 6, ai: ["cluster", "kite", 100, 170], g: { h: 5, w: 4, f: 0.05 }, desc: "적 진영 위로 일렬로 폭탄을 연달아 투하해요" },
   volley: { aim: "body", n: "속사", hp: 50, spd: 38, dmg: 4, range: 120, acd: 1.1, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 100, 160], g: { w: 5, f: 0.06, h: 1 }, desc: "화살을 4연발로 연달아 쏘고, 가까워지면 물러나요" },
@@ -1050,9 +1050,10 @@ const D = {
   rewind: { n: "회귀", hp: 75, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 18, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
   lava: { n: "용암", hp: 100, spd: 40, dmg: 7, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, lava: 1, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.08, f: 0.06 }, desc: "지나온 자리에 용암을 남겨, 밟은 적을 불태워요" },
   windwall: { n: "풍벽", hp: 105, spd: 44, dmg: 7, range: 6, acd: 0.85, sz: 1.02, skcd: 8, acc: 7, ai: ["near", "rush"], g: { b: 2, w: 6, f: 0.07 }, desc: "아군 한 명에게 따라다니는 바람 보호막을 씌워요. 보호막은 날아오는 투사체를 모두 없애고, 보호받는 아군은 원거리 유닛에게도 거침없이 달려들어요" },
-  plague: { n: "역병", hp: 58, spd: 40, dmg: 2.0, range: 115, acd: 0.8, sz: 0.95, skcd: 7.5, acc: 7, inh: ["poison"], ai: ["near", "kite", 90, 150], g: { b: 2, w: 6, f: 0.07 }, desc: "독 묻은 침으로 중독시켜요. 전염으로 중독된 적들을 한꺼번에 터뜨리고, 독을 주변 적에게 옮겨요" },
+  plague: { n: "역병", hp: 52, spd: 40, dmg: 1.7, range: 115, acd: 0.8, sz: 0.95, skcd: 7.5, acc: 7, inh: ["poison"], ai: ["near", "kite", 90, 150], g: { b: 2, w: 6, f: 0.07 }, desc: "독 묻은 침으로 중독시켜요. 전염으로 중독된 적들을 한꺼번에 터뜨리고, 독을 주변 적에게 옮겨요" },
   portal: { n: "차원문", hp: 82, spd: 34, dmg: 3, range: 100, acd: 1.2, sz: 1, skcd: 12, acc: 6, ai: ["near", "kite", 110, 170], g: { h: 2, w: 3, f: 0.05 }, desc: "차원문을 열고 잠시 뒤 자신과 주변 아군을 한꺼번에 이동시켜요. 불리하면 안전한 곳으로 빠지고, 흩어졌으면 아군에게 합류하고, 유리하면 적 한가운데로 뛰어들어요" },
   arcane: { n: "비전사", hp: 62, spd: 46, dmg: 3.9, range: 125, acd: 0.85, sz: 0.98, skcd: 6.5, acc: 8, ai: ["weak", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "비전 이동으로 짧게 점멸하며 가장 가까운 적에게 유도탄을 쏴요. 위험하면 뒤나 옆으로 피하고, 유리하면 앞으로 파고들어요" },
+  cage: { n: "결계", hp: 70, spd: 34, dmg: 3.5, range: 105, acd: 1.1, sz: 1, skcd: 11, acc: 7, ai: ["cluster", "kite", 95, 135], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적 무리를 둘러싸는 결계를 3.6초간 펼쳐요. 결계의 경계에 닿은 적은 안으로 들어가든 나가든 1.6초간 기절해요" },
   mini: { n: "꼬마", hp: 18, spd: 62, dmg: 5, range: 6, acd: 0.7, sz: 0.6, skcd: 99, acc: 9, ai: ["near", "rush"], g: { b: 4, f: 0.1 }, desc: "" }
 };
 
@@ -1133,6 +1134,7 @@ const MOT = {
   lava: ["heavy", { b: 1.6, q: 0.2, w: 3, tr: "ember", trr: 5, atk: "stomp", imp: "flame" }],
   windwall: ["agile", { b: 3, w: 7, ln: 12, tr: "puff", trr: 4, atk: "lunge", imp: "pierce" }],
   plague: ["agile", { b: 2.6, w: 8, ln: 10, tr: "drip", trr: 5, atk: "recoil", imp: "toxic" }],
+  cage: ["float", { h: 2.2, hf: 2, w: 4, tr: "sparkle", trr: 4, atk: "pulse", imp: "ghost" }],
   arcane: ["agile", { b: 2.4, w: 7, ln: 10, tr: "sparkle", trr: 4, atk: "recoil", imp: "holy" }],
   portal: ["float", { h: 2.6, hf: 2.4, w: 5, tr: "sparkle", trr: 4, atk: "pulse", imp: "ghost" }]
 };
@@ -1231,6 +1233,7 @@ function artP(t, c, r = 11) {
     plague: () => `<path d="M6 8C14 8 16 14 11 17" fill="none" stroke="${k}" stroke-width="3.200" stroke-linecap="round"/><path d="M6 8C14 8 16 14 11 17" fill="none" stroke="${l}" stroke-width="1.400" stroke-linecap="round"/>` + f("circle", 'cx="-6" cy="-8" r="4.200"') + f("circle", 'cx="6" cy="-8" r="4.200"') + f("path", 'd="M0 -12C7 -12 10 -4 9 4C8 10 -8 10 -9 4C-10 -4 -7 -12 0 -12Z"') + `<path d="M-2.400 -1.500H2.400L0 2.600Z" fill="#fff" stroke="${k}" stroke-width=".7" stroke-linejoin="round"/><circle cx="-3.800" cy="-5" r="1.200" fill="#fff"/><circle cx="3.800" cy="-5" r="1.200" fill="#fff"/><g transform="translate(-12 6)"><path d="M-2 -6H2V-2L5.500 4C6 6.500 4.500 7.500 2.500 7.500H-2.500C-4.500 7.500 -6 6.500 -5.500 4L-2 -2Z" fill="#fff" fill-opacity=".9" stroke="${k}" stroke-width="1" stroke-linejoin="round"/><path d="M-4.200 3H4.200L5.500 5C5.800 6.500 4.500 7.500 2.500 7.500H-2.500C-4.500 7.500 -5.800 6.500 -5.500 5Z" fill="#9ccc65"/><circle cx="-0.500" cy="0.500" r="1" fill="#9ccc65"/></g>`,
     portal: () => `<ellipse cy="13" rx="11" ry="3.400" fill="#000" opacity=".25"/>` + f("path", 'd="M-10 12V-2C-10 -13 10 -13 10 -2V12Z"') + `<path d="M-6 9V-1C-6 -8 6 -8 6 -1V9Z" fill="${sh(c, -0.8)}"/><path d="M0 -4C4.500 -4 4.500 2 0 2C-2.600 2 -2.600 -0.800 0 -0.800" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/><circle cx="-13" cy="-6" r="1.200" fill="#fff"/><circle cx="13.500" cy="1" r="1.500" fill="#fff"/>`,
     arcane: () => `<path d="M8 -9L9.500 -13L11 -9L15 -7.500L11 -6L9.500 -2L8 -6L4 -7.500Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/>` + f("circle", 'cy="3" r="9"') + f("ellipse", 'cx="-1" cy="-3.500" rx="11" ry="3"', sh(c, -0.5)) + f("path", 'd="M-6.500 -3.500C-6.500 -12 4.500 -12 4.500 -3.500Z"', sh(c, -0.5)) + `<path d="M-6.200 -5.600H4.200" stroke="#fff" stroke-width="1.500"/><circle cx="-3.200" cy="4.500" r="1.300" fill="#fff"/><circle cx="2.800" cy="4.500" r="1.300" fill="#fff"/><circle cx="10.500" cy="8.500" r="2.500" fill="${l}" stroke="#fff" stroke-width="1"/>`,
+    cage: () => `<ellipse cy="13" rx="11" ry="3" fill="#000" opacity=".22"/>` + f("path", 'd="M-10 9V-2C-10 -13 10 -13 10 -2V9Z"') + `<path d="M-5 -11V9M0 -12.500V9M5 -11V9" stroke="#fff" stroke-width="1.500" opacity=".88"/><path d="M-10 -1H10" stroke="${k}" stroke-width=".8" opacity=".5"/>` + f("rect", 'x="-12" y="9" width="24" height="4.500" rx="1.800"', l) + `<circle cy="-15.500" r="2.200" fill="#fff" stroke="${k}" stroke-width=".9"/>`,
     cloud: () => f("circle", 'cx="-6" cy="3" r="7"') + f("circle", 'cx="6" cy="3" r="7"') + f("circle", 'cy="-3" r="8"') + `<circle cx="-3" cy="0" r="1.7" fill="#fff"/><circle cx="3" cy="0" r="1.7" fill="#fff"/>`,
     engi: () => f("rect", 'x="-11" y="-6" width="22" height="16" rx="4"') + `<circle cy="3" r="4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 2"/><path d="M-8 -6a8 6 0 0 1 16 0z" fill="#ffd166" stroke="${k}" stroke-width="1.2"/>`,
     sentry: () => [f("rect", 'x="-9" y="-6" width="18" height="12" rx="3"') + `<circle r="2.4" fill="#fff"/>`, `<rect x="-2" y="-18" width="4" height="14" rx="1.5" fill="${k}" ${o}/>` + f("circle", 'r="4"')],
@@ -1256,7 +1259,7 @@ function art(t, c, r = 11) {
 // ======== DOM 참조 · 전역 상태 ========
 const svg = $("#field"), $ul = $("#ul"), $fx = $("#fx"), $w = $("#world"), $tx = $("#tx"), $gd = $("#gd"), $fl = $("#flash"), $hl = $("#hl"), $mn = $("#mn"), $cam = $("#cam");
 const LVG = [1, 2, 3, 4].map((i) => $("#lv" + i)), $lvg = $("#lvg");
-let INC = [], ROS = [], seen = new Set(), ZN = [], units = [], snap = [], P = [], F = [], PT = [], M = [], LT = [], BM = [], pend = [], uid = 0, mode = "edit", paused = false, spd = 1, over = false, clk = 0, init = [0, 0, 0, 0], shake = 0, zoom = 0, flash = 0, stop = 0, stcd = 0, bT = 0, enr = 0, win = false, wTeam = -1, endT = 0, slowT = 0, initHp = [1, 1, 1, 1];
+let CG = [], INC = [], ROS = [], seen = new Set(), ZN = [], units = [], snap = [], P = [], F = [], PT = [], M = [], LT = [], BM = [], pend = [], uid = 0, mode = "edit", paused = false, spd = 1, over = false, clk = 0, init = [0, 0, 0, 0], shake = 0, zoom = 0, flash = 0, stop = 0, stcd = 0, bT = 0, enr = 0, win = false, wTeam = -1, endT = 0, slowT = 0, initHp = [1, 1, 1, 1];
 const sel = { team: 0, type: "dash", tool: "put" }, arm = new Set(), FIT = Math.min(360 / W, 400 / H), cam = { x: W / 2, y: H / 2, z: FIT, tx: W / 2, ty: H / 2, tz: FIT };
 let autoCam = false, thinkT = 0;
 
@@ -2276,7 +2279,7 @@ function healPick(u) {
     const q = self ? 0 : Math.hypot(o.x - u.x, o.y - u.y);
     let att = 0;
     for (const e of units) if (!e.dead && e.team !== u.team && e.tgt === o && Math.hypot(e.x - o.x, e.y - o.y) < 160) att++;
-    let sc = Math.min(o.max - o.hp, 28) + (ratio < 0.35 ? 25 : 0) + (ratio < 0.2 ? 20 : 0) + att * 6 + (bad ? 8 : 0) - q * 0.12;
+    let sc = Math.min(o.max - o.hp, 16) + (ratio < 0.35 ? 25 : 0) + (ratio < 0.2 ? 20 : 0) + att * 6 + (bad ? 8 : 0) - q * 0.12;
     if (self) sc *= 0.7;
     if (sc > bs) {
       bs = sc;
@@ -2357,7 +2360,7 @@ function bestOf(list, fn) {
 }
 // 중력: 끌어당길 가치(적 수 + 후속 아군)
 function magnetV(u, t, bd) {
-  const c = sitCtx(u), en = c.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 150), al = c.als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 160).length;
+  const c = sitCtx(u), en = c.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 220), al = c.als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 200).length;
   if (!en.length) return false;
   const v = en.length * 20 + al * 8 + en.filter((o) => o.d.range >= 70).length * 10 + (c.hpr < 0.4 ? 15 : 0);
   return v >= 40 || idleT(u) > 3;
@@ -3115,7 +3118,7 @@ const SK = {
   },
   heal(u, t, bd, hl, hd) {
     if (hl && hd < 110) {
-      const a = 28 * (hl.pois > 0 ? 0.5 : 1);
+      const a = 16 * (hl.pois > 0 ? 0.5 : 1);
       const h0 = hl.hp;
       hl.hp = Math.min(hl.max, hl.hp + a);
       u.sts.h += hl.hp - h0;
@@ -3293,7 +3296,7 @@ const SK = {
   },
   // 파동: 여럿을 밀치거나, 시전을 끊거나, 위험한 아군/나를 떼어낼 때 쓴다
   nova(u, t, bd) {
-    const hs = enemiesNear(u, 85);
+    const hs = enemiesNear(u, 105);
     if (!hs.length) return;
     const c = sitCtx(u);
     let v = hs.length >= 2 ? 15 : 0;
@@ -3309,19 +3312,19 @@ const SK = {
     u.skr = null;
     const e = ce("circle", { cx: u.x, cy: u.y, fill: "none", stroke: TC[u.team], "stroke-width": 2 });
     fx(e, 0.2, (k) => {
-      e.setAttribute("r", 80 * (1 - k) + 10);
+      e.setAttribute("r", 100 * (1 - k) + 10);
       e.setAttribute("opacity", k);
     });
     return pre(u, 0.2, () => {
-      wave(u.x, u.y, 90, TC[u.team], 3);
-      wave(u.x, u.y, 55, "#fff", 1.5);
+      wave(u.x, u.y, 112, TC[u.team], 3);
+      wave(u.x, u.y, 68, "#fff", 1.5);
       sparks(u.x, u.y, 0, "#fff", 14, 30, 6.28);
       burst(u.x, u.y, TC[u.team], 14, 200, 0.45);
       zoom = Math.max(zoom, 0.5);
       u.bounce = 0.3;
-      for (const o of enemiesNear(u, 85)) {
-        hit(u, o, 10);
-        push(o, u, 240);
+      for (const o of enemiesNear(u, 105)) {
+        hit(u, o, 17);
+        push(o, u, 330);
         o.slow = Math.max(o.slow, 1.8);
       }
     });
@@ -4047,11 +4050,11 @@ const SK = {
       u.bounce = 0.3;
     }, 0, tt);
   },
-  // 처형자: 처치 가능한 적(체력 40 이하)을 우선, 40% 미만이면 후보. 체력이 낮은데 적이 많은 곳은 피한다
+  // 처형자: 체력 15% 이하의 적만 처형한다. 체력이 낮은데 적이 많은 곳은 피한다
   reaper(u, t, bd) {
     const c = sitCtx(u);
-    const r = bestOf(c.foes.filter((o) => (o.hp <= 40 || o.hp < o.max * 0.4) && Math.hypot(o.x - u.x, o.y - u.y) < 220), (o) => {
-      let v = (o.hp <= 40 ? 60 : 20) + (o.d.range >= 70 ? 15 : 0) + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0);
+    const r = bestOf(c.foes.filter((o) => o.hp <= o.max * 0.15 && Math.hypot(o.x - u.x, o.y - u.y) < 220), (o) => {
+      let v = 60 + (o.d.range >= 70 ? 15 : 0) + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0);
       const around = c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 90).length;
       if (around >= 3 && c.hpr < 0.5) v -= 30;
       if (HAZ_AT(o.x, o.y, u.team)) v -= 25;
@@ -4063,9 +4066,16 @@ const SK = {
       if (tt.dead) return;
       hopTo(u, tt.x, tt.y, 0.3, 26, (v) => {
         if (!tt.dead) {
-          hit(v, tt, 40);
+          hit(v, tt, Math.max(40, tt.hp + 5) * (tt.guard > 0 ? 2.6 : 1));
           wave(v.x, v.y, 34, "#fff", 2.5);
           sparks(v.x, v.y, 0, "#fff", 10, 26, 6.28);
+          if (tt.dead || tt.hp <= 0) {
+            const h0 = v.hp;
+            v.hp = Math.min(v.max, v.hp + 14);
+            u.sts.h += v.hp - h0;
+            dn(v, "+14", "#58d68d");
+            plusFx(v.x, v.y, 4);
+          }
         }
         v.cd = 0;
       });
@@ -4304,6 +4314,43 @@ const SK = {
         }
       }
     }, 0, ps[0]);
+  },
+  // 결계: 적이 가장 많이 안에 들어올 지점에 구속 결계를 펼친다. 경계에 닿은 적은 기절한다 (이미 결계가 있는 곳은 피한다)
+  cage(u, t, bd) {
+    const c = sitCtx(u), R = 58;
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 30 && q < 240;
+    }), (o) => {
+      const px = o.x + o.vx * 0.3, py = o.y + o.vy * 0.3;
+      let v = 0;
+      for (const e of c.foes) {
+        const d = Math.hypot(e.x - px, e.y - py);
+        if (d < R - 6) v += 22 + (e.d.range >= 70 ? 8 : 0);
+        else if (Math.abs(d - R) < 8) v += 10;
+      }
+      if (CG.some((g) => g.team == u.team && Math.hypot(g.x - px, g.y - py) < 70)) v -= 60;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.3, () => {
+      if (u.dead || tt.dead) return;
+      const cx = tt.x + tt.vx * 0.3, cy = tt.y + tt.vy * 0.3, col = TC[u.team], dur = 3.6, g = { x: cx, y: cy, r: R, t: 0, dur, team: u.team, src: u };
+      CG.push(g);
+      const el = ce("g", {});
+      el.innerHTML = `<circle r="${R}" fill="${col}" fill-opacity=".07" stroke="${col}" stroke-width="2.600" stroke-opacity=".75"/><circle r="${R - 3}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".5"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<path d="M${R} 0A${R} ${R} 0 0 1 ${(R * Math.cos(0.5)).toFixed(1)} ${(R * Math.sin(0.5)).toFixed(1)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" transform="rotate(${i * 60})"/>`).join("");
+      fx(el, dur, (k) => {
+        const tt2 = k * dur;
+        el.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(tt2 * 60 % 360).toFixed(0)})`);
+        el.setAttribute("opacity", (Math.min(1, tt2 / 0.2) * Math.min(1, (dur - tt2) / 0.5)).toFixed(2));
+      });
+      wave(cx, cy, R + 6, col, 3);
+      flashAt(cx, cy, R, "#fff", 0.25);
+      shake = Math.max(shake, 1.5);
+      u.bounce = 0.3;
+    }, 0, tt);
   },
   // 차원문(라이즈 궁): 잠시 채널링한 뒤 나와 주변 아군을 원하는 곳으로 한꺼번에 이동시킨다
   //  불리하면 안전한 곳으로 후퇴, 흩어졌으면 아군에게 합류, 유리하면 적 한가운데로 돌입
@@ -5154,15 +5201,15 @@ function step(dt) {
       for (const o of units) {
         if (o.dead || o.team === u.team) continue;
         const q = Math.hypot(o.x - u.x, o.y - u.y);
-        if (q < 140 && q > 8) {
-          const fo = (1 - q / 140) * 520 * dt * 11 / o.r;
+        if (q < 210 && q > 8) {
+          const fo = (1 - q / 210) * 1400 * dt * 11 / o.r;
           o.kx += (u.x - o.x) / q * fo;
           o.ky += (u.y - o.y) / q * fo;
         }
       }
       if (Math.random() < dt * 28) {
         const a = Math.random() * 6.28;
-        pt1(u.x + Math.cos(a) * 110, u.y + Math.sin(a) * 110, -Math.cos(a) * 220 - Math.sin(a) * 170, -Math.sin(a) * 220 + Math.cos(a) * 170, TC[u.team], 0.5, 2.2);
+        pt1(u.x + Math.cos(a) * 170, u.y + Math.sin(a) * 170, -Math.cos(a) * 220 - Math.sin(a) * 170, -Math.sin(a) * 220 + Math.cos(a) * 170, TC[u.team], 0.5, 2.2);
       }
       if (!u.gw || u.gw <= 0) {
         u.gw = 0.3;
@@ -5170,7 +5217,7 @@ function step(dt) {
         fx(e, 0.45, (k) => {
           e.setAttribute("cx", ux2);
           e.setAttribute("cy", uy2);
-          e.setAttribute("r", (130 * (1 - k) + 8).toFixed(1));
+          e.setAttribute("r", (195 * (1 - k) + 8).toFixed(1));
           e.setAttribute("opacity", (k * 0.8).toFixed(2));
         });
       }
@@ -5607,6 +5654,19 @@ function step(dt) {
     clampU(a);
   }
   if (INC.length) INC = INC.filter((w) => (w.t -= dt) > 0);
+  if (CG.length) {
+    for (const g of CG) g.t += dt;
+    CG = CG.filter((g) => g.t < g.dur);
+    for (const g of CG) for (const o of units) {
+      if (o.dead || o.team === g.team || o.hop || (o.cgc || 0) > bT) continue;
+      if (Math.abs(Math.hypot(o.x - g.x, o.y - g.y) - g.r) < o.r * 0.5 + 5) {
+        o.cgc = bT + 2.2;
+        cc(o, "stun", 1.6, g.src);
+        wave(o.x, o.y, o.r + 12, TC[g.team], 2);
+        sparks(o.x, o.y, 0, "#fff", 6, 18, 6.28);
+      }
+    }
+  }
   if (P.length) {
     const shs = units.filter((a) => !a.dead && a.wsh > 0);
     if (shs.length) for (const p of P) {
@@ -5868,7 +5928,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ======== UI: 유닛 목록 · 정보 패널 ========
-const ROLE = { dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸" };
+const ROLE = { dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속" };
 const II = { und: '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3"/>', red: '<path d="M15 14l5-5-5-5M20 9H10a6 6 0 1 0 0 12h3"/>', rnd: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>', clr: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', ff: '<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', rs: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', ed: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>' };
 let tab = "u", lastBuff = null, dirty = false, lastTeam = -1, HS = [], hi = -1;
 const $$ = (s) => document.querySelectorAll(s), fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
@@ -6255,6 +6315,7 @@ function clear() {
   P.forEach((p) => p.el.remove());
   P = [];
   INC = [];
+  CG = [];
   F.forEach((f) => f.el.remove());
   F = [];
   PT.forEach((p) => p.e.remove());
