@@ -1018,10 +1018,10 @@ const D = {
   counter: { n: "반격", hp: 110, spd: 36, dmg: 8, range: 6, acd: 0.9, sz: 1.1, skcd: 6.5, acc: 6, ai: ["near", "rush"], g: { q: 0.08, f: 0.05, w: 3 }, desc: "자세를 잡으면 받는 피해를 줄이고, 때린 적에게 되돌려줘요" },
   bubble: { n: "거품", hp: 62, spd: 34, dmg: 4, range: 70, acd: 1.3, sz: 1, skcd: 5.5, acc: 7, ai: ["near", "kite", 90, 150], g: { h: 4, w: 3, f: 0.05 }, desc: "적을 거품에 가둬 잠시 움직이지 못하게 하고, 터질 때 피해를 줘요" },
   meteor: { n: "운석", hp: 48, spd: 30, dmg: 3, range: 90, acd: 1.5, sz: 1.05, skcd: 9, acc: 6, ai: ["cluster", "kite", 130, 210], g: { h: 3, w: 3, f: 0.05 }, desc: "하늘에서 운석 셋을 떨어뜨려 서로 다른 적을 폭격해요" },
-  frost: { n: "서리", hp: 65, spd: 32, dmg: 3, range: 80, acd: 1.4, sz: 1, skcd: 6, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 2.5, w: 3, f: 0.05 }, desc: "바닥을 얼려 서리 지대를 만들어요. 안의 적은 느려지고 피해를 입어요" },
+  frost: { n: "서리", hp: 65, spd: 32, dmg: 3, range: 80, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 2.5, w: 3, f: 0.05 }, desc: "바닥을 얼려 서리 지대를 만들어요. 안의 적은 느려지고 약간의 피해를 입어요" },
   siren: { n: "매혹", hp: 60, spd: 34, dmg: 4, range: 90, acd: 1.4, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 100, 170], g: { h: 3, w: 3, f: 0.05 }, desc: "하트를 날려 적을 매혹해요. 매혹된 적은 공격하지 못하고 자신에게 걸어와요" },
   shroom: { n: "혼란", hp: 70, spd: 30, dmg: 3, range: 80, acd: 1.4, sz: 1.05, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 2.5, w: 3, f: 0.05 }, desc: "포자 폭탄을 던져요. 혼란에 빠진 적은 엉뚱한 곳으로 움직이고 아무에게나 공격과 스킬을 써요" },
-  wraith: { n: "공포", hp: 58, spd: 38, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { h: 3.5, w: 4, f: 0.06 }, desc: "비명을 질러 주변 적을 공포에 빠뜨려요. 겁먹은 적은 공격하지 못하고 도망쳐요" },
+  wraith: { n: "공포", hp: 72, spd: 42, dmg: 6.5, range: 6, acd: 1, sz: 1, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { h: 3.5, w: 4, f: 0.06 }, desc: "비명을 질러 주변 적을 공포에 빠뜨려요. 겁먹은 적은 공격하지 못하고 도망치며, 공포의 공격은 겁먹은 적에게 40% 더 아파요" },
   mute: { n: "침묵", hp: 56, spd: 34, dmg: 4, range: 100, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["near", "kite", 100, 170], g: { h: 2.5, w: 3, f: 0.05 }, desc: "저주로 적의 입을 막아요. 침묵된 적은 스킬을 쓸 수 없고 기본 공격만 해요" },
   swap: { fs: 0.8, n: "교환", hp: 70, spd: 44, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 6, acc: 8, ai: ["back", "flank"], g: { b: 3, w: 6, f: 0.09 }, desc: "먼 적과 자리를 맞바꿔 내 진영 한가운데로 끌어들이고 기절시켜요" },
   sanct: { n: "성역", hp: 75, spd: 36, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 7, ai: ["near", "guard"], g: { h: 3, w: 3, f: 0.05 }, desc: "다친 아군 발밑에 성역을 펼쳐, 머무는 동안 천천히 회복시켜요" },
@@ -1039,7 +1039,7 @@ const D = {
   net: { n: "포획", hp: 66, spd: 34, dmg: 3, range: 100, acd: 1.3, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 100, 170], g: { h: 2, w: 3, f: 0.05 }, desc: "그물을 던져 적을 속박해요. 끌려오거나 제어당한 적은 침묵과 기절까지 걸려 완전히 잡혀요" },
   crush: { n: "분쇄", hp: 125, spd: 32, dmg: 8, range: 6, acd: 1.1, sz: 1.15, skcd: 8, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.09, f: 0.05 }, desc: "붙잡힌 적(끌려오거나 제어당한 적)을 우선으로 들어 올려 적 무리 한복판에 내던져요. 맞은 적들은 튕겨 나가요" },
   cloud: { n: "독안개", hp: 75, spd: 30, dmg: 3, range: 80, acd: 1.4, sz: 1.05, skcd: 6.5, acc: 6, ai: ["cluster", "kite", 110, 180], g: { h: 3, w: 3, f: 0.05 }, desc: "독구름을 깔아요. 구름 안의 적은 중독되고, 구름을 벗어나도 잠시 독이 남아요" },
-  engi: { n: "공병", hp: 62, spd: 34, dmg: 6, range: 6, acd: 1, sz: 1, skcd: 6, acc: 7, ai: ["near", "kite", 70, 120], g: { b: 2, w: 4, f: 0.06 }, desc: "자동 포탑을 설치해요. 포탑은 최대 둘까지, 가까운 적을 쏴요" },
+  engi: { n: "공병", hp: 62, spd: 34, dmg: 6, range: 6, acd: 1, sz: 1, skcd: 6, acc: 7, ai: ["near", "kite", 70, 120], g: { b: 2, w: 4, f: 0.06 }, desc: "자동 포탑을 설치해요. 포탑은 최대 둘까지, 가까운 적을 쏘며 아주 천천히 적을 향해 나아가요. 아군을 향한 투사체 앞에 세워 대신 맞게 해요" },
   sentry: { aim: "turret", mz: 16, n: "포탑", hp: 40, spd: 0, dmg: 4, range: 130, acd: 0.55, sz: 0.9, skcd: 99, acc: 6, ai: ["near", "kite", 0, 999], desc: "" },
   spike: { n: "가시", hp: 82, spd: 36, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 5, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 5, f: 0.08 }, desc: "땅에서 가시를 일직선으로 솟구치게 해 지나는 길의 적을 밀어내요" },
   taunt: { n: "도발", hp: 110, spd: 30, dmg: 6, range: 6, acd: 1.2, sz: 1.2, skcd: 14, acc: 5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045 }, desc: "함성으로 주변 적의 시선을 끌고, 잠시 단단해져요" },
@@ -2020,6 +2020,7 @@ function hit(s, u, a, o = {}) {
     }
   }
   if (u.guard > 0) a *= 0.4;
+  if (s && s.type == "wraith" && u.fear > 0) a *= 1.4;
   a *= 1 + enr;
   if (u.mk > 0) a *= 1.65;
   if (u.buffs.includes("armor")) a *= 1 - Math.min(0.9, L(u, "armor"));
@@ -2213,7 +2214,19 @@ function sitCtx(u) {
   const als = units.filter((a) => !a.dead && a !== u && a.team === u.team && a.d.spd > 0);
   const nf = foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 220), na = als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 220);
   const eP = nf.reduce((a, o) => a + o.hp, 0), aP = na.reduce((a, o) => a + o.hp, u.hp);
-  return { foes, als, hpr: u.hp / u.max, thr: arcThreat(u), nf, na, eN: nf.length, aN: na.length + 1, eP, aP, adv: aP >= eP * 0.9 };
+  // 마지막 한두 명의 싸움에서는 스킬 쿨타임 싸움: 내 스킬은 준비됐고 상대 스킬은 쿨타임 중이면 win
+  const real = foes.filter((o) => o.type != "mini");
+  let f1 = null, fq = 1e9;
+  for (const o of real) {
+    const q = Math.hypot(o.x - u.x, o.y - u.y);
+    if (q < fq) {
+      fq = q;
+      f1 = o;
+    }
+  }
+  const duel = real.length > 0 && real.length <= 2 && als.filter((a) => a.type != "mini").length <= 1, fHas = !!f1 && f1.d.skcd > 0 && f1.d.skcd < 90, fcd = f1 ? Math.max(0, f1.sk || 0) : 0;
+  const win = u.sk <= 0.15 && (!fHas || fcd > 1.2), lose = u.sk > 1.5 && fHas && fcd <= 0.2;
+  return { foes, als, hpr: u.hp / u.max, thr: arcThreat(u), nf, na, eN: nf.length, aN: na.length + 1, eP, aP, adv: aP >= eP * 0.9, duel, win, lose, f1, fq, fcd };
 }
 // 스킬이 준비된 뒤 쓰지 않고 기다린 시간 (너무 오래 아끼지 않도록)
 function idleT(u) {
@@ -2301,6 +2314,81 @@ function dangerOf(u, o) {
   for (const e of units) if (!e.dead && e.team !== u.team && e.tgt === o && Math.hypot(e.x - o.x, e.y - o.y) < 170) n++;
   for (const p of P) if (!p.done && p.t === o && p.src.team !== u.team) n++;
   return n;
+}
+// 근접 유닛인가 (붙어서 싸우는 성향: 후퇴하지 않고 회피하며 붙는다)
+const isMelee = (u) => u.d.range < 40 && u.d.ai[1] != "kite" && u.d.ai[1] != "guard";
+// 위협 감지 결과를 잠깐 캐시한다 (이동 판단에서 매 프레임 호출되므로)
+function thrC(u) {
+  if (u.thT != null && bT - u.thT < 0.08) return u.thv;
+  u.thT = bT;
+  u.thv = arcThreat(u);
+  return u.thv;
+}
+// 목표를 향해 가면서 날아오는 투사체/시전/위험 지대를 피하는 이동 방향
+function evadeApproach(u, ux, uy) {
+  const th = thrC(u);
+  if (!th) return [ux, uy];
+  let sx, sy, w;
+  if (th.k == "zone") {
+    const dx = u.x - th.x, dy = u.y - th.y, l = Math.hypot(dx, dy) || 1;
+    sx = dx / l;
+    sy = dy / l;
+    w = 1.1;
+  } else {
+    const dx = u.x - (th.k == "proj" ? th.p.x : th.x), dy = u.y - (th.k == "proj" ? th.p.y : th.y), l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, sg = nx * ux + ny * uy >= 0 ? 1 : -1;
+    sx = nx * sg;
+    sy = ny * sg;
+    w = th.k == "proj" ? 0.9 : 0.7;
+  }
+  const vx = ux + sx * w, vy = uy + sy * w, l2 = Math.hypot(vx, vy) || 1;
+  return [vx / l2, vy / l2];
+}
+// 후보 중 점수가 가장 높은 것을 고른다
+function bestOf(list, fn) {
+  let best = null, bs = -1e9;
+  for (const o of list) {
+    const v = fn(o);
+    if (v > bs) {
+      bs = v;
+      best = o;
+    }
+  }
+  return { o: best, v: bs };
+}
+// 중력: 끌어당길 가치(적 수 + 후속 아군)
+function magnetV(u, t, bd) {
+  const c = sitCtx(u), en = c.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 150), al = c.als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 160).length;
+  if (!en.length) return false;
+  const v = en.length * 20 + al * 8 + en.filter((o) => o.d.range >= 70).length * 10 + (c.hpr < 0.4 ? 15 : 0);
+  return v >= 40 || idleT(u) > 3;
+}
+// 운석: 약한 적/원거리/뭉친 적/정지한 적 위주로 서로 다른 3명을 고른다
+function meteorPick(u) {
+  const foes = units.filter((o) => !o.dead && !(o.cloak > 0) && o.team !== u.team && o.type != "mini" && !o.hop && Math.hypot(o.x - u.x, o.y - u.y) < 320);
+  if (!foes.length) return [];
+  const sc = foes.map((o) => {
+    let v = (1 - o.hp / o.max) * 30 + (o.d.range >= 70 ? 15 : 0) + foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 40).length * 10;
+    if (Math.hypot(o.vx, o.vy) < 15) v += 10;
+    if (o.stun > 0 || o.root > 0) v += 15;
+    return { o, v };
+  }).sort((a, b) => b.v - a.v).slice(0, 3);
+  const tot = sc.reduce((a, x) => a + x.v, 0);
+  if (sc.length < 2 && tot < 30 && idleT(u) < 2.5) return [];
+  return sc.map((x) => x.o);
+}
+// 낙뢰: 젖은 적/처치 가능한/약한/뭉친 적 위주로 최대 3명
+function tempestPick(u) {
+  const foes = units.filter((e) => !e.dead && !(e.cloak > 0) && e.team !== u.team && e.type != "mini" && Math.hypot(e.x - u.x, e.y - u.y) < 280);
+  const sc = foes.map((o) => ({ o, v: (o.wet > 0 ? 25 : 0) + (o.hp <= 11 ? 30 : 0) + (1 - o.hp / o.max) * 20 + (o.d.range >= 70 ? 10 : 0) + foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 24).length * 6 })).sort((a, b) => b.v - a.v).slice(0, 3);
+  const tot = sc.reduce((a, x) => a + x.v, 0);
+  if (sc.length < 2 && tot < 30 && idleT(u) < 2.5) return [];
+  return sc.map((x) => x.o);
+}
+// 직선(시작점에서 방향 dx,dy로 len)에 걸리는 적 수/가치
+function lineHits(c, sx, sy, dx, dy, len, w, dmg) {
+  let v = 0;
+  for (const e of c.foes) if (segNear(sx, sy, sx + dx * len, sy + dy * len, e.x, e.y, w + e.r)) v += e.hp <= dmg ? dmg + 16 : 20;
+  return v;
 }
 function segNear(ax, ay, bx, by, cx, cy, R) {
   const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / l2));
@@ -2838,7 +2926,16 @@ function steer(u, tg, bd, dt, hl, hd) {
     return [-ux + px * 0.5, -uy + py * 0.5, 0.85];
   }
   if (!tg) return [0, 0, 0];
-  if (u.wsh > 0 && rng < 40 && tg.d.range >= 70) return inR ? [0, 0, 0] : [ux, uy, 1.25];
+  if ((u.wsh > 0 || isMelee(u)) && rng < 40 && tg.team !== u.team && tg.d.range >= 70) {
+    if (inR) return [0, 0, 0];
+    const ev = evadeApproach(u, ux, uy);
+    return [ev[0], ev[1], 1.25];
+  }
+  if (isMelee(u) && tg.team !== u.team && (mv2 == "orbit" || mv2 == "flank") && !(u.cloak > 0) && u.hp < u.max * 0.5) {
+    if (inR) return [0, 0, 0];
+    const ev = evadeApproach(u, ux, uy);
+    return [ev[0], ev[1], 1.15];
+  }
   switch (mv2) {
     case "flank": {
       if (u.cloak > 0) return inR ? [0, 0, 0] : [ux, uy, 1.2];
@@ -2885,8 +2982,14 @@ function steer(u, tg, bd, dt, hl, hd) {
       const gx = a.x - ux * 26, gy = a.y - uy * 26, q = Math.hypot(gx - u.x, gy - u.y);
       return q > 14 ? [(gx - u.x) / q, (gy - u.y) / q, q > 80 ? 1.1 : 0.7] : [0, 0, 0];
     }
-    default:
-      return inR ? [0, 0, 0] : [ux, uy, bd > rng + 160 ? 1.2 : 1];
+    default: {
+      if (inR) return [0, 0, 0];
+      if (isMelee(u) && tg.team !== u.team) {
+        const ev = evadeApproach(u, ux, uy);
+        return [ev[0], ev[1], bd > rng + 160 ? 1.2 : 1.05];
+      }
+      return [ux, uy, bd > rng + 160 ? 1.2 : 1];
+    }
   }
 }
 
@@ -2906,6 +3009,10 @@ const SK = {
         burst(u.x, u.y, TC[u.team], 6, 100, 0.3);
       });
     };
+    if (c.duel && c.win && c.f1 && c.fq > 45 && c.fq < 200) {
+      const dx = (c.f1.x - u.x) / c.fq, dy = (c.f1.y - u.y) / c.fq;
+      return go(dx, dy, 0.12);
+    }
     const near1 = Math.min(...c.foes.map((o) => Math.hypot(o.x - u.x, o.y - u.y)));
     if (c.thr || c.hpr < 0.35 && near1 < 100 && c.eN >= c.aN) {
       const e = dashDir(u, c, 100, null);
@@ -3348,28 +3455,46 @@ const SK = {
     u.bounce = 0.3;
     return 1;
   },
+  // 암살자: 약하거나 원거리인 적/처치 가능한 적을 노릴 때, 위험할 때 은신한다 (은신 첫 공격 3.2배)
   assassin(u, t, bd) {
-    if (!(u.cloak > 0) && t && bd < 300) {
-      u.cloak = 3.2;
-      burst(u.x, u.y, "#999", 10, 90, 0.5, 2.4);
-      wave(u.x, u.y, 20, TC[u.team], 1.5);
-      return 1;
-    }
+    if (u.cloak > 0 || !t || bd >= 300) return;
+    const c = sitCtx(u);
+    let v = (t.d.range >= 70 || t.d.hp <= 75 ? 30 : 0) + (t.hp <= u.dmg * 3.2 ? 40 : 0) + (c.hpr < 0.45 ? 25 : 0) + (c.thr ? 30 : 0) + (bd < 200 ? 10 : 0);
+    if (v < 30 && idleT(u) < 2.5) return;
+    u.skr = null;
+    u.cloak = 3.2;
+    burst(u.x, u.y, "#999", 10, 90, 0.5, 2.4);
+    wave(u.x, u.y, 20, TC[u.team], 1.5);
+    return 1;
   },
+  // 포격: 뭉친 적/움직이지 못하는 적 위주로 조준한다 (예상 위치 기준 범위 안의 적 수)
   mortar(u, t, bd) {
-    if (t && bd > 60 && bd < 270) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      u.fa = angTo(u, t);
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 60 && q < 270 && !o.hop;
+    }), (o) => {
+      const px = o.x + o.vx * 0.5, py = o.y + o.vy * 0.5;
+      return c.foes.filter((e) => Math.hypot(e.x + e.vx * 0.5 - px, e.y + e.vy * 0.5 - py) < 40 + e.r).length * 25 + (o.stun > 0 || o.root > 0 || o.slow > 0 ? 15 : 0) + (o.d.range >= 70 ? 5 : 0) + (o === t ? 5 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 35 && idleT(u) < 2) return;
+    u.skr = null;
+    const bd2 = Math.hypot(tt.x - u.x, tt.y - u.y) || 1;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      u.fa = angTo(u, tt);
       const mp = mzp(u);
-      lob(u, t.x + t.vx * 0.5, t.y + t.vy * 0.5, mp[0], mp[1]);
-      u.kx -= (t.x - u.x) / (bd || 1) * 100;
-      u.ky -= (t.y - u.y) / (bd || 1) * 100;
+      lob(u, tt.x + tt.vx * 0.5, tt.y + tt.vy * 0.5, mp[0], mp[1]);
+      u.kx -= (tt.x - u.x) / bd2 * 100;
+      u.ky -= (tt.y - u.y) / bd2 * 100;
       burst(mp[0], mp[1], "#fff", 8, 120, 0.3);
       wave(mp[0], mp[1], 10, pal(u.team).h, 1.5);
-    }, 0, t);
+    }, 0, tt);
   },
   magnet(u, t, bd) {
-    if (t && bd < 180) {
+    if (magnetV(u, t, bd)) {
+      u.skr = null;
       u.grav = 1.5;
       if (u.core) u.core.remove();
       u.core = ce("g", {});
@@ -3379,8 +3504,10 @@ const SK = {
     }
   },
   meteor(u, t, bd) {
-    if (t && bd < 300) {
-      const c = TC[u.team], ts = units.filter((o) => !o.dead && !(o.cloak > 0) && o.team !== u.team && Math.hypot(o.x - u.x, o.y - u.y) < 320).sort(() => Math.random() - 0.5).slice(0, 3);
+    const ts = meteorPick(u);
+    if (ts.length) {
+      u.skr = null;
+      const c = TC[u.team];
       return pre(u, 0.3, () => {
         ts.forEach((o, i) => {
           if (o.dead) return;
@@ -3428,49 +3555,83 @@ const SK = {
       });
     }
   },
+  // 서리: 적이 가장 많이 걸릴 지점(젖은 적은 가산)에 깐다. 이미 서리 지대가 있는 곳은 피하고, 위급하면 내 앞에 깐다
   frost(u, t, bd) {
-    if (t && bd > 40 && bd < 230) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const tx = t.x + t.vx * 0.3, ty = t.y + t.vy * 0.3;
-      toss(u, tx, ty, "#8fdcff", () => zone(tx, ty, u, 52, 4.5, "#8fdcff", (o, z) => {
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 40 && q < 230;
+    }), (o) => {
+      const px = o.x + o.vx * 0.3, py = o.y + o.vy * 0.3;
+      let v = 0;
+      for (const e of c.foes) if (Math.hypot(e.x - px, e.y - py) < 46) v += 22 + (e.wet > 0 ? 20 : 0);
+      if (ZN.some((z) => z.k == "frost" && z.team == u.team && Math.hypot(z.x - px, z.y - py) < 40)) v -= 50;
+      if (c.hpr < 0.5 && Math.hypot(o.x - u.x, o.y - u.y) < 110) v += 20;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      const tx = tt.x + tt.vx * 0.3, ty = tt.y + tt.vy * 0.3;
+      toss(u, tx, ty, "#8fdcff", () => zone(tx, ty, u, 46, 3.8, "#8fdcff", (o, z) => {
         if (o.team !== z.team) {
-          dmgT(o, 3, "#bfe9ff", z.src);
+          dmgT(o, 2, "#bfe9ff", z.src);
           o.slow = Math.max(o.slow, 0.8);
           if (o.wet > 0) {
             o.wet = 0;
-            cc(o, "root", 1.3, z.src);
+            cc(o, "root", 1, z.src);
           }
           burst(o.x, o.y, "#cfeeff", 3, 50, 0.4, 1.6);
           pt1(o.x, o.y - o.r, 0, -20, "#fff", 0.5, 2.4);
         }
       }, 0, "frost"));
       u.bounce = 0.3;
-    }, 0, t);
+    }, 0, tt);
   },
   // 매혹: 하트를 날려 대상(과 주변)을 매혹
+  // 매혹: 공격력이 높거나 아군을 때리는/시전 중인 적을 우선 (이미 제어된 적은 제외)
   siren(u, t, bd) {
-    if (t && t.team !== u.team && bd > 30 && bd < 150) return pre(u, 0.25, () => {
-      if (t.dead) return;
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 30 && q < 150 && !(o.chm > 0) && !(o.stun > 0);
+    }), (o) => o.dmg * 3 + (o.d.range >= 70 ? 10 : 0) + (o.pre ? 30 : 0) + (o.tgt && o.tgt !== u && !o.tgt.dead && o.tgt.team == u.team && o.tgt.hp < o.tgt.max * 0.5 ? 25 : 0) + c.als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 120).length * 6 + (o === t ? 6 : 0));
+    const tt = r.o;
+    if (!tt || r.v < 25 && idleT(u) < 2.5) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
       const sx = u.x, sy = u.y - u.r, e = ce("path", { d: HEART, fill: "#ff8fc0" });
       u.sq = -0.3;
       fx(e, 0.42, (k) => {
-        const ee = k * k * (3 - 2 * k), x = sx + (t.x - sx) * ee + Math.sin(k * Math.PI * 3) * 6 * (1 - k), y = sy + (t.y - sy) * ee - Math.sin(k * Math.PI) * 14;
+        const ee = k * k * (3 - 2 * k), x = sx + (tt.x - sx) * ee + Math.sin(k * Math.PI * 3) * 6 * (1 - k), y = sy + (tt.y - sy) * ee - Math.sin(k * Math.PI) * 14;
         e.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.sin(k * 18) * 20).toFixed(0)}) scale(${(1.15 + 0.25 * Math.pow(Math.max(0, Math.sin(k * 30)), 4)).toFixed(2)})`);
         if (Math.random() < 0.3) heartFx(x, y, 0.5, 0.5, "#ffb3d6", 0, -6);
       });
       later(0.42, () => {
         if (u.dead) return;
-        wave(t.x, t.y, 22, "#ff8fc0", 1.8);
-        for (let i = 0; i < 5; i++) heartFx(t.x, t.y - t.r * 0.4, 0.7 + Math.random() * 0.4, 0.8 + Math.random() * 0.4, i % 2 ? "#ff8fc0" : "#ffb3d6", (i - 2) * 9, -18 - Math.random() * 14);
-        for (const o of near(t.x, t.y, u.team, 30)) cc(o, "chm", 2.4, u);
+        wave(tt.x, tt.y, 22, "#ff8fc0", 1.8);
+        for (let i = 0; i < 5; i++) heartFx(tt.x, tt.y - tt.r * 0.4, 0.7 + Math.random() * 0.4, 0.8 + Math.random() * 0.4, i % 2 ? "#ff8fc0" : "#ffb3d6", (i - 2) * 9, -18 - Math.random() * 14);
+        for (const o of near(tt.x, tt.y, u.team, 30)) cc(o, "chm", 2.4, u);
       });
-    }, 0, t);
+    }, 0, tt);
   },
   // 혼란: 포자 폭탄
+  // 혼란: 적이 가장 많이 뭉친 지점에 던진다 (서로 때리게 만든다)
   shroom(u, t, bd) {
-    if (t && t.team !== u.team && bd > 40 && bd < 210) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const tx = t.x + t.vx * 0.3, ty = t.y + t.vy * 0.3;
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 40 && q < 210 && !(o.cfs > 0);
+    }), (o) => c.foes.filter((e) => Math.hypot(e.x - o.x, e.y - o.y) < 50 && !(e.cfs > 0)).length * 25 + (o.d.range >= 70 ? 10 : 0) + (o.sk <= 0.5 && o.d.skcd < 90 ? 10 : 0));
+    const tt = r.o;
+    if (!tt || r.v < 40 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      const tx = tt.x + tt.vx * 0.3, ty = tt.y + tt.vy * 0.3;
       toss(u, tx, ty, "#d9a6ff", () => {
         wave(tx, ty, 50, "#c792ff", 2.5);
         flashAt(tx, ty, 44, "#c792ff", 0.3);
@@ -3481,11 +3642,24 @@ const SK = {
         for (const o of near(tx, ty, u.team, 50)) cc(o, "cfs", 2.8, u);
       });
       u.bounce = 0.3;
-    }, 0, t);
+    }, 0, tt);
   },
   // 공포: 비명으로 주변 적을 도망치게 한다
+  // 공포: 여럿이 붙었거나, 시전 중인 적이 있거나, 아군/내가 위험할 때 비명을 지른다
   wraith(u, t, bd) {
-    if (bd < 110 && enemiesNear(u, 82).length) return pre(u, 0.3, () => {
+    const hs = enemiesNear(u, 82);
+    if (!hs.length) return;
+    const c = sitCtx(u);
+    let v = hs.length >= 2 ? 15 : 0;
+    for (const o of hs) {
+      v += 22;
+      if (o.pre) v += 25;
+      if (o.tgt && o.tgt !== u && !o.tgt.dead && o.tgt.team === u.team && o.tgt.hp < o.tgt.max * 0.5) v += 15;
+    }
+    if (c.hpr < 0.5) v += 25;
+    if (v < 40 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.3, () => {
       if (u.dead) return;
       wave(u.x, u.y, 82, "#a78bfa", 3);
       wave(u.x, u.y, 52, "#d9ccff", 2);
@@ -3496,24 +3670,52 @@ const SK = {
   },
   // 속박: 덩굴 투척
   // 침묵: 스킬 봉인
+  // 침묵: 스킬이 준비됐거나 시전 중인 적, 여럿이 뭉친 곳을 우선 (스킬이 없는 적은 피한다)
   mute(u, t, bd) {
-    if (t && t.team !== u.team && bd > 20 && bd < 190) return pre(u, 0.25, () => {
-      if (t.dead) return;
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 20 && q < 190 && !(o.sil > 0);
+    }), (o) => (o.d.skcd < 90 ? (o.sk <= 0.6 ? 35 : o.sk < 2 ? 15 : 0) + 10 : -30) + (o.pre ? 20 : 0) + c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 34 && e.d.skcd < 90).length * 15 + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0));
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
       const mp = mzp(u);
-      beam(mp[0], mp[1], t.x, t.y, "#9aa7ff", 3, 0.25);
+      beam(mp[0], mp[1], tt.x, tt.y, "#9aa7ff", 3, 0.25);
       later(0.12, () => {
         if (u.dead) return;
-        wave(t.x, t.y, 30, "#9aa7ff", 2.5);
-        flashAt(t.x, t.y, 30, "#9aa7ff", 0.25);
-        for (const o of near(t.x, t.y, u.team, 34)) cc(o, "sil", 3.5, u);
+        wave(tt.x, tt.y, 30, "#9aa7ff", 2.5);
+        flashAt(tt.x, tt.y, 30, "#9aa7ff", 0.25);
+        for (const o of near(tt.x, tt.y, u.team, 34)) cc(o, "sil", 3.5, u);
       });
-    }, 0, t);
+    }, 0, tt);
   },
   // 젖음: 물풍선 (적을 적시고 불을 끈다)
+  // 젖음: 적이 가장 많이 젖을 지점. 전기/얼음 아군이 있으면 가산, 불붙은 아군이 있으면 꺼 준다
   tide(u, t, bd) {
-    if (t && t.team !== u.team && bd > 30 && bd < 190) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const tx = t.x + t.vx * 0.25, ty = t.y + t.vy * 0.25;
+    const c = sitCtx(u), syn = units.filter((a) => !a.dead && a.team === u.team && (ELEC_T.has(a.type) || a.type == "frost")).length, cand = [];
+    for (const o of c.foes) {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      if (q > 30 && q < 190) cand.push({ x: o.x + o.vx * 0.25, y: o.y + o.vy * 0.25, o });
+    }
+    for (const a of c.als.concat([u])) if (a.burn > 0 && Math.hypot(a.x - u.x, a.y - u.y) < 190) cand.push({ x: a.x, y: a.y, o: a });
+    const r = bestOf(cand, (pt) => {
+      let v = 0;
+      for (const e of units) {
+        if (e.dead || Math.hypot(e.x - pt.x, e.y - pt.y) > 48 + e.r) continue;
+        if (e.team !== u.team) {
+          if (!(e.wet > 2.5)) v += 18 + (syn ? 12 : 0);
+        } else if (e.burn > 0) v += 22;
+      }
+      return v;
+    });
+    if (!r.o || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    const tt = r.o.o;
+    return pre(u, 0.25, () => {
+      const tx = r.o.x, ty = r.o.y;
       toss(u, tx, ty, "#6ec8ff", () => {
         wave(tx, ty, 48, "#6ec8ff", 2.5);
         flashAt(tx, ty, 40, "#6ec8ff", 0.3);
@@ -3538,13 +3740,13 @@ const SK = {
         }
       });
       u.bounce = 0.3;
-    }, 0, t);
+    }, 0, tt);
   },
   // 낙뢰: 젖은 적을 우선해 최대 3곳에 벼락
   tempest(u, t, bd) {
-    if (!t || bd > 260) return;
-    const es = units.filter((e) => !e.dead && !(e.cloak > 0) && e.team !== u.team && Math.hypot(e.x - u.x, e.y - u.y) < 280).sort((a, b) => (b.wet > 0) - (a.wet > 0) || a.hp - b.hp).slice(0, 3);
+    const es = tempestPick(u);
     if (!es.length) return;
+    u.skr = null;
     return pre(u, 0.3, () => {
       es.forEach((o, i) => later(i * 0.18, () => {
         if (o.dead || u.dead) return;
@@ -3563,10 +3765,25 @@ const SK = {
     }, 0);
   },
   // 기름: 느려지는 웅덩이 (불에 닿으면 점화)
+  // 기름: 적이 많이 걸리는 지점(불 계열 아군이 있으면 가산). 이미 기름이 깔린 곳은 피한다
   oil(u, t, bd) {
-    if (t && t.team !== u.team && bd > 40 && bd < 210) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const tx = t.x + t.vx * 0.25, ty = t.y + t.vy * 0.25;
+    const c = sitCtx(u), fire = units.filter((a) => !a.dead && a.team === u.team && (a.burn > 0 || ["phoenix", "lava", "meteor"].includes(a.type))).length;
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 40 && q < 210;
+    }), (o) => {
+      const px = o.x + o.vx * 0.25, py = o.y + o.vy * 0.25;
+      let v = 0;
+      for (const e of c.foes) if (Math.hypot(e.x - px, e.y - py) < 46) v += 18 + (fire ? 12 : 0);
+      if (ZN.some((z) => z.k == "oil" && Math.hypot(z.x - px, z.y - py) < 40)) v -= 50;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      const tx = tt.x + tt.vx * 0.25, ty = tt.y + tt.vy * 0.25;
       toss(u, tx, ty, "#3b2a1d", () => {
         if (ZN.length < 110) zone(tx, ty, u, 46, 8, "#3b2a1d", (o, z) => {
           if (o.team !== z.team) o.slow = Math.max(o.slow || 0, 0.8);
@@ -3574,17 +3791,21 @@ const SK = {
         wave(tx, ty, 40, "#8a6a45", 2);
       });
       u.bounce = 0.3;
-    }, 0, t);
+    }, 0, tt);
   },
   // 정화: 상태이상 아군 정화 + 잠시 면역
   // 처형: 약한/제어당한 적에게 도약
   // 연결: 다친 아군과 튼튼한 아군의 피해 분담
+  // 연결: 가장 위급한 아군(체력 낮음/공격받는 중)과 가장 튼튼한 아군을 잇는다
   link(u) {
     const al = units.filter((o) => !o.dead && o.team === u.team && o !== u && !(o.lnt > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 230);
     if (al.length < 2) return;
-    al.sort((a, b) => a.hp / a.max - b.hp / b.max);
-    const A = al[0], B = al.slice(1).sort((a, b) => b.hp - a.hp)[0];
-    if (!B || A.hp / A.max > 0.88) return;
+    const rA = bestOf(al.filter((a) => a.hp / a.max < 0.88), (a) => (1 - a.hp / a.max) * 60 + dangerOf(u, a) * 12);
+    const A = rA.o;
+    if (!A || rA.v < 28) return;
+    const B = bestOf(al.filter((b) => b !== A && b.hp / b.max > 0.55), (b) => b.hp + (b.d.hp >= 180 ? 30 : 0) - Math.hypot(b.x - A.x, b.y - A.y) * 0.1).o;
+    if (!B) return;
+    u.skr = null;
     return pre(u, 0.25, () => {
       if (A.dead || B.dead) return;
       A.lnk = B;
@@ -3602,12 +3823,27 @@ const SK = {
     }, 1);
   },
   // 견인: 후방의 적을 가장 강한 근접 아군 앞으로 끌어온다
+  // 견인: 끌어올 가치가 큰 적(후방/원거리/시전 중/약한 적)을 고르고, 가장 강한 근접 아군 앞으로 끌어온다
   tow(u, t, bd) {
-    if (!t || t.team === u.team || bd > 280 || bd < 60) return;
-    const an = units.filter((o) => !o.dead && o.team === u.team && o !== u && o.d.range < 30 && Math.hypot(o.x - t.x, o.y - t.y) < 330).sort((a, b) => b.dmg - a.dmg)[0] || u;
+    const c = sitCtx(u);
+    const anOf = (o) => c.als.filter((a) => a.d.range < 30 && Math.hypot(a.x - o.x, a.y - o.y) < 330).sort((a, b) => b.dmg - a.dmg)[0] || u;
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 60 && q < 280 && !o.hop && !o.pl;
+    }), (o) => {
+      const an0 = anOf(o);
+      let v = (BACK.has(o.type) || o.d.range >= 70 ? 35 : 0) + (o.pre ? 35 : 0) + (1 - o.hp / o.max) * 20 + (an0 === u ? -15 : an0.dmg * 3) + (o === t ? 8 : 0);
+      if (o.d.hp >= 180) v -= 30;
+      if (o.type == "mini") v -= 40;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 25 && idleT(u) < 3) return;
+    u.skr = null;
+    const an = anOf(tt);
     return pre(u, 0.15, () => {
-      if (t.dead || an.dead) return;
-      const mp = mzp(u), e = ce("line", { stroke: "#e8ecf4", "stroke-width": 2.4, "stroke-linecap": "round" }), tx = t.x, ty = t.y;
+      if (tt.dead || an.dead) return;
+      const mp = mzp(u), e = ce("line", { stroke: "#e8ecf4", "stroke-width": 2.4, "stroke-linecap": "round" }), tx = tt.x, ty = tt.y;
       fx(e, 0.3, (k) => {
         const q = Math.min(1, k * 3.5);
         e.setAttribute("x1", mp[0]);
@@ -3617,26 +3853,38 @@ const SK = {
         e.setAttribute("opacity", k < 0.5 ? 1 : 1 - (k - 0.5) * 2);
       });
       later(0.1, () => {
-        if (t.dead || u.dead || an.dead) return;
-        const q = Math.hypot(t.x - an.x, t.y - an.y) || 1;
-        hit(u, t, 6, { nr: 1 });
-        t.pre = null;
-        t.hop = null;
-        t.dash = 0;
-        t.spin = 0;
-        t.slam = 0;
-        t.grav = 0;
-        t.pl = { t: 0, dur: Math.max(0.25, Math.min(0.55, q / 600)), sx: t.x, sy: t.y, ux: (t.x - an.x) / q, uy: (t.y - an.y) / q, h: an };
-        wave(t.x, t.y, 22, "#e8ecf4", 2);
-        sparks(t.x, t.y, Math.atan2(an.y - t.y, an.x - t.x), "#fff", 8, 26, 1);
+        if (tt.dead || u.dead || an.dead) return;
+        const q = Math.hypot(tt.x - an.x, tt.y - an.y) || 1;
+        hit(u, tt, 6, { nr: 1 });
+        tt.pre = null;
+        tt.hop = null;
+        tt.dash = 0;
+        tt.spin = 0;
+        tt.slam = 0;
+        tt.grav = 0;
+        tt.pl = { t: 0, dur: Math.max(0.25, Math.min(0.55, q / 600)), sx: tt.x, sy: tt.y, ux: (tt.x - an.x) / q, uy: (tt.y - an.y) / q, h: an };
+        wave(tt.x, tt.y, 22, "#e8ecf4", 2);
+        sparks(tt.x, tt.y, Math.atan2(an.y - tt.y, an.x - tt.x), "#fff", 8, 26, 1);
       });
-    }, 0, t);
+    }, 0, tt);
   },
   // 포획: 그물 (끌려오거나 제어당한 적은 완전히 포획)
+  // 포획: 공격력이 높은 적/이미 붙잡힌 적(침묵+기절 연계)/여럿 묶이는 적 우선. 이미 묶인 적은 피한다
   net(u, t, bd) {
-    if (t && t.team !== u.team && bd > 30 && bd < 190) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const tx = t.x + t.vx * 0.2, ty = t.y + t.vy * 0.2;
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 30 && q < 190;
+    }), (o) => {
+      const caught = o.pld > clk || o.stun > 0 || o.air > 0 || o.root > 0;
+      return o.dmg * 2 + (o.d.range >= 70 ? 10 : 0) + (caught ? 30 : 0) + (o.pre ? 20 : 0) + c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 42).length * 12 + (o.root > 0 && !(o.pld > clk || o.stun > 0 || o.air > 0) ? -40 : 0) + (o === t ? 5 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 25 && idleT(u) < 2.5) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      const tx = tt.x + tt.vx * 0.2, ty = tt.y + tt.vy * 0.2;
       toss(u, tx, ty, "#cfd6e4", () => {
         wave(tx, ty, 42, "#cfd6e4", 2.2);
         for (const o of near(tx, ty, u.team, 42)) {
@@ -3648,11 +3896,11 @@ const SK = {
           }
           const g = ce("g", {}), ox = o.x, oy = o.y, rr = o.r + 11, T = [-1.2, -0.6, 0, 0.6, 1.2], f1 = (n) => n.toFixed(1);
           let d = "", kn = "";
-          T.forEach((t) => {
-            const q = Math.sqrt(2 - t * t), a = (t - q) / 2, b = (t + q) / 2;
-            d += `M${f1(a * rr)} ${f1((t - a) * rr)}L${f1(b * rr)} ${f1((t - b) * rr)}M${f1(a * rr)} ${f1((a - t) * rr)}L${f1(b * rr)} ${f1((b - t) * rr)}`;
+          T.forEach((tt) => {
+            const q = Math.sqrt(2 - tt * tt), a = (tt - q) / 2, b = (tt + q) / 2;
+            d += `M${f1(a * rr)} ${f1((tt - a) * rr)}L${f1(b * rr)} ${f1((tt - b) * rr)}M${f1(a * rr)} ${f1((a - tt) * rr)}L${f1(b * rr)} ${f1((b - tt) * rr)}`;
             T.forEach((w) => {
-              const x = (t + w) / 2, y = (t - w) / 2;
+              const x = (tt + w) / 2, y = (tt - w) / 2;
               if (Math.hypot(x, y) < 0.86) kn += `<circle cx="${f1(x * rr)}" cy="${f1(y * rr)}" r="1.3" fill="#fff"/>`;
             });
           });
@@ -3665,12 +3913,15 @@ const SK = {
         }
       });
       u.bounce = 0.3;
-    }, 0, t);
+    }, 0, tt);
   },
   // 분쇄: 붙잡힌 적을 들어 적 무리 한복판에 던진다
   crush(u) {
-    const c = units.filter((o) => !o.dead && o.team !== u.team && !(o.cloak > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 72 + o.r).sort((a, b) => (b.pld > clk || isCC(b)) - (a.pld > clk || isCC(a)) || Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))[0];
-    if (!c) return;
+    const cf = units.filter((o) => !o.dead && o.team !== u.team);
+    const rr = bestOf(cf.filter((o) => !(o.cloak > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 72 + o.r), (o) => (o.pld > clk || isCC(o) ? 30 : 0) + cf.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 160).length * 8 + o.dmg * 2 + (o.d.range >= 70 ? 10 : 0) - Math.hypot(o.x - u.x, o.y - u.y) * 0.1);
+    const c = rr.o;
+    if (!c || rr.v < 30 && idleT(u) < 2.5) return;
+    u.skr = null;
     return pre(u, 0.25, () => {
       if (c.dead || u.dead) return;
       const others = units.filter((o) => !o.dead && o.team !== u.team && o !== c);
@@ -3703,21 +3954,44 @@ const SK = {
       });
     }, 0);
   },
+  // 속사: 처치 가능하거나 약한/원거리 적에게 연사. 바람 보호막이 있는 적은 피한다
   volley(u, t, bd) {
-    if (t && bd < 170) return pre(u, 0.2, () => {
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 170 && !(o.wsh > 0)), (o) => (o.hp <= 20 ? 60 : 0) + (1 - o.hp / o.max) * 30 + (o.d.range >= 70 ? 15 : 0) + (o.type == "mini" ? -30 : 0) + (o === t ? 10 : 0) + (Math.hypot(o.x - u.x, o.y - u.y) < 70 ? 15 : 0));
+    const tt = r.o;
+    if (!tt || r.v < 18 && idleT(u) < 1.5) return;
+    u.skr = null;
+    return pre(u, 0.2, () => {
       for (let i = 0; i < 4; i++) later(i * 0.1, () => {
-        if (u.dead || t.dead) return;
-        shoot(u, t, 5, false);
+        if (u.dead || tt.dead) return;
+        shoot(u, tt, 5, false);
       });
-    }, 0, t);
+    }, 0, tt);
   },
+  // 점프: 뒤쪽/약한 적, 뭉친 곳에 내려찍는다. 체력이 낮은데 적이 많은 곳, 위험 지대는 피한다 (마지막 싸움에서 쿨 우위면 적극적으로)
   blink(u, t, bd) {
-    if (t && bd > 45) return pre(u, 0.14, () => {
-      if (t.dead) return;
-      const q = Math.hypot(t.x - u.x, t.y - u.y) || 1, k = (t.r + u.r + 3) / q;
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 45 && q < 300;
+    }), (o) => {
+      const cl = c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 60).length, around = c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 90).length;
+      let v = (BACK.has(o.type) || o.d.range >= 70 ? 35 : 0) + cl * 12 + (1 - o.hp / o.max) * 25 + (o.hp <= 14 ? 30 : 0) + (o === t ? 10 : 0);
+      if (around >= 3 && c.hpr < 0.5) v -= 40;
+      else if (around >= 3 && !c.adv) v -= 25;
+      if (HAZ_AT(o.x, o.y, u.team)) v -= 40;
+      if (c.duel && c.win) v += 40;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.14, () => {
+      if (tt.dead) return;
+      const q = Math.hypot(tt.x - u.x, tt.y - u.y) || 1, k = (tt.r + u.r + 3) / q;
       wave(u.x, u.y, 16, TC[u.team], 1.5);
       burst(u.x, u.y + u.r * 0.6, "rgba(255,255,255,.5)", 6, 80, 0.4);
-      hopTo(u, t.x + (t.x - u.x) * k, t.y + (t.y - u.y) * k, 0.46, 38, (v) => {
+      hopTo(u, tt.x + (tt.x - u.x) * k, tt.y + (tt.y - u.y) * k, 0.46, 38, (v) => {
         wave(v.x, v.y, 62, TC[v.team], 3);
         wave(v.x, v.y, 34, "#fff", 1.4);
         flashAt(v.x, v.y, 48, TC[v.team], 0.3);
@@ -3734,10 +4008,23 @@ const SK = {
       });
     });
   },
-  twister(u, t, bd) {
-    if (t && bd > 30 && bd < 240) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd;
+  // 회오리바람: 진행 경로(약 200)에 적이 가장 많이 걸리는 방향으로 날린다
+  twister(u, t, bd0) {
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 30 && q < 240;
+    }), (o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y) || 1, dx = (o.x - u.x) / q, dy = (o.y - u.y) / q;
+      return c.foes.filter((e) => segNear(u.x + dx * 30, u.y + dy * 30, u.x + dx * 200, u.y + dy * 200, e.x, e.y, 50)).length * 18 + (o.d.range >= 70 ? 8 : 0) + (Math.hypot(o.x - u.x, o.y - u.y) < 80 && c.hpr < 0.5 ? 20 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    const bd = Math.hypot(tt.x - u.x, tt.y - u.y) || 1;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      const dx = (tt.x - u.x) / bd, dy = (tt.y - u.y) / bd;
       zone(u.x + dx * 30, u.y + dy * 30, u, 44, 3.6, "#cfd8e8", (o, z) => {
         if (o.team === z.team) return;
         const ex = z.x - o.x, ey = z.y - o.y, d = Math.hypot(ex, ey) || 1;
@@ -3758,35 +4045,60 @@ const SK = {
       wave(u.x, u.y, 36, "#cfd8e8", 2);
       burst(u.x + dx * 20, u.y + dy * 20, "#e8eef8", 10, 150, 0.4, 2);
       u.bounce = 0.3;
-    }, 0, t);
+    }, 0, tt);
   },
+  // 처형자: 처치 가능한 적(체력 40 이하)을 우선, 40% 미만이면 후보. 체력이 낮은데 적이 많은 곳은 피한다
   reaper(u, t, bd) {
-    if (t && t.hp < t.max * 0.4 && bd < 220) return pre(u, 0.15, () => {
-      if (t.dead) return;
-      hopTo(u, t.x, t.y, 0.3, 26, (v) => {
-        if (!t.dead) {
-          hit(v, t, 40);
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => (o.hp <= 40 || o.hp < o.max * 0.4) && Math.hypot(o.x - u.x, o.y - u.y) < 220), (o) => {
+      let v = (o.hp <= 40 ? 60 : 20) + (o.d.range >= 70 ? 15 : 0) + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0);
+      const around = c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 90).length;
+      if (around >= 3 && c.hpr < 0.5) v -= 30;
+      if (HAZ_AT(o.x, o.y, u.team)) v -= 25;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 20) return;
+    return pre(u, 0.15, () => {
+      if (tt.dead) return;
+      hopTo(u, tt.x, tt.y, 0.3, 26, (v) => {
+        if (!tt.dead) {
+          hit(v, tt, 40);
           wave(v.x, v.y, 34, "#fff", 2.5);
           sparks(v.x, v.y, 0, "#fff", 10, 26, 6.28);
         }
         v.cd = 0;
       });
-    }, 0, t);
+    }, 0, tt);
   },
+  // 군기: 교전 중인 아군이 여럿일 때 함성을 지른다 (싸우는 아군이 없으면 아낀다)
   banner(u, t) {
-    if (t) {
-      wave(u.x, u.y, 110, TC[u.team], 2.5);
-      u.bounce = 0.35;
-      for (const o of units) if (!o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 110) {
-        o.th = 3;
-        wave(o.x, o.y, 14, TC[u.team], 1.5);
-      }
-      return 1;
+    const c = sitCtx(u);
+    if (!c.nf.length) return;
+    const al = units.filter((o) => !o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 110);
+    const eng = al.filter((o) => units.some((e) => !e.dead && e.team !== u.team && Math.hypot(e.x - o.x, e.y - o.y) < 150));
+    if (!(al.length * 8 + eng.length * 10 >= 30 || idleT(u) > 5 && eng.length)) return;
+    u.skr = null;
+    wave(u.x, u.y, 110, TC[u.team], 2.5);
+    u.bounce = 0.35;
+    for (const o of al) {
+      o.th = 3;
+      wave(o.x, o.y, 14, TC[u.team], 1.5);
     }
+    return 1;
   },
-  carpet(u, t, bd) {
-    if (t && bd < 260) {
-      const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd, ox = u.x, oy = u.y, c = TC[u.team];
+  // 폭격기: 폭탄 6발이 지나는 직선에 적이 가장 많이 걸리는 방향으로 투하한다
+  carpet(u, t, bd0) {
+    const cc = sitCtx(u);
+    const r = bestOf(cc.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 260), (o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y) || 1;
+      return lineHits(cc, u.x + (o.x - u.x) / q * 50, u.y + (o.y - u.y) / q * 50, (o.x - u.x) / q, (o.y - u.y) / q, 228, 26, 12) + (o.d.range >= 70 ? 5 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 25 && idleT(u) < 3) return;
+    u.skr = null;
+    const bd = Math.hypot(tt.x - u.x, tt.y - u.y) || 1;
+    const dx = (tt.x - u.x) / bd, dy = (tt.y - u.y) / bd, ox = u.x, oy = u.y, c = TC[u.team];
       beam(ox, oy, ox + dx * 260, oy + dy * 260, c, 1.2, 0.4);
       return pre(u, 0.4, () => {
         for (let i = 0; i < 6; i++) later(i * 0.1, () => {
@@ -3800,43 +4112,60 @@ const SK = {
             push(e, { x, y }, 180);
           }
         });
-      }, 0, t);
-    }
+      }, 0, tt);
   },
+  // 교환: 시전 중/원거리/공격력 높은 적을 아군이 모인 내 쪽으로 끌어들인다. 적이 많은 곳(저체력)·위험 지대는 피한다
   swap(u, t, bd) {
-    if (t && bd > 80 && bd < 260) return pre(u, 0.2, () => {
-      if (t.dead) return;
-      const ax = u.x, ay = u.y, bx = t.x, by = t.y;
+    const c = sitCtx(u);
+    const al = c.als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 110).length;
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 80 && q < 260;
+    }), (o) => {
+      let v = al * 10 + (BACK.has(o.type) || o.d.range >= 70 ? 30 : 0) + (o.pre ? 30 : 0) + o.dmg * 2 + (o === t ? 8 : 0);
+      if (c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 90).length >= 3 && c.hpr < 0.5) v -= 35;
+      if (HAZ_AT(o.x, o.y, u.team)) v -= 40;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.2, () => {
+      if (tt.dead) return;
+      const ax = u.x, ay = u.y, bx = tt.x, by = tt.y;
       portal(ax, ay, TC[u.team]);
       portal(bx, by, TC[u.team]);
       beam(ax, ay, bx, by, TC[u.team], 2, 0.25);
       u.x = bx;
       u.y = by;
-      t.x = ax;
-      t.y = ay;
-      u.vx = u.vy = t.vx = t.vy = 0;
-      t.pre = null;
-      stn(t, 0.6);
-      hit(u, t, 8, { nr: 1 });
+      tt.x = ax;
+      tt.y = ay;
+      u.vx = u.vy = tt.vx = tt.vy = 0;
+      tt.pre = null;
+      stn(tt, 0.6);
+      hit(u, tt, 8, { nr: 1 });
       shake = Math.max(shake, 2);
-    }, 0, t);
+    }, 0, tt);
   },
+  // 성역: 다친 아군이 가장 많이 모인 지점에 펼친다 (이미 성역이 있는 곳은 피한다)
   sanct(u, t) {
-    let b = null, r = 0.85;
-    for (const o of units) if (!o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 170 && o.hp / o.max < r) {
-      r = o.hp / o.max;
-      b = o;
-    }
-    if (b) {
-      zone(b.x, b.y, u, 60, 5, "#7dffb0", (o, z) => {
-        if (o.team === z.team && o.hp < o.max) {
-          o.hp = Math.min(o.max, o.hp + 4);
-          plusFx(o.x, o.y - 4, 1);
-        }
-      }, 0, "heal");
-      u.bounce = 0.3;
-      return 1;
-    }
+    const hurt = units.filter((o) => !o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 170 && o.hp / o.max < 0.85);
+    const r = bestOf(hurt, (b) => {
+      let v = 0;
+      for (const o of hurt) if (Math.hypot(o.x - b.x, o.y - b.y) < 60) v += Math.min(o.max - o.hp, 30) * 0.5 + (o.hp / o.max < 0.4 ? 8 : 0) + dangerOf(u, o) * 3;
+      if (ZN.some((z) => z.k == "heal" && z.team == u.team && Math.hypot(z.x - b.x, z.y - b.y) < 45)) v -= 40;
+      return v;
+    });
+    const b = r.o;
+    if (!b || r.v < 12) return;
+    zone(b.x, b.y, u, 60, 5, "#7dffb0", (o, z) => {
+      if (o.team === z.team && o.hp < o.max) {
+        o.hp = Math.min(o.max, o.hp + 4);
+        plusFx(o.x, o.y - 4, 1);
+      }
+    }, 0, "heal");
+    u.bounce = 0.3;
+    return 1;
   },
   // 풍벽: 아군 한 명에게 따라다니는 원형 바람 보호막을 씌운다 (날아오는 투사체를 모두 없앤다)
   windwall(u, t, bd) {
@@ -3897,6 +4226,8 @@ const SK = {
     else if (hpr < 0.4 && eN > 0) mode = "back";
     else if (t && bd < lo * 0.6 && eN > 0) mode = "back";
     else if (t && hpr >= 0.55 && aN >= eN && bd > des + 35 && bd < 330) mode = "fwd";
+    const cc = sitCtx(u);
+    if (cc.duel && cc.win && t && bd > des * 0.5 && bd < 330) mode = "fwd";
     if (!mode) return;
     const ac = als.length ? { x: als.reduce((a, o) => a + o.x, 0) / als.length, y: als.reduce((a, o) => a + o.y, 0) / als.length } : null;
     let best = null, bs = -1e9;
@@ -4061,10 +4392,25 @@ const SK = {
       shake = Math.max(shake, 1.5);
     }, 1, u);
   },
+  // 독안개: 적이 가장 많이 걸리는 지점(독 폭발 역병 아군이 있으면 가산). 이미 독구름이 있는 곳은 피한다
   cloud(u, t, bd) {
-    if (t && bd > 40 && bd < 230) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      const tx = t.x + t.vx * 0.3, ty = t.y + t.vy * 0.3;
+    const c = sitCtx(u), pl = units.filter((a) => !a.dead && a.team === u.team && a.type == "plague").length;
+    const r = bestOf(c.foes.filter((o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y);
+      return q > 40 && q < 230;
+    }), (o) => {
+      const px = o.x + o.vx * 0.3, py = o.y + o.vy * 0.3;
+      let v = 0;
+      for (const e of c.foes) if (Math.hypot(e.x - px, e.y - py) < 54) v += 18 + (pl ? 12 : 0) - (e.pois > 1 ? 8 : 0);
+      if (ZN.some((z) => z.k == "cloud" && Math.hypot(z.x - px, z.y - py) < 40)) v -= 50;
+      return v;
+    });
+    const tt = r.o;
+    if (!tt || r.v < 30 && idleT(u) < 3) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      const tx = tt.x + tt.vx * 0.3, ty = tt.y + tt.vy * 0.3;
       toss(u, tx, ty, "#9ccc65", () => zone(tx, ty, u, 54, 5, "#8bc34a", (o, z) => {
         if (o.team !== z.team) {
           dmgT(o, 1.2, "#b6e36b", z.src);
@@ -4075,19 +4421,61 @@ const SK = {
         }
       }, 0, "cloud"));
       u.bounce = 0.3;
-    }, 0, t);
+    }, 0, tt);
   },
+  // 공병: 포탑으로 아군을 가려 준다 — 날아오는 투사체의 경로 위(대상 앞)나, 원거리 적과 나 사이에 세운다
   engi(u, t) {
-    if (t && units.filter((o) => o.owner === u.id && !o.dead).length < 2) return pre(u, 0.3, () => {
-      const a = Math.random() * 6.28;
-      pend.push({ x: u.x, y: u.y, team: u.team, type: "sentry", buffs: [...u.buffs], lv: u.lv, owner: u.id, hopTo: { x: u.x + Math.cos(a) * 40, y: u.y + Math.sin(a) * 40 } });
+    const c = sitCtx(u);
+    if (!c.foes.length || units.filter((o) => o.owner === u.id && !o.dead).length >= 2) return;
+    let sx = null, sy = null, bq = 1e9;
+    for (const p of P) {
+      if (p.done || !p.t || p.t.dead || p.src.dead || p.src.team === u.team || p.t.team !== u.team) continue;
+      const dA = Math.hypot(p.x - p.t.x, p.y - p.t.y);
+      if (dA < 70 || dA > 300 || Math.hypot(p.t.x - u.x, p.t.y - u.y) > 150) continue;
+      if (dA < bq) {
+        bq = dA;
+        const q = Math.hypot(p.src.x - p.t.x, p.src.y - p.t.y) || 1;
+        sx = p.t.x + (p.src.x - p.t.x) / q * 30;
+        sy = p.t.y + (p.src.y - p.t.y) / q * 30;
+      }
+    }
+    if (sx == null) {
+      const rs = c.foes.filter((o) => o.d.range >= 70 || o.type == "sentry"), pool = rs.length ? rs : c.foes;
+      let ne = pool[0], qn = 1e9;
+      for (const o of pool) {
+        const q = Math.hypot(o.x - u.x, o.y - u.y);
+        if (q < qn) {
+          qn = q;
+          ne = o;
+        }
+      }
+      if (qn > 320) return;
+      const fw = c.hpr < 0.5 ? 44 : 34;
+      sx = u.x + (ne.x - u.x) / (qn || 1) * fw;
+      sy = u.y + (ne.y - u.y) / (qn || 1) * fw;
+    }
+    sx = Math.max(16, Math.min(W - 16, sx));
+    sy = Math.max(18, Math.min(H - 18, sy));
+    if (HAZ_AT(sx, sy, u.team)) return;
+    u.skr = null;
+    return pre(u, 0.3, () => {
+      pend.push({ x: u.x, y: u.y, team: u.team, type: "sentry", buffs: [...u.buffs], lv: u.lv, owner: u.id, hopTo: { x: sx, y: sy } });
       portal(u.x, u.y, TC[u.team]);
       u.bounce = 0.3;
     });
   },
-  spike(u, t, bd) {
-    if (t && bd < 230) {
-      const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd, c = TC[u.team];
+  // 가시: 일직선(약 190)에 적이 가장 많이 걸리는 방향. 위급할 땐 붙은 적을 밀어낸다
+  spike(u, t, bd0) {
+    const cc = sitCtx(u);
+    const r = bestOf(cc.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 230), (o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y) || 1;
+      return lineHits(cc, u.x + (o.x - u.x) / q * 16, u.y + (o.y - u.y) / q * 16, (o.x - u.x) / q, (o.y - u.y) / q, 176, 18, 9) + (o.d.range >= 70 ? 8 : 0) + (q < 70 && cc.hpr < 0.5 ? 15 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 22 && idleT(u) < 2.5) return;
+    u.skr = null;
+    const bd = Math.hypot(tt.x - u.x, tt.y - u.y) || 1;
+    const dx = (tt.x - u.x) / bd, dy = (tt.y - u.y) / bd, c = TC[u.team];
       return pre(u, 0.25, () => {
         const ox = u.x, oy = u.y, seen2 = new Set();
         for (let i = 1; i <= 6; i++) later(i * 0.07, () => {
@@ -4105,26 +4493,55 @@ const SK = {
             o.sq = 0.4;
           }
         });
-      }, 0, t);
-    }
+      }, 0, tt);
   },
+  // 도발: 여럿이 붙었거나 아군(특히 원거리/위급한)을 노리는 적이 있을 때. 내 체력이 너무 낮으면 쓰지 않는다
   taunt(u, t, bd) {
     const es = enemiesNear(u, 100);
-    if (es.length) {
-      es.forEach((o) => {
-        o.tgt = u;
-        o.rt = 1.6;
-      });
-      u.guard = 1.5;
-      wave(u.x, u.y, 100, TC[u.team], 2.5);
-      u.bounce = 0.35;
-      shake = Math.max(shake, 1.5);
-      return 1;
+    if (!es.length) return;
+    const c = sitCtx(u);
+    let v = es.length >= 2 ? 10 : 0;
+    for (const o of es) {
+      v += 15;
+      if (o.tgt && o.tgt !== u && !o.tgt.dead && o.tgt.team === u.team) {
+        if (o.tgt.hp < o.tgt.max * 0.5) v += 25;
+        if (o.tgt.d.range >= 70) v += 12;
+      }
     }
+    if (c.hpr < 0.35) v -= 30;
+    if (v < 35 && idleT(u) < 4) return;
+    u.skr = null;
+    es.forEach((o) => {
+      o.tgt = u;
+      o.rt = 1.6;
+    });
+    u.guard = 1.5;
+    wave(u.x, u.y, 100, TC[u.team], 2.5);
+    u.bounce = 0.35;
+    shake = Math.max(shake, 1.5);
+    return 1;
   },
+  // 산탄: 부채꼴에 적이 가장 많이 들어오는 방향. 가까울수록 강하므로 한 명뿐이면 잠시 기다리고, 위급하면 밀어내려고 쏜다
   shotgun(u, t, bd) {
-    if (t && bd < 110) return pre(u, 0.25, () => {
-      const a = Math.atan2(t.y - u.y, t.x - u.x), c = TC[u.team], ca = Math.cos(a), sa = Math.sin(a);
+    const c = sitCtx(u);
+    const nq = c.foes.length ? Math.min(...c.foes.map((o) => Math.hypot(o.x - u.x, o.y - u.y))) : 1e9;
+    const r = bestOf(c.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 110), (o) => {
+      const a0 = Math.atan2(o.y - u.y, o.x - u.x), ca = Math.cos(a0), sa = Math.sin(a0);
+      let v = 0;
+      for (const e of c.foes) {
+        const dx = e.x - u.x, dy = e.y - u.y, dd = Math.hypot(dx, dy) || 1;
+        if (dd < 125 && (dx * ca + dy * sa) / dd > 0.88) {
+          const dm = dd < 60 ? 16 : 10;
+          v += dm * 1.4 + (e.hp <= dm ? 15 : 0);
+        }
+      }
+      return v + (c.hpr < 0.5 && nq < 60 ? 15 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 22 && idleT(u) < 1.5) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      const a = Math.atan2(tt.y - u.y, tt.x - u.x), c = TC[u.team], ca = Math.cos(a), sa = Math.sin(a);
       for (const e of units) {
         if (e.dead || e.team === u.team) continue;
         const dx = e.x - u.x, dy = e.y - u.y, dd = Math.hypot(dx, dy) || 1;
@@ -4142,60 +4559,83 @@ const SK = {
       u.kx -= ca * 160;
       u.ky -= sa * 160;
       shake = Math.max(shake, 2);
-    }, 0, t);
+    }, 0, tt);
   },
+  // 저주: 아군이 가장 많이 집중하는 적(체력 높은 적일수록 효과적)을 표식한다
   curse(u, t, bd) {
-    if (t && !(t.mk > 0) && bd < 200) return pre(u, 0.25, () => {
-      if (t.dead) return;
-      t.mk = 5;
-      beam(u.x, u.y, t.x, t.y, "#c58bff", 1.6, 0.25);
-      wave(t.x, t.y, t.r + 12, "#c58bff", 2);
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => !(o.mk > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 200), (o) => c.als.filter((a) => a.tgt === o).length * 14 + (u.tgt === o ? 12 : 0) + o.hp / 20 + (o.d.range >= 70 ? 5 : 0) + (o === t ? 10 : 0));
+    const tt = r.o;
+    if (!tt || r.v < 20 && idleT(u) < 2.5) return;
+    u.skr = null;
+    return pre(u, 0.25, () => {
+      if (tt.dead) return;
+      tt.mk = 5;
+      beam(u.x, u.y, tt.x, tt.y, "#c58bff", 1.6, 0.25);
+      wave(tt.x, tt.y, tt.r + 12, "#c58bff", 2);
       const e = ce("g", {});
       e.innerHTML = '<path d="M-9 0Q0 -9 9 0Q0 9 -9 0Z" fill="none" stroke="#d9a8ff" stroke-width="1.8"/><circle r="2.6" fill="#d9a8ff"/>';
       fx(e, 5, (k) => {
-        if (t.dead || !(t.mk > 0)) {
+        if (tt.dead || !(tt.mk > 0)) {
           e.setAttribute("opacity", 0);
           return;
         }
-        e.setAttribute("transform", `translate(${t.x.toFixed(1)} ${(t.y - t.r - 12 + Math.sin(clk * 6) * 2).toFixed(1)})`);
+        e.setAttribute("transform", `translate(${tt.x.toFixed(1)} ${(tt.y - tt.r - 12 + Math.sin(clk * 6) * 2).toFixed(1)})`);
         e.setAttribute("opacity", (k > 0.85 ? (1 - k) * 6 : 1).toFixed(2));
       });
-    }, 0, t);
+    }, 0, tt);
   },
+  // 시계: 적이 여럿 붙었거나 교전 중인 아군이 여럿일 때, 위급할 때 영역을 펼친다
   clock(u, t, bd) {
-    if (enemiesNear(u, 150).length) {
-      zone(u.x, u.y, u, 72, 5, "#8fdcff", (o, z) => {
-        if (o.team !== z.team) {
-          o.slow = Math.max(o.slow, 0.7);
-          o.sk += 0.1;
-          if (o.cd > 0) o.cd += 0.07;
-          pt1(o.x, o.y, (Math.random() - 0.5) * 30, -20, "#8fdcff", 0.5, 2);
-        } else {
-          o.th = Math.max(o.th, 0.7);
-          pt1(o.x, o.y, (Math.random() - 0.5) * 30, -20, "#ffe58f", 0.5, 2);
-        }
-      }, 0, "clock", { iv: 0.25, follow: u });
-      u.bounce = 0.3;
-      return 1;
-    }
+    const c = sitCtx(u), en = enemiesNear(u, 150);
+    if (!en.length) return;
+    const al = c.als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 110).length;
+    if (!(en.length * 15 + al * 8 + (c.hpr < 0.5 ? 15 : 0) >= 35 || idleT(u) > 4)) return;
+    u.skr = null;
+    zone(u.x, u.y, u, 72, 5, "#8fdcff", (o, z) => {
+      if (o.team !== z.team) {
+        o.slow = Math.max(o.slow, 0.7);
+        o.sk += 0.1;
+        if (o.cd > 0) o.cd += 0.07;
+        pt1(o.x, o.y, (Math.random() - 0.5) * 30, -20, "#8fdcff", 0.5, 2);
+      } else {
+        o.th = Math.max(o.th, 0.7);
+        pt1(o.x, o.y, (Math.random() - 0.5) * 30, -20, "#ffe58f", 0.5, 2);
+      }
+    }, 0, "clock", { iv: 0.25, follow: u });
+    u.bounce = 0.3;
+    return 1;
   },
+  // 회귀: 위험할 때(체력이 낮거나 적에게 둘러싸임)만 되돌린다. 가장 체력이 높고 안전한 과거 지점을 고른다
   rewind(u) {
-    const h = u.hs && u.hs[0];
-    if (h && h[2] > u.hp + 20 && u.hp < u.max * 0.6) {
-      portal(u.x, u.y, "#8fdcff");
-      u.x = h[0];
-      u.y = h[1];
-      u.hp = h[2];
-      u.vx = u.vy = 0;
-      u.hs = [];
-      portal(u.x, u.y, "#8fdcff");
-      wave(u.x, u.y, 40, "#8fdcff", 2.5);
-      return 1;
-    }
+    if (!u.hs || !u.hs.length) return;
+    const c = sitCtx(u), danger = c.hpr < 0.35 || c.hpr < 0.6 && (c.eN >= 2 || !!c.thr);
+    if (!danger) return;
+    const r = bestOf(u.hs.filter((h) => h[2] > u.hp + 20), (h) => h[2] - (c.foes.some((e) => Math.hypot(e.x - h[0], e.y - h[1]) < 70) ? 60 : 0) - (HAZ_AT(h[0], h[1], u.team) ? 50 : 0));
+    const h = r.o;
+    if (!h) return;
+    portal(u.x, u.y, "#8fdcff");
+    u.x = h[0];
+    u.y = h[1];
+    u.hp = h[2];
+    u.vx = u.vy = 0;
+    u.hs = [];
+    portal(u.x, u.y, "#8fdcff");
+    wave(u.x, u.y, 40, "#8fdcff", 2.5);
+    return 1;
   },
-  laser(u, t, bd) {
-    if (t && bd < 230) {
-      const dx = (t.x - u.x) / bd, dy = (t.y - u.y) / bd, c = TC[u.team], e = ce("line", { stroke: c, "stroke-dasharray": "5 5" });
+  // 광선: 300 길이의 직선에 적이 가장 많이 걸리는 방향 (처치 가능하면 가산)
+  laser(u, t, bd0) {
+    const cc = sitCtx(u);
+    const r = bestOf(cc.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 230), (o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y) || 1;
+      return lineHits(cc, u.x, u.y, (o.x - u.x) / q, (o.y - u.y) / q, 300, 7, 19) + (o.d.range >= 70 ? 5 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 25 && idleT(u) < 2.5) return;
+    u.skr = null;
+    const bd = Math.hypot(tt.x - u.x, tt.y - u.y) || 1;
+    const dx = (tt.x - u.x) / bd, dy = (tt.y - u.y) / bd, c = TC[u.team], e = ce("line", { stroke: c, "stroke-dasharray": "5 5" });
       fx(e, 0.5, (k) => {
         const m = mzp(u);
         e.setAttribute("x1", m[0]);
@@ -4223,39 +4663,58 @@ const SK = {
             flashAt(o.x, o.y, o.r + 10, c, 0.2);
           }
         }
-      }, 0, t);
-    }
+      }, 0, tt);
   },
+  // 반격: 나를 때리는 적이 있거나 위협이 날아올 때 자세를 잡는다
   counter(u, t, bd) {
-    if (t && bd < 85) {
-      u.cnt = 1.6;
-      wave(u.x, u.y, u.r + 22, TC[u.team], 2.5);
-      u.bounce = 0.3;
-      return 1;
-    }
+    const c = sitCtx(u);
+    let att = 0;
+    for (const e of units) if (!e.dead && e.team !== u.team && e.tgt === u && Math.hypot(e.x - u.x, e.y - u.y) < 100) att++;
+    const v = att * 20 + (c.thr ? 25 : 0) + (c.hpr < 0.6 && att ? 10 : 0);
+    if (v < 20 && !(idleT(u) > 4 && enemiesNear(u, 85).length)) return;
+    u.skr = null;
+    u.cnt = 1.6;
+    wave(u.x, u.y, u.r + 22, TC[u.team], 2.5);
+    u.bounce = 0.3;
+    return 1;
   },
+  // 거품: 위협적인 적(공격력 높음/시전 중/아군을 때림)을 가둔다. 이미 제어된 적은 피한다
   bubble(u, t, bd) {
-    if (t && bd < 150 && !(t.sti > 0)) return pre(u, 0.2, () => {
-      if (t.dead) return;
-      stn(t, 1.5);
-      const e = ce("g", {}), r = t.r;
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 150 && !(o.sti > 0) && !(o.stun > 0) && !(o.chm > 0)), (o) => o.dmg * 2 + (Math.hypot(o.x - u.x, o.y - u.y) < 80 ? 20 : 0) + (o.pre ? 25 : 0) + (o.tgt && o.tgt !== u && !o.tgt.dead && o.tgt.team == u.team && o.tgt.hp < o.tgt.max * 0.5 ? 15 : 0) + (BACK.has(o.type) ? 10 : 0) + (o.sk <= 0.5 && o.d.skcd < 90 ? 10 : 0) + (o === t ? 5 : 0));
+    const tt = r.o;
+    if (!tt || r.v < 25 && idleT(u) < 2.5) return;
+    u.skr = null;
+    return pre(u, 0.2, () => {
+      if (tt.dead) return;
+      stn(tt, 1.5);
+      const e = ce("g", {}), r = tt.r;
       e.innerHTML = `<circle r="${(r + 9).toFixed(1)}" fill="#9fdcff" fill-opacity=".14" stroke="#cfeeff" stroke-width="1.6"/><path d="M${(-r * 0.5).toFixed(1)} ${(-r * 0.7).toFixed(1)}a${r} ${r} 0 0 1 ${(r * 0.6).toFixed(1)} ${(-r * 0.4).toFixed(1)}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
-      fx(e, 1.5, (k) => e.setAttribute("transform", `translate(${t.x.toFixed(1)} ${(t.y - 8 - Math.sin(Math.min(1, k * 3) * 1.57) * 6 + Math.sin(k * 14) * 1.5).toFixed(1)})`));
-      wave(t.x, t.y, r + 16, "#cfeeff", 1.6);
+      fx(e, 1.5, (k) => e.setAttribute("transform", `translate(${tt.x.toFixed(1)} ${(tt.y - 8 - Math.sin(Math.min(1, k * 3) * 1.57) * 6 + Math.sin(k * 14) * 1.5).toFixed(1)})`));
+      wave(tt.x, tt.y, r + 16, "#cfeeff", 1.6);
       later(1.5, () => {
-        if (t.dead) return;
-        hit(u, t, 14, { nr: 1 });
-        wave(t.x, t.y, r + 26, "#cfeeff", 2.5);
-        burst(t.x, t.y, "#cfeeff", 12, 150, 0.4, 2);
+        if (tt.dead) return;
+        hit(u, tt, 14, { nr: 1 });
+        wave(tt.x, tt.y, r + 26, "#cfeeff", 2.5);
+        burst(tt.x, tt.y, "#cfeeff", 12, 150, 0.4, 2);
       });
-    }, 0, t);
+    }, 0, tt);
   },
+  // 부메랑: 오가는 경로(약 200)에 적이 가장 많이 걸리는 방향으로 던진다
   boomer(u, t, bd) {
-    if (t && bd < 210) return pre(u, 0.18, () => {
-      if (t.dead) return;
-      const q = Math.hypot(t.x - u.x, t.y - u.y) || 1;
-      throwBoom(u, (t.x - u.x) / q, (t.y - u.y) / q, Math.min(200, q + 50));
-    }, 0, t);
+    const c = sitCtx(u);
+    const r = bestOf(c.foes.filter((o) => Math.hypot(o.x - u.x, o.y - u.y) < 210), (o) => {
+      const q = Math.hypot(o.x - u.x, o.y - u.y) || 1;
+      return lineHits(c, u.x, u.y, (o.x - u.x) / q, (o.y - u.y) / q, Math.min(200, q + 50), 22, 7) + (o.d.range >= 70 ? 5 : 0);
+    });
+    const tt = r.o;
+    if (!tt || r.v < 22 && idleT(u) < 2) return;
+    u.skr = null;
+    return pre(u, 0.18, () => {
+      if (tt.dead) return;
+      const q = Math.hypot(tt.x - u.x, tt.y - u.y) || 1;
+      throwBoom(u, (tt.x - u.x) / q, (tt.y - u.y) / q, Math.min(200, q + 50));
+    }, 0, tt);
   }
 };
 
@@ -4350,7 +4809,7 @@ function sprintAI(u, tg, bd, dt) {
   if (near1) {
     const e = Math.hypot(near1.x - u.x, near1.y - u.y), kite = d.ai[1] == "kite";
     // 도주: 체력이 낮거나, 원거리 유닛이 너무 가까이 붙었을 때
-    if (!(u.cloak > 0) && !(u.wsh > 0 && d.range < 40) && (u.hp < u.max * 0.5 && e < 115 || kite && e < (d.ai[2] || 0) * 0.8)) {
+    if (!(u.cloak > 0) && !(u.wsh > 0 && d.range < 40) && (u.hp < u.max * 0.5 && e < 115 && !isMelee(u) || kite && e < (d.ai[2] || 0) * 0.8)) {
       mode = "flee";
       u.spe = near1;
     }
@@ -4437,6 +4896,21 @@ function step(dt) {
         u.hq = 0.5;
         (u.hs || (u.hs = [])).push([u.x, u.y, u.hp]);
         if (u.hs.length > 7) u.hs.shift();
+      }
+    }
+    if (u.type == "sentry" && !u.hop && !u.pl && !(u.stun > 0)) {
+      let sn = null, sq2 = 1e9;
+      for (const o of units) {
+        if (o.dead || o.team === u.team || o.cloak > 0) continue;
+        const q = Math.hypot(o.x - u.x, o.y - u.y);
+        if (q < sq2) {
+          sq2 = q;
+          sn = o;
+        }
+      }
+      if (sn && sq2 > 70) {
+        u.x = Math.max(16, Math.min(W - 16, u.x + (sn.x - u.x) / sq2 * 5 * dt));
+        u.y = Math.max(18, Math.min(H - 18, u.y + (sn.y - u.y) / sq2 * 5 * dt));
       }
     }
     u.dgc -= dt;
@@ -4528,7 +5002,7 @@ function step(dt) {
     if (ty == "banner") {
       for (const o of units) if (!o.dead && o.team === u.team && Math.hypot(o.x - u.x, o.y - u.y) < 110) o.ab = clk + 0.3;
     }
-    if (!u.fled && !(u.cloak > 0) && !NOFLEE.has(ty) && u.hp < u.max * 0.28 * u.pers && Math.random() < dt * 3) {
+    if (!u.fled && !(u.cloak > 0) && !NOFLEE.has(ty) && !isMelee(u) && u.hp < u.max * 0.28 * u.pers && Math.random() < dt * 3) {
       u.fled = 1;
       u.fl = 2;
     }
@@ -5195,6 +5669,18 @@ function step(dt) {
     if (p.t && !p.t.dead) {
       p.tx = p.t.x;
       p.ty = p.t.y;
+    }
+    let dcy = null;
+    for (const o of units) if (!o.dead && o.type == "sentry" && o.team !== p.src.team && o !== p.t && Math.hypot(o.x - p.x, o.y - p.y) < o.r + 5) {
+      dcy = o;
+      break;
+    }
+    if (dcy) {
+      p.done = true;
+      p.el.remove();
+      hit(p.src, dcy, p.d);
+      sparks(p.x, p.y, 0, "#fff", 5, 14, 6.28);
+      continue;
     }
     const dx = p.tx - p.x, dy = p.ty - p.y, q = Math.hypot(dx, dy) || 1, m = (p.big ? 420 : 300) * dt, L2 = p.big ? 34 : 15;
     if (q <= m + 3) {
