@@ -995,7 +995,7 @@ const D = {
   dash: { aim: "body", n: "돌진", hp: 85, spd: 42, dmg: 9, range: 6, acd: 0.8, sz: 1, skcd: 4, acc: 8, dg: 1, ai: ["near", "rush"], g: { q: 0.05, f: 0.05 }, desc: "웅크렸다가 적에게 쏜살같이 돌진해 들이받아요" },
   tank: { n: "방벽", hp: 220, spd: 28, dmg: 8, range: 6, acd: 1.3, sz: 1.35, skcd: 8.5, acc: 4.5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045, du: 1 }, desc: "도약해 내려찍어 주변을 날려 기절시키고 단단해져요" },
   snipe: { aim: "turret", mz: 28, n: "저격", hp: 45, spd: 36, dmg: 7, range: 140, acd: 1.4, sz: 1, skcd: 8.5, acc: 7, ai: ["focus", "kite", 110, 150], g: { w: 5, f: 0.06, h: 1.5 }, desc: "아군이 노리는 적을 멀리서 쏘고, 다가오면 물러나요" },
-  heal: { n: "치유", hp: 65, spd: 44, dmg: 5, range: 80, acd: 1, sz: 1, skcd: 2.6, acc: 7, ai: ["near", "guard"], g: { h: 3.5, w: 3, f: 0.05 }, desc: "다친 아군을 따라다니며 회복시키고 상태이상을 씻어줘요" },
+  heal: { n: "치유", hp: 65, spd: 44, dmg: 5, range: 80, acd: 1, sz: 1, skcd: 4.8, acc: 7, ai: ["near", "guard"], g: { h: 3.5, w: 3, f: 0.05 }, desc: "다친 아군을 따라다니며 회복시키고 상태이상을 씻어줘요" },
   summon: { n: "소환", hp: 54, spd: 32, dmg: 5, range: 60, acd: 1.2, sz: 1, skcd: 10, acc: 7, ai: ["near", "kite", 45, 70], g: { h: 3, w: 3, f: 0.05 }, desc: "거리를 두고 작은 도형 셋을 불러내요" },
   bomb: { n: "폭탄", hp: 40, spd: 75, dmg: 0, range: 6, acd: 9, sz: 0.9, skcd: 99, acc: 9, ai: ["cluster", "rush"], g: { b: 4, w: 9, q: 0.08, f: 0.12 }, desc: "적이 뭉친 곳으로 달려가 자폭해요" },
   hook: { aim: "body", mz: 20, n: "갈고리", hp: 70, spd: 40, dmg: 8, range: 80, acd: 0.9, sz: 1, skcd: 7, acc: 7, ai: ["back", "kite", 55, 90], g: { w: 12, f: 0.07 }, desc: "멀리 있는 적을 내 앞까지 끌어와 기절시키고 바로 때려요" },
@@ -1007,7 +1007,7 @@ const D = {
   leech: { n: "흡수", hp: 68, spd: 40, dmg: 5, range: 6, acd: 1, sz: 1, skcd: 9, acc: 7, ai: ["weak", "orbit", 35, 75], g: { q: 0.16, f: 0.06 }, desc: "약한 적에게 줄을 이어 체력을 빨아 내 체력으로 채워요" },
   berserk: { n: "광전사", hp: 76, spd: 40, dmg: 6, range: 6, acd: 0.8, sz: 1.1, skcd: 12, acc: 7, ai: ["weak", "rush"], g: { b: 4, w: 6, q: 0.1, f: 0.08, du: 1 }, desc: "체력이 줄수록 빨라지고 강해져요. 함성으로 아군 가속" },
   phoenix: { aim: "body", n: "불사조", hp: 52, spd: 45, dmg: 6, range: 6, acd: 0.85, sz: 1, skcd: 7.5, acc: 8, inh: ["fire"], ai: ["near", "flank"], g: { b: 4, h: 3, w: 4, f: 0.06 }, desc: "불꽃 공격. 처음 죽으면 알로 변하고, 알이 2.5초 버티면 폭발하며 부활해요" },
-  aegis: { n: "방패수", hp: 125, spd: 34, dmg: 6, range: 6, acd: 1, sz: 1.15, skcd: 7, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.045, h: 1 }, desc: "주변 아군에게 보호막을 씌워 줘요" },
+  aegis: { n: "방패수", hp: 125, spd: 34, dmg: 6, range: 6, acd: 1, sz: 1.15, skcd: 11, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.045, h: 1 }, desc: "위험한 아군에게 얇은 보호막을 씌워 줘요" },
   assassin: { fs: 0.3, aim: "body", n: "암살자", hp: 50, spd: 60, dmg: 9, range: 6, acd: 0.55, sz: 0.9, skcd: 9, acc: 11, dg: 1, ai: ["back", "flank"], g: { w: 8, f: 0.1, b: 2 }, desc: "모습을 감추고 뒤를 노려요. 은신 중 첫 공격은 3.2배 피해" },
   mortar: { aim: "turret", mz: 26, n: "포격", hp: 60, spd: 26, dmg: 4, range: 110, acd: 1.6, sz: 1.1, skcd: 3.8, acc: 5, ai: ["cluster", "kite", 80, 120], g: { b: 1.5, q: 0.07, f: 0.04, du: 1 }, desc: "포탄을 쏘아 올려 뭉친 적을 폭격해요" },
   magnet: { n: "중력", hp: 108, spd: 30, dmg: 6, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "넓은 중력장으로 적을 강하게 끌어모은 뒤 터뜨려요" },
@@ -1025,7 +1025,7 @@ const D = {
   mute: { n: "침묵", hp: 56, spd: 34, dmg: 4, range: 100, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "저주로 적의 입을 막아요. 침묵된 적은 스킬을 쓸 수 없고 기본 공격만 해요" },
   swap: { fs: 0.8, n: "교환", hp: 70, spd: 44, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 6, acc: 8, ai: ["back", "flank"], g: { b: 3, w: 6, f: 0.09 }, desc: "먼 적과 자리를 맞바꿔 내 진영 한가운데로 끌어들이고 기절시켜요" },
   sanct: { n: "성역", hp: 75, spd: 36, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 7, ai: ["near", "guard"], g: { h: 3, w: 3, f: 0.05 }, desc: "다친 아군 발밑에 성역을 펼쳐, 머무는 동안 천천히 회복시켜요" },
-  reaper: { n: "처형자", hp: 77, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 15% 이하의 적에게 순간 도약해 처형해요. 처형하면 체력을 조금 회복하고 스킬 쿨다운이 초기화돼요" },
+  reaper: { n: "처형자", hp: 77, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 15% 이하의 적에게 순간 도약해 처형해요. 처형하면 체력을 조금 회복하고 주변 적에게 약간의 피해를 입히며 스킬 쿨다운이 초기화돼요" },
   banner: { n: "군기", hp: 100, spd: 34, dmg: 5, range: 6, acd: 1, sz: 1.1, skcd: 11.5, acc: 6, ai: ["near", "guard"], g: { w: 6, f: 0.045 }, desc: "주변 아군이 더 빠르고 세져요. 함성으로 가속" },
   carpet: { aim: "body", n: "폭격기", hp: 55, spd: 40, dmg: 3, range: 70, acd: 1.5, sz: 1, skcd: 7, acc: 6, ai: ["cluster", "kite", 45, 80], g: { h: 5, w: 4, f: 0.05 }, desc: "적 진영 위로 일렬로 폭탄을 연달아 투하해요" },
   volley: { aim: "body", n: "속사", hp: 50, spd: 38, dmg: 4, range: 120, acd: 1.1, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 90, 130], g: { w: 5, f: 0.06, h: 1 }, desc: "화살을 4연발로 연달아 쏘고, 가까워지면 물러나요" },
@@ -1054,9 +1054,9 @@ const D = {
   portal: { n: "차원문", hp: 82, spd: 34, dmg: 3, range: 100, acd: 1.2, sz: 1, skcd: 12, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "차원문을 열고 잠시 뒤 자신과 주변 아군을 한꺼번에 이동시켜요. 불리하면 안전한 곳으로 빠지고, 흩어졌으면 아군에게 합류하고, 유리하면 적 한가운데로 뛰어들어요" },
   arcane: { n: "비전사", hp: 62, spd: 46, dmg: 3.9, range: 125, acd: 0.85, sz: 0.98, skcd: 6.5, acc: 8, ai: ["weak", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "비전 이동으로 짧게 점멸하며 가장 가까운 적에게 유도탄을 쏴요. 위험하면 뒤나 옆으로 피하고, 유리하면 앞으로 파고들어요" },
   cage: { n: "결계", hp: 70, spd: 34, dmg: 3.5, range: 105, acd: 1.1, sz: 1, skcd: 11, acc: 7, ai: ["cluster", "kite", 75, 115], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적 무리를 둘러싸는 결계를 3.6초간 펼쳐요. 결계의 경계에 닿은 적은 안으로 들어가든 나가든 1.6초간 기절해요" },
-  requiem: { n: "진혼", hp: 66, spd: 32, dmg: 4, range: 110, acd: 1, sz: 1, skcd: 20, acc: 7, ai: ["weak", "kite", 80, 120], g: { h: 2.5, w: 3, f: 0.05 }, desc: "잠시 주문을 외운 뒤, 전장의 모든 적에게 죽음의 일격을 내려요. 이미 다친 적일수록 더 아프고, 주문을 외우는 동안 제어당하면 끊겨요" },
+  requiem: { n: "진혼", hp: 66, spd: 32, dmg: 4, range: 110, acd: 1, sz: 1, skcd: 20, acc: 7, ai: ["weak", "kite", 80, 120], g: { h: 2.5, w: 3, f: 0.05 }, desc: "잠시 주문을 외운 뒤, 전장의 모든 적에게 죽음의 일격을 내려요. 이미 다친 적일수록 더 아프고, 맞은 적은 5초간 쇠약해져 입히는 피해가 25% 줄고 받는 회복이 절반이 돼요. 주문을 외우는 동안 제어당하면 끊겨요" },
   grave: { n: "묘지기", hp: 78, spd: 36, dmg: 3.5, range: 90, acd: 1.1, sz: 1, skcd: 13, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "쓰러지기 직전의 아군에게 죽음 유예를 걸어요. 3초 동안 체력이 1 아래로 내려가지 않아요. 그 사이 치유나 반격의 기회를 줘요" },
-  bard: { n: "악사", hp: 70, spd: 38, dmg: 3, range: 90, acd: 1, sz: 0.98, skcd: 5, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "상황에 맞는 노래를 연주해 주변 아군을 돕는 서포터예요. 다친 아군이 많으면 치유의 노래, 교전 중이면 힘의 노래(공격력 +25%), 합류 중이면 속도의 노래를 불러요" },
+  bard: { n: "악사", hp: 70, spd: 38, dmg: 3, range: 90, acd: 1, sz: 0.98, skcd: 5, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "상황에 맞는 노래를 연주해 주변 아군을 돕는 서포터예요. 다친 아군이 많으면 치유의 노래(소량 회복), 교전 중이면 힘의 노래(공격력 +25%), 합류 중이면 속도의 노래(이동 속도 +70%)를 불러요" },
   mini: { n: "꼬마", hp: 18, spd: 62, dmg: 5, range: 6, acd: 0.7, sz: 0.6, skcd: 99, acc: 9, ai: ["near", "rush"], g: { b: 4, f: 0.1 }, desc: "" }
 };
 
@@ -2033,6 +2033,7 @@ function hit(s, u, a, o = {}) {
   }
   if (u.guard > 0) a *= 0.4;
   if (s && s.pw > 0) a *= 1.25;
+  if (s && s.wd > 0) a *= 0.75;
   if (s && s.type == "wraith" && u.fear > 0) a *= 1.4;
   a *= 1 + enr;
   if (u.mk > 0) a *= 1.65;
@@ -2101,7 +2102,7 @@ function hit(s, u, a, o = {}) {
     if (vv) {
       {
         const h0 = s.hp;
-        s.hp = Math.min(s.max, s.hp + a * vv);
+        s.hp = Math.min(s.max, s.hp + a * vv * (s.wd > 0 ? 0.5 : 1));
         s.sts.h += s.hp - h0;
       }
       if (!dot && Math.random() < 0.6) flow(s, u);
@@ -3131,7 +3132,7 @@ const SK = {
     if (hl && hd < 110) {
       const a = 16 * (hl.pois > 0 ? 0.5 : 1);
       const h0 = hl.hp;
-      hl.hp = Math.min(hl.max, hl.hp + a);
+      hl.hp = Math.min(hl.max, hl.hp + a * (hl.wd > 0 ? 0.5 : 1));
       u.sts.h += hl.hp - h0;
       hl.burn = 0;
       hl.pois = 0;
@@ -3451,7 +3452,7 @@ const SK = {
     let v = 0, any = 0;
     const tg2 = [];
     for (const o of units) {
-      if (o.dead || o.team !== u.team || Math.hypot(o.x - u.x, o.y - u.y) >= 100 || o.sh >= 25) continue;
+      if (o.dead || o.team !== u.team || Math.hypot(o.x - u.x, o.y - u.y) >= 85 || o.sh >= 14) continue;
       tg2.push(o);
       const d = dangerOf(u, o);
       if (d > 0 || enemiesNear(o, 110).length) {
@@ -3462,10 +3463,10 @@ const SK = {
     if (!tg2.length || !(v >= 24 || any && idleT(u) > 4)) return;
     u.skr = null;
     for (const o of tg2) {
-      o.sh = Math.min(60, o.sh + 30);
+      o.sh = Math.min(24, o.sh + 12);
       wave(o.x, o.y, o.r + 10, "#94a3b8", 1.5);
     }
-    wave(u.x, u.y, 100, "#94a3b8", 2);
+    wave(u.x, u.y, 85, "#94a3b8", 2);
     u.bounce = 0.3;
     return 1;
   },
@@ -4065,7 +4066,7 @@ const SK = {
   reaper(u, t, bd) {
     const c = sitCtx(u);
     const r = bestOf(c.foes.filter((o) => o.hp <= o.max * 0.15 && Math.hypot(o.x - u.x, o.y - u.y) < 220), (o) => {
-      let v = 60 + (o.d.range >= 70 ? 15 : 0) + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0);
+      let v = 60 + (o.d.range >= 70 ? 15 : 0) + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0) + c.foes.filter((e) => e !== o && e.hp <= 9 && Math.hypot(e.x - o.x, e.y - o.y) < 80).length * 15;
       const around = c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 90).length;
       if (around >= 3 && c.hpr < 0.5) v -= 30;
       if (HAZ_AT(o.x, o.y, u.team)) v -= 25;
@@ -4086,6 +4087,13 @@ const SK = {
             u.sts.h += v.hp - h0;
             dn(v, "+14", "#58d68d");
             plusFx(v.x, v.y, 4);
+            wave(tt.x, tt.y, 80, "#fff", 2);
+            for (const o of units) {
+              if (o.dead || o.team === v.team || o === tt || Math.hypot(o.x - tt.x, o.y - tt.y) > 80) continue;
+              hit(v, o, 9, { nr: 1 });
+              wave(o.x, o.y, o.r + 8, "#fff", 1.5);
+              sparks(o.x, o.y, 0, "#fff", 5, 18, 6.28);
+            }
           }
         }
         v.cd = 0;
@@ -4181,7 +4189,7 @@ const SK = {
     if (!b || r.v < 12) return;
     zone(b.x, b.y, u, 60, 5, "#7dffb0", (o, z) => {
       if (o.team === z.team && o.hp < o.max) {
-        o.hp = Math.min(o.max, o.hp + 4);
+        o.hp = Math.min(o.max, o.hp + 4 * (o.wd > 0 ? 0.5 : 1));
         plusFx(o.x, o.y - 4, 1);
       }
     }, 0, "heal");
@@ -4363,11 +4371,11 @@ const SK = {
       u.bounce = 0.3;
     }, 0, tt);
   },
-  // 진혼: 모든 적에게 내리는 죽음의 일격 (다친 적일수록 큰 피해). 처치/피해 가치가 클 때만, 주문 중 맞아 죽을 위험이 없을 때만 쓴다
+  // 진혼: 모든 적에게 내리는 죽음의 일격 (다친 적일수록 큰 피해) + 5초간 쇠약(입히는 피해 -25%, 받는 회복 -50%). 처치/피해 가치가 클 때만, 주문 중 맞아 죽을 위험이 없을 때만 쓴다
   requiem(u, t, bd) {
     const c = sitCtx(u), fs = c.foes.filter((o) => o.type != "mini");
     if (!fs.length) return;
-    const dm = (o) => 12 + (1 - o.hp / o.max) * 20;
+    const dm = (o) => 13 + (1 - o.hp / o.max) * 21;
     let v = 0, kills = 0;
     for (const o of fs) {
       const d = dm(o);
@@ -4378,28 +4386,57 @@ const SK = {
     if (enemiesNear(u, 60).length >= 2 && c.hpr < 0.45) return;
     if (v < 70 && !(idleT(u) > 6 && fs.length >= 2)) return;
     u.skr = null;
-    const col = TC[u.team], CH = 1.0;
+    const col = TC[u.team], CH = 1.0, VIO = "#9575cd";
+    // 시전 연출: 시전자 주위로 번지는 보랏빛 파문과 떠오르는 영혼 입자, 모든 적 발밑에 회전하는 문양
+    for (let i = 0; i < 3; i++) later(i * 0.3, () => {
+      if (!u.dead) wave(u.x, u.y, 70 + i * 16, VIO, 2.5);
+    });
+    for (let i = 0; i < 10; i++) pt1(u.x + (Math.random() - 0.5) * 30, u.y + 4, (Math.random() - 0.5) * 12, -36 - Math.random() * 20, VIO, 0.9, 3);
     for (const o of fs) {
       const e = ce("g", {});
-      e.innerHTML = `<ellipse rx="14" ry="6" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2"/><ellipse rx="8" ry="3.500" fill="none" stroke="#fff" stroke-width="1.200" stroke-opacity=".8"/>`;
+      e.innerHTML = `<ellipse rx="16" ry="7" fill="${VIO}" fill-opacity=".22" stroke="${VIO}" stroke-width="2"/><ellipse rx="10" ry="4.400" fill="none" stroke="#fff" stroke-width="1.200" stroke-opacity=".85"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<path d="M${(13 * Math.cos(i * 1.047)).toFixed(1)} ${(5.800 * Math.sin(i * 1.047)).toFixed(1)}L${(19 * Math.cos(i * 1.047)).toFixed(1)} ${(8.500 * Math.sin(i * 1.047)).toFixed(1)}" stroke="#fff" stroke-width="1.600" stroke-linecap="round" stroke-opacity=".8"/>`).join("") + `<rect x="-2" y="-46" width="4" height="46" fill="${VIO}" fill-opacity=".0"/>`;
       fx(e, CH, (k) => {
-        const sc = 1.7 - 0.7 * k;
-        e.setAttribute("transform", `translate(${o.x.toFixed(1)} ${(o.y + o.r * 0.7).toFixed(1)}) scale(${sc.toFixed(2)})`);
+        const sc = 1.8 - 0.8 * k;
+        e.setAttribute("transform", `translate(${o.x.toFixed(1)} ${(o.y + o.r * 0.7).toFixed(1)}) scale(${sc.toFixed(2)} ${(sc).toFixed(2)})`);
         e.setAttribute("opacity", Math.min(1, k * 4).toFixed(2));
+        e.children[1].setAttribute("stroke-dashoffset", (k * 40).toFixed(0));
+        e.children[2 + (Math.floor(k * 30) % 6)].setAttribute("stroke-opacity", "1");
       });
+      const pil = ce("rect", { fill: VIO, "fill-opacity": 0 });
+      pil.setAttribute("x", (o.x - 2).toFixed(1));
+      pil.setAttribute("y", (o.y - 90).toFixed(1));
+      pil.setAttribute("width", 4);
+      pil.setAttribute("height", 90);
+      fx(pil, CH, (k) => pil.setAttribute("fill-opacity", (k * 0.45).toFixed(2)));
     }
-    wave(u.x, u.y, 36, col, 2.5);
     u.bounce = 0.3;
     return pre(u, CH, () => {
       if (u.dead) return;
-      shake = Math.max(shake, 3);
-      flashAt(u.x, u.y, 50, "#fff", 0.2);
+      shake = Math.max(shake, 4);
+      hstop(0.07);
+      flashAt(u.x, u.y, 60, VIO, 0.25);
+      wave(u.x, u.y, 120, VIO, 3);
       for (const o of units) {
         if (o.dead || o.team === u.team || o.type == "mini") continue;
-        beam(o.x, o.y - 140, o.x, o.y, "#fff", 3, 0.25);
-        wave(o.x, o.y, o.r + 16, col, 2.5);
-        sparks(o.x, o.y, 0, "#fff", 8, 22, 6.28);
+        // 하늘에서 내리꽂히는 빛기둥 + 지면 충격파 + 떠오르는 해골
+        const pl = ce("g", {});
+        pl.innerHTML = `<rect x="-11" y="-220" width="22" height="220" fill="${VIO}" fill-opacity=".38"/><rect x="-4" y="-220" width="8" height="220" fill="#fff" fill-opacity=".95"/>`;
+        fx(pl, 0.4, (k) => {
+          pl.setAttribute("transform", `translate(${o.x.toFixed(1)} ${(o.y + o.r * 0.5).toFixed(1)}) scale(${(1 - k * 0.8).toFixed(2)} 1)`);
+          pl.setAttribute("opacity", (1 - k).toFixed(2));
+        });
+        const sk2 = ce("g", {});
+        sk2.innerHTML = `<circle r="7" fill="#fff" stroke="${VIO}" stroke-width="1.500"/><circle cx="-2.600" cy="-1" r="1.900" fill="#3b1f5e"/><circle cx="2.600" cy="-1" r="1.900" fill="#3b1f5e"/><path d="M-2.500 4H2.500" stroke="#3b1f5e" stroke-width="1.400" stroke-linecap="round"/>`;
+        fx(sk2, 0.7, (k) => {
+          sk2.setAttribute("transform", `translate(${o.x.toFixed(1)} ${(o.y - o.r - k * 26).toFixed(1)}) scale(${(0.8 + k * 0.5).toFixed(2)})`);
+          sk2.setAttribute("opacity", (1 - k).toFixed(2));
+        });
+        wave(o.x, o.y, o.r + 22, VIO, 3);
+        wave(o.x, o.y, o.r + 10, "#fff", 2);
+        sparks(o.x, o.y, 0, VIO, 10, 26, 6.28);
         hit(u, o, dm(o), { nr: 1 });
+        o.wd = 5;
+        o.wdt = 0;
       }
     }, 1, fs[0]);
   },
@@ -4436,8 +4473,8 @@ const SK = {
     if (!c.foes.length) return;
     const al = units.filter((a) => !a.dead && a.team === u.team && a.type != "mini" && Math.hypot(a.x - u.x, a.y - u.y) < 130);
     const eng = al.filter((a) => c.foes.some((e) => Math.hypot(e.x - a.x, e.y - a.y) < 140));
-    const heal = al.reduce((v, a) => v + Math.min(a.max - a.hp, 10), 0), power = eng.filter((a) => !(a.pw > 1)).length * 10, haste = al.filter((a) => !eng.includes(a) && c.foes.some((e) => Math.hypot(e.x - a.x, e.y - a.y) < 340) && !(a.th > 1)).length * 7;
-    const best = Math.max(heal, power, haste), th = best == heal ? 12 : best == power ? 20 : 14;
+    const heal = al.reduce((v, a) => v + Math.min(a.max - a.hp, 6), 0), power = eng.filter((a) => !(a.pw > 1)).length * 10, haste = al.filter((a) => !eng.includes(a) && c.foes.some((e) => Math.hypot(e.x - a.x, e.y - a.y) < 340) && !(a.th > 1)).length * 7;
+    const best = Math.max(heal, power, haste), th = best == heal ? 10 : best == power ? 20 : 14;
     if (!best || best < th && !(idleT(u) > 4 && best > 0)) return;
     u.skr = null;
     const song = best == heal ? "heal" : best == power ? "power" : "haste", col = song == "heal" ? "#58d68d" : song == "power" ? "#ff9a4d" : "#8fdcff";
@@ -4449,11 +4486,14 @@ const SK = {
         if (a.dead) continue;
         if (song == "heal") {
           const h0 = a.hp;
-          a.hp = Math.min(a.max, a.hp + 10);
+          a.hp = Math.min(a.max, a.hp + 6 * (a.wd > 0 ? 0.5 : 1));
           u.sts.h += a.hp - h0;
           if (a.hp > h0) plusFx(a.x, a.y - 4, 1);
         } else if (song == "power") a.pw = 4;
-        else a.th = Math.max(a.th, 3);
+        else {
+          a.th = Math.max(a.th, 3.5);
+          a.thm = 1.7;
+        }
         for (let i = 0; i < 3; i++) pt1(a.x + (Math.random() - 0.5) * 14, a.y - a.r, (Math.random() - 0.5) * 20, -34, col, 0.7, 3);
       }
     }, 1);
@@ -5018,6 +5058,7 @@ function step(dt) {
     u.flash -= dt;
     u.guard -= dt;
     u.th -= dt;
+    if (!(u.th > 0)) u.thm = 0;
     u.sti -= dt;
     u.cnt -= dt;
     u.mk -= dt;
@@ -5039,7 +5080,7 @@ function step(dt) {
       for (const b of u.buffs) if (BX[b]) BX[b](u, dt);
       if (u.buffs.includes("regen") && u.hp < u.max) {
         const h0 = u.hp;
-        u.hp = Math.min(u.max, u.hp + u.max * L(u, "regen") * dt);
+        u.hp = Math.min(u.max, u.hp + u.max * L(u, "regen") * dt * (u.wd > 0 ? 0.5 : 1));
         u.sts.h += u.hp - h0;
       }
     }
@@ -5071,6 +5112,14 @@ function step(dt) {
     if (u.wsh > 0) u.wsh -= dt;
     if (u.gr > 0) u.gr -= dt;
     if (u.pw > 0) u.pw -= dt;
+    if (u.wd > 0) {
+      u.wd -= dt;
+      u.wdt = (u.wdt || 0) - dt;
+      if (u.wdt <= 0) {
+        u.wdt = 0.2;
+        pt1(u.x + (Math.random() - 0.5) * u.r * 1.4, u.y - u.r * 0.5, (Math.random() - 0.5) * 6, 28, "#9575cd", 0.65, 2.6);
+      }
+    }
     u.sqv += (-300 * u.sq - 16 * u.sqv) * sdt;
     u.sq += u.sqv * sdt;
     const ltg = Math.max(-14, Math.min(14, u.vx * 0.08)) + (u.dash > 0 ? u.dir * 14 : 0);
@@ -5094,7 +5143,7 @@ function step(dt) {
       z = Math.sin(Math.PI * (1 - Math.max(0, u.bounce) / 0.3)) * 9;
     }
     u.z = z;
-    const hv = u.buffs.includes("haste") ? L(u, "haste") : u.th > 0 ? 1.4 : 1, hs = hv > 1, rg = u.buffs.includes("rage"), rv = rg ? L(u, "rage") : 1, bz = ty == "berserk" ? 1 + (1 - Math.max(0, u.hp) / u.max) * 1.8 : 1;
+    const hv = u.buffs.includes("haste") ? L(u, "haste") : u.th > 0 ? u.thm || 1.4 : 1, hs = hv > 1, rg = u.buffs.includes("rage"), rv = rg ? L(u, "rage") : 1, bz = ty == "berserk" ? 1 + (1 - Math.max(0, u.hp) / u.max) * 1.8 : 1;
     u.sk -= dt * (1 + (hv - 1) * 1.5);
     u.x += u.kx * dt;
     u.y += u.ky * dt;
