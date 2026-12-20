@@ -959,11 +959,190 @@ button {
   color: var(--dim);
   font-size: 13px;
 }
+.rg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ib.big {
+  width: 46px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--pn2);
+  border-color: #3a4358;
+}
+.ib.big svg {
+  width: 24px;
+  height: 24px;
+}
+.ib.sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.ib.sm svg {
+  width: 15px;
+  height: 15px;
+}
+#rset {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 9, 13, .78);
+  z-index: 50;
+  animation: fade .2s both;
+}
+.rsc {
+  width: min(340px, 92%);
+  max-height: 90%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--pn);
+  border: 1px solid var(--line);
+}
+.rsc.an {
+  animation: pop .3s ease-out both;
+}
+.rsh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.rsb {
+  overflow-y: auto;
+  padding: 0 16px 6px;
+}
+.rsr {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.rsr.off {
+  opacity: .38;
+  pointer-events: none;
+}
+.rsr .tt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.rsr .ds {
+  margin-top: 3px;
+  color: var(--dim);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.stp2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.stp2 button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+}
+.stp2 button:active {
+  background: var(--pn2);
+}
+.stp2 b {
+  min-width: 40px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.sgs {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.sgb {
+  flex: 1;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--dim);
+}
+.sgb.on {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--pn2);
+}
+.sgb i {
+  display: flex;
+  gap: 2px;
+}
+.sgb i u {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+}
+.sw {
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--line);
+  position: relative;
+  flex: none;
+  transition: background .2s;
+}
+.sw i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #cfd5e2;
+  transition: transform .2s;
+}
+.sw.on {
+  background: #30a46c;
+}
+.sw.on i {
+  transform: translateX(18px);
+  background: #fff;
+}
+.rsm {
+  padding: 10px 0 8px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 11.5px;
+  text-align: center;
+}
+.rsf {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 14px;
+}
+.rsf .rb2 {
+  height: 40px;
+}
 </style>
 </head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 16 -6"/></filter><filter id="lglow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>
 <div id="app">
 <div id="hud">
-<div id="hed" class="hrow"><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="ttl">TFT<small id="sub"></small></div><div class="sp"></div><button class="ib" id="und"></button><button class="ib" id="red"></button><button class="ib" id="rnd"></button><button class="ib" id="clr"></button></div>
+<div id="hed" class="hrow"><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="ttl">TFT<small id="sub"></small></div><div class="sp"></div><button class="ib" id="und"></button><button class="ib" id="red"></button><div class="rg"><button class="ib big" id="rnd" aria-label="랜덤 배치"></button><button class="ib sm" id="rst" aria-label="랜덤 배치 설정"></button></div><button class="ib" id="clr"></button></div>
 <div id="hbt" class="hrow" style="display:none"><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="pills" id="pills"></div><div class="tmr" id="tm">0:00</div></div>
 </div>
 <div id="fw"><svg id="field" viewBox="0 0 360 400">
@@ -982,6 +1161,7 @@ button {
 </div>
 <div id="bp"><button class="cb" id="pz"></button><button class="cb" id="sp"></button><button class="cb" id="cm"></button><button class="cb" id="rs"></button><button class="cb pri" id="ee"></button></div>
 </div>
+<div id="rset"></div>
 <script>
 // ======== 게임 전체 구조: 상수/데이터 → 그리기 → 이펙트 → 전투 로직 → AI/스킬 → 시뮬레이션 → 카메라/루프 → UI ========
 const $ = (s) => document.querySelector(s), NS = "http://www.w3.org/2000/svg", R = (a) => a[Math.random() * a.length | 0];
@@ -1057,6 +1237,7 @@ const D = {
   requiem: { n: "진혼", hp: 66, spd: 32, dmg: 4, range: 110, acd: 1, sz: 1, skcd: 20, acc: 7, ai: ["weak", "kite", 80, 120], g: { h: 2.5, w: 3, f: 0.05 }, desc: "잠시 주문을 외운 뒤, 전장의 모든 적에게 죽음의 일격을 내려요. 이미 다친 적일수록 더 아프고, 맞은 적은 5초간 쇠약해져 입히는 피해가 25% 줄고 받는 회복이 절반이 돼요. 주문을 외우는 동안 제어당하면 끊겨요" },
   grave: { n: "묘지기", hp: 78, spd: 36, dmg: 3.5, range: 90, acd: 1.1, sz: 1, skcd: 13, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "쓰러지기 직전의 아군에게 죽음 유예를 걸어요. 3초 동안 체력이 1 아래로 내려가지 않아요. 그 사이 치유나 반격의 기회를 줘요" },
   bard: { n: "악사", hp: 70, spd: 38, dmg: 3, range: 90, acd: 1, sz: 0.98, skcd: 5, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "상황에 맞는 노래를 연주해 주변 아군을 돕는 서포터예요. 다친 아군이 많으면 치유의 노래(소량 회복), 교전 중이면 힘의 노래(공격력 +25%), 합류 중이면 속도의 노래(이동 속도 +70%)를 불러요" },
+  mimic: { n: "모방자", hp: 72, spd: 43, dmg: 6, range: 6, acd: 0.85, sz: 1, skcd: 4.5, acc: 8, ai: ["near", "skirm"], g: { w: 6, f: 0.07 }, desc: "적이 최근 4초 안에 쓴 스킬을 훔쳐 그대로 사용해요. 훔친 스킬은 7초 안에 쓸 기회를 노려요. 적이 스킬을 안 쓰면 평타만 해요" },
   mini: { n: "꼬마", hp: 18, spd: 62, dmg: 5, range: 6, acd: 0.7, sz: 0.6, skcd: 99, acc: 9, ai: ["near", "rush"], g: { b: 4, f: 0.1 }, desc: "" }
 };
 
@@ -1139,6 +1320,7 @@ const MOT = {
   plague: ["agile", { b: 2.6, w: 8, ln: 10, tr: "drip", trr: 5, atk: "recoil", imp: "toxic" }],
   bard: ["float", { h: 2.4, hf: 2.2, w: 4, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
   grave: ["float", { h: 2.2, hf: 2, w: 4, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
+  mimic: ["agile", { b: 2.4, w: 7, tr: "wisp", trr: 5, atk: "twist", imp: "ghost", ib: 0.04 }],
   requiem: ["float", { h: 2, hf: 2, w: 4, tr: "sparkle", trr: 4, atk: "recoil", imp: "ghost" }],
   cage: ["float", { h: 2.2, hf: 2, w: 4, tr: "sparkle", trr: 4, atk: "pulse", imp: "ghost" }],
   arcane: ["agile", { b: 2.4, w: 7, ln: 10, tr: "sparkle", trr: 4, atk: "recoil", imp: "holy" }],
@@ -1190,72 +1372,73 @@ function artP(t, c, r = 11) {
   const k = sh(c, -0.5), l = sh(c, 0.45), m = sh(c, -0.22), o = `stroke="${k}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
   const f = (tag, a, fill = c) => `<${tag} ${a} fill="${fill}" ${o}/><${tag} ${a} fill="url(#shd)" stroke="none"/>`, W2 = `stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
   const A = {
-    dash: () => `<path d="M-3.500 13Q0 23 3.500 13Z" fill="#ffd27a"/><path d="M-6 5L-15 14L-4.500 11ZM6 5L15 14L4.500 11Z" fill="${k}"/>` + f("path", 'd="M0 -16C6.500 -10 9.500 -2 9.500 6C9.500 11 5 14 0 14C-5 14 -9.500 11 -9.500 6C-9.500 -2 -6.500 -10 0 -16Z"') + `<path d="M0 -16C3 -13 4.800 -10.500 5.300 -7.500L-5.300 -7.500C-4.800 -10.500 -3 -13 0 -16Z" fill="${l}" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/><rect x="-1.900" y="-4" width="3.800" height="14" rx="1.900" fill="#fff" opacity=".92"/>`,
-    tank: () => f("rect", 'x="-11" y="-11" width="22" height="22" rx="4"') + `<rect x="-11" y="-11" width="22" height="6.5" rx="3" fill="#fff" opacity=".92"/><rect x="-6" y="-1" width="12" height="9" rx="2" fill="${k}" opacity=".45"/>`,
-    snipe: () => [f("circle", 'r="8.5"') + `<circle r="3" fill="${k}" opacity=".5"/>`, `<rect x="-1.8" y="-27" width="3.6" height="23" rx="1" fill="${k}" ${o}/><rect x="-3.2" y="-29" width="6.4" height="4.5" rx="1" fill="#fff" stroke="${k}" stroke-width=".9"/><rect x="-3.2" y="-6" width="6.4" height="12" rx="2.4" fill="${c}" ${o}/><circle cy="-1" r="1.9" fill="#fff"/>`],
-    heal: () => f("path", 'd="M-4.5 -11.5h9v7h7v9h-7v7h-9v-7h-7v-9h7z"') + `<circle r="2.6" fill="#fff"/>`,
-    summon: () => f("polygon", `points="${poly(5, 12.5)}"`) + `<circle r="4.6" fill="none" stroke="#fff" stroke-width="2"/><circle r="1.4" fill="#fff"/>`,
-    bomb: () => `<path d="M2 -9Q5 -15 9 -15" fill="none" stroke="#9a7b4f" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.5" cy="-15.5" r="3" fill="#ffb347"/><circle cx="9.5" cy="-15.5" r="1.2" fill="#fff"/><rect x="-3.5" y="-12.5" width="7" height="4" rx="1" fill="#8a8f98" stroke="${k}"/>` + f("circle", 'cy="2" r="10.5"', sh(c, -0.62)) + `<path d="M-8 -1A10.5 10.5 0 0 1 8 -1" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`,
-    hook: () => `<path d="M0 -10V-18" stroke="${k}" stroke-width="2.6" stroke-linecap="round"/><path d="M0 -18C0 -25 9 -25 9 -19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M9 -19l-3.2-1.2 3.2 4z" fill="#fff"/>` + f("path", 'd="M0 -11L9 0L0 11L-9 0Z"') + `<circle r="2.2" fill="#fff"/>`,
-    spin: () => [0, 120, 240].map((a) => f("path", `transform="rotate(${a})" d="M0 -2C4 -6 5 -12 1 -16C10 -13 12 -5 5 0Z"`)).join("") + f("circle", 'r="4.8"', k) + `<circle r="1.8" fill="#fff"/>`,
-    chain: () => f("polygon", `points="${poly(8, 11.5, -67.5)}"`) + `<path d="M2.2 -8L-4 1H0L-2 8L5 -2H1Z" fill="#fff"/>`,
-    nova: () => f("path", 'd="M-11 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0zM-5.2 0a5.2 5.2 0 1 1 10.4 0a5.2 5.2 0 1 1 -10.4 0z" fill-rule="evenodd"') + `<circle r="2.4" fill="#fff"/>`,
-    trap: () => f("path", 'd="M-12 6C-12 -8 12 -8 12 6Z"') + `<path d="M-11 6l2.4-5 2.4 5 2.4-5 2.4 5 2.4-5 2.4 5 2.4-5 2.4 5 2.4-5 2.4 5" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/>`,
-    orbit: () => `<g transform="rotate(-22)"><path d="M-13 0A13 4.800 0 0 1 13 0" fill="none" stroke="${k}" stroke-width="3.400"/><path d="M-13 0A13 4.800 0 0 1 13 0" fill="none" stroke="${l}" stroke-width="1.500"/></g>` + f("circle", 'r="7.500"') + `<circle cx="-2.400" cy="-2.600" r="2" fill="#fff" opacity=".8"/><g transform="rotate(-22)"><path d="M-13 0A13 4.800 0 0 0 13 0" fill="none" stroke="${k}" stroke-width="3.400"/><path d="M-13 0A13 4.800 0 0 0 13 0" fill="none" stroke="${l}" stroke-width="1.500"/></g>`,
-    leech: () => `<path d="M-6 8Q-9 14 -6 18M0 9Q0 16 2 19M6 8Q9 13 8 18" fill="none" stroke="${m}" stroke-width="2.4" stroke-linecap="round"/>` + f("path", 'd="M0 -13C9 -13 12 -3 10 5C8 11 -8 11 -10 5C-12 -3 -9 -13 0 -13Z"') + `<path d="M0 -5C-3 -1.500 -3 3 0 5.500C3 3 3 -1.500 0 -5Z" fill="#fff"/>`,
-    berserk: () => f("polygon", `points="${poly(12, 14, -90, 0.5)}"`) + `<circle r="5" fill="${k}" opacity=".5"/><circle r="2.4" fill="#fff"/>`,
-    phoenix: () => f("path", 'd="M0 -16C5 -9 11 -4 10 3C9 9 4 12 0 12C-4 12 -9 9 -10 3C-11 -4 -5 -9 0 -16Z"') + `<path d="M0 -7C3 -3 6 0 5 4C4 7 2 8 0 8C-2 8 -4 7 -5 4C-6 0 -3 -3 0 -7Z" fill="#ffd166"/>`,
-    aegis: () => f("path", 'd="M0 -13L11 -9V1C11 8 6 12 0 15C-6 12 -11 8 -11 1V-9Z"') + `<path d="M0 -7V8M-5.5 -1H5.5" ${W2}/>`,
-    assassin: () => f("path", 'd="M0 -13L8 10L0 5L-8 10Z"', k) + `<path d="M0 -13L8 10L0 5Z" fill="${c}"/><path d="M-12 -7L-3 5M12 -7L3 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`,
-    mortar: () => [`<circle cx="-9" cy="10" r="3.4" fill="${k}"/><circle cx="9" cy="10" r="3.4" fill="${k}"/>` + f("ellipse", 'cy="4" rx="13" ry="8"'), `<rect x="-5" y="-23" width="10" height="24" rx="2" fill="${k}" ${o}/><rect x="-6.500" y="-26" width="13" height="5" rx="1.200" fill="#fff" stroke="${k}" stroke-width=".9"/>` + f("circle", 'r="5"')],
-    magnet: () => `<path d="M-9 8V-2A9 9 0 0 1 9 -2V8" fill="none" stroke="${k}" stroke-width="10.5"/><path d="M-9 8V-2A9 9 0 0 1 9 -2V8" fill="none" stroke="${c}" stroke-width="7.5"/><rect x="-12.500" y="3" width="7" height="8" fill="#fff" stroke="${k}"/><rect x="5.500" y="3" width="7" height="8" fill="#fff" stroke="${k}"/>`,
-    jelly: () => `<path d="M-11 6C-14 -6 -6 -12 0 -12C7 -12 14 -6 11 6C9 11 -9 11 -11 6Z" fill="${c}" fill-opacity=".88" ${o}/><path d="M-11 6C-14 -6 -6 -12 0 -12C7 -12 14 -6 11 6C9 11 -9 11 -11 6Z" fill="url(#shd)"/><path d="M-6 -6C-4 -9 0 -9 2 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`,
-    bat: () => f("path", 'd="M0 -3C-5 -11 -15 -8 -17 0C-13 -1 -11 1 -9 5C-7 2 -4 3 0 8C4 3 7 2 9 5C11 1 13 -1 17 0C15 -8 5 -11 0 -3Z"') + f("circle", 'cy="1" r="5.5"') + `<path d="M-4 -5l-1-6 4 3M4 -5l1-6-4 3" fill="${k}"/><circle cx="-2" cy="0" r="1.2" fill="#fff"/><circle cx="2" cy="0" r="1.2" fill="#fff"/>`,
-    laser: () => [f("rect", 'x="-9.5" y="-9.5" width="19" height="19" rx="5"') + `<circle r="3.2" fill="${k}" opacity=".5"/>`, `<rect x="-2.6" y="-23" width="5.2" height="17" rx="1.6" fill="${k}" ${o}/><rect x="-4" y="-25" width="8" height="4" rx="1.2" fill="#fff" stroke="${k}" stroke-width=".9"/><circle r="4.6" fill="${c}" ${o}/><circle r="1.8" fill="#fff"/>`],
-    counter: () => f("circle", 'r="12"') + `<circle r="8.500" fill="none" stroke="#fff" stroke-width="1.400" opacity=".8"/>` + f("circle", 'r="3.600"', l) + [[-7.2, -7.2], [7.2, -7.2], [-7.2, 7.2], [7.2, 7.2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.100" fill="#fff"/>`).join(""),
-    bubble: () => `<circle r="12" fill="${c}" fill-opacity=".5" stroke="${k}" stroke-width="1.4"/><circle r="12" fill="url(#shd)"/><path d="M-7 -3a7.5 7.5 0 0 1 5-5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="5" r="2.2" fill="#fff" fill-opacity=".85"/><circle cx="-5" cy="6" r="1.2" fill="#fff" fill-opacity=".7"/>`,
-    meteor: () => `<path d="M-5 -10Q0 -23 5 -10Z" fill="#ffb347"/>` + f("polygon", `points="${poly(7, 12.5, -90, 0.85)}"`) + `<circle cx="-3" cy="-2" r="2.6" fill="${k}" opacity=".5"/><circle cx="4" cy="4" r="1.8" fill="${k}" opacity=".5"/>`,
-    frost: () => f("polygon", `points="${poly(6, 12.5, 0)}"`) + `<path d="M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3" ${W2}/>`,
-    siren: () => f("path", 'd="M0 13C-17 2 -14 -11 -6.5 -11C-3 -11 0 -8.5 0 -5C0 -8.5 3 -11 6.5 -11C14 -11 17 2 0 13Z"') + `<path d="M-8 -6.500Q-9.500 -3 -7 -1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
-    shroom: () => `<rect x="-4.200" y="0" width="8.400" height="12" rx="3" fill="#f3e9ff" stroke="${k}" stroke-width="1.200"/>` + f("path", 'd="M-13 1C-13 -14 13 -14 13 1Z"') + `<circle cx="-5" cy="-5" r="2.400" fill="#fff" opacity=".9"/><circle cx="4.500" cy="-7" r="1.800" fill="#fff" opacity=".9"/><circle cx="6" cy="-1.500" r="1.400" fill="#fff" opacity=".9"/>`,
-    wraith: () => f("path", 'd="M-11 12V-2C-11 -15 11 -15 11 -2V12L7 8.500L3.500 12L0 8.500L-3.500 12L-7 8.500Z"') + `<ellipse cx="-4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/><ellipse cx="4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/><ellipse cy="4" rx="2" ry="2.600" fill="#1b1030"/>`,
-    mute: () => f("circle", 'r="11"') + `<path d="M-6.500 -2.600H-3.500L1.800 -6.800V6.800L-3.500 2.600H-6.500Z" fill="#fff"/><path d="M-7.500 8.500L7.500 -8.500" stroke="${k}" stroke-width="4.800" stroke-linecap="round"/><path d="M-7.500 8.500L7.500 -8.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>`,
-    swap: () => f("circle", 'r="11.5"') + `<path d="M-6 -3H5M2 -6l3 3-3 3M6 3H-5M-2 0l-3 3 3 3" ${W2}/>`,
-    sanct: () => `<path d="M-8 1C-18 -7 -18 5 -11 8ZM8 1C18 -7 18 5 11 8Z" fill="#fff" fill-opacity=".9" stroke="${k}" stroke-width="1" stroke-linejoin="round"/><ellipse cy="-13" rx="6" ry="2" fill="none" stroke="#ffe58f" stroke-width="2"/>` + f("circle", 'r="9.500"') + `<path d="M0 -5Q.8 -.8 5 0Q.8 .8 0 5Q-.8 .8 -5 0Q-.8 -.8 0 -5Z" fill="#fff"/>`,
-    reaper: () => f("path", 'd="M-10 9L-10 -2C-10 -11 10 -11 10 -2L10 9L5 6L0 9L-5 6Z"') + `<circle cx="-3.5" cy="-2" r="1.9" fill="#fff"/><circle cx="3.5" cy="-2" r="1.9" fill="#fff"/><path d="M14 -15V11" stroke="${k}" stroke-width="2.2" stroke-linecap="round"/><path d="M14 -15Q4 -17 3 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
-    banner: () => f("ellipse", 'cy="9" rx="8" ry="5"') + `<rect x="-1" y="-21" width="2" height="30" fill="${k}"/>` + f("path", 'd="M1 -20L16 -14L1 -8Z"'),
-    carpet: () => f("path", 'd="M0 -14L4 -4L15 3L15 6L4 3L3 10L7 13L7 15L0 13L-7 15L-7 13L-3 10L-4 3L-15 6L-15 3L-4 -4Z"') + `<circle cy="-4" r="2" fill="#fff"/>`,
-    volley: () => f("circle", 'cy="5" r="8.500"') + `<path d="M-12.500 -1C-10 -15 10 -15 12.500 -1" fill="none" stroke="${k}" stroke-width="4.400" stroke-linecap="round"/><path d="M-12.500 -1C-10 -15 10 -15 12.500 -1" fill="none" stroke="${l}" stroke-width="2.200" stroke-linecap="round"/><path d="M-12.500 -1L12.500 -1" stroke="#fff" stroke-width="1" opacity=".8"/><path d="M0 7V-16" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-3.200 -12.500L0 -19L3.200 -12.500Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/>`,
-    blink: () => f("path", 'd="M0 -15Q2.200 -2.200 15 0Q2.200 2.200 0 15Q-2.200 2.200 -15 0Q-2.200 -2.200 0 -15Z"') + `<circle r="3.600" fill="#fff"/><circle cx="9.500" cy="-9.500" r="1.800" fill="#fff" opacity=".9"/><circle cx="-9.500" cy="9.500" r="1.300" fill="#fff" opacity=".8"/>`,
-    twister: () => f("ellipse", 'cy="-8" rx="11" ry="3.4"') + f("ellipse", 'cy="-1" rx="8" ry="3"') + f("ellipse", 'cy="6" rx="5" ry="2.6"') + `<circle cy="12" r="1.6" fill="${k}"/>`,
-    tide: () => f("path", 'd="M0 -15C8 -5 11 1 11 6C11 12 6 15 0 15C-6 15 -11 12 -11 6C-11 1 -8 -5 0 -15Z"') + `<ellipse cx="-4" cy="3" rx="2.200" ry="4.200" fill="#fff" opacity=".7" transform="rotate(18 -4 3)"/><circle cx="3.500" cy="9" r="1.400" fill="#fff" opacity=".6"/>`,
-    tempest: () => f("path", 'd="M-12 4C-14 -3 -9 -7 -4 -6C-3 -12 6 -12 8 -6C13 -6 15 1 12 4C10 7 -10 7 -12 4Z"') + `<path d="M2 -1L-4 8H0L-2 15L6 4H2Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/>`,
-    oil: () => `<rect x="-3.500" y="-15" width="7" height="6" rx="1.500" fill="${k}"/><rect x="-5" y="-17" width="10" height="3.500" rx="1.500" fill="${l}" stroke="${k}" stroke-width="1"/>` + f("circle", 'cx="0" cy="3" r="11"') + `<path d="M-8 3C-8 -1 8 -1 8 3C8 9 -8 9 -8 3Z" fill="#2b1d12" opacity=".92"/><ellipse cx="-3.800" cy="1.800" rx="2" ry="1.100" fill="#fff" opacity=".6"/>`,
-    link: () => [-5, 5].map((x) => `<circle cx="${x}" r="7.600" fill="none" stroke="${k}" stroke-width="6.400"/>`).join("") + [-5, 5].map((x) => `<circle cx="${x}" r="7.600" fill="none" stroke="${c}" stroke-width="4"/>`).join("") + `<path d="M-1.500 -7.200A7.600 7.600 0 0 1 3.500 -6.700" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>`,
-    tow: () => `<path d="M0 -13V8" stroke="${k}" stroke-width="5.200" stroke-linecap="round"/><path d="M0 -13V8" stroke="${l}" stroke-width="2.600" stroke-linecap="round"/><path d="M-9.500 2C-9 9 -4 13 0 13C4 13 9 9 9.500 2" fill="none" stroke="${k}" stroke-width="5.400" stroke-linecap="round"/><path d="M-9.500 2C-9 9 -4 13 0 13C4 13 9 9 9.500 2" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M-5.500 -6H5.500" stroke="${k}" stroke-width="4.800" stroke-linecap="round"/><path d="M-5.500 -6H5.500" stroke="${l}" stroke-width="2.200" stroke-linecap="round"/><circle cy="-15" r="3.600" fill="none" stroke="${k}" stroke-width="3.200"/><circle cy="-15" r="3.600" fill="none" stroke="#fff" stroke-width="1.400"/>`,
-    net: () => f("circle", 'r="11"') + `<circle r="6.400" fill="none" stroke="#fff" stroke-width="1.300" opacity=".85"/><path d="M-11 0H11M0 -11V11M-7.800 -7.800L7.800 7.800M7.800 -7.800L-7.800 7.800" stroke="#fff" stroke-width="1.200" opacity=".75"/><circle r="1.800" fill="#fff"/>`,
-    crush: () => `<path d="M-8 -3L-12.500 3M8 -3L12.500 3" stroke="${k}" stroke-width="5" stroke-linecap="round"/>` + f("rect", 'x="-8" y="-8" width="16" height="19" rx="6"') + f("circle", 'cy="-10" r="5.200"') + `<circle cx="-2" cy="-10" r="1.200" fill="#fff"/><circle cx="2" cy="-10" r="1.200" fill="#fff"/><path d="M-3 -2L0 2L-2 7M4 0L2 4" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".7"/>` + f("circle", 'cx="-12.500" cy="4" r="5"', l) + f("circle", 'cx="12.500" cy="4" r="5"', l),
-    windwall: () => `<path d="M-11 12L11 -13" stroke="${k}" stroke-width="4.600" stroke-linecap="round"/><path d="M-11 12L11 -13" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>` + f("circle", 'cy="2" r="9.500"') + `<path d="M-9.300 -2.500Q0 -6 9.300 -2.500L9.100 0.500Q0 -3 -9.100 0.500Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/><path d="M8.500 -2C13 -4 14 0 18 -1.500M8.500 0C12 0 13 3.500 17 2.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M-6.500 4.200H-2.500M6.500 4.200H2.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M8 7C13 6 14 11 19 9M7 11C11 11 12 15 16 14" fill="none" stroke="${l}" stroke-width="1.800" stroke-linecap="round" opacity=".9"/>`,
-    plague: () => `<path d="M6 8C14 8 16 14 11 17" fill="none" stroke="${k}" stroke-width="3.200" stroke-linecap="round"/><path d="M6 8C14 8 16 14 11 17" fill="none" stroke="${l}" stroke-width="1.400" stroke-linecap="round"/>` + f("circle", 'cx="-6" cy="-8" r="4.200"') + f("circle", 'cx="6" cy="-8" r="4.200"') + f("path", 'd="M0 -12C7 -12 10 -4 9 4C8 10 -8 10 -9 4C-10 -4 -7 -12 0 -12Z"') + `<path d="M-2.400 -1.500H2.400L0 2.600Z" fill="#fff" stroke="${k}" stroke-width=".7" stroke-linejoin="round"/><circle cx="-3.800" cy="-5" r="1.200" fill="#fff"/><circle cx="3.800" cy="-5" r="1.200" fill="#fff"/><g transform="translate(-12 6)"><path d="M-2 -6H2V-2L5.500 4C6 6.500 4.500 7.500 2.500 7.500H-2.500C-4.500 7.500 -6 6.500 -5.500 4L-2 -2Z" fill="#fff" fill-opacity=".9" stroke="${k}" stroke-width="1" stroke-linejoin="round"/><path d="M-4.200 3H4.200L5.500 5C5.800 6.500 4.500 7.500 2.500 7.500H-2.500C-4.500 7.500 -5.800 6.500 -5.500 5Z" fill="#9ccc65"/><circle cx="-0.500" cy="0.500" r="1" fill="#9ccc65"/></g>`,
-    portal: () => `<ellipse cy="13" rx="11" ry="3.400" fill="#000" opacity=".25"/>` + f("path", 'd="M-10 12V-2C-10 -13 10 -13 10 -2V12Z"') + `<path d="M-6 9V-1C-6 -8 6 -8 6 -1V9Z" fill="${sh(c, -0.8)}"/><path d="M0 -4C4.500 -4 4.500 2 0 2C-2.600 2 -2.600 -0.800 0 -0.800" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/><circle cx="-13" cy="-6" r="1.200" fill="#fff"/><circle cx="13.500" cy="1" r="1.500" fill="#fff"/>`,
-    arcane: () => `<path d="M8 -9L9.500 -13L11 -9L15 -7.500L11 -6L9.500 -2L8 -6L4 -7.500Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/>` + f("circle", 'cy="3" r="9"') + f("ellipse", 'cx="-1" cy="-3.500" rx="11" ry="3"', sh(c, -0.5)) + f("path", 'd="M-6.500 -3.500C-6.500 -12 4.500 -12 4.500 -3.500Z"', sh(c, -0.5)) + `<path d="M-6.200 -5.600H4.200" stroke="#fff" stroke-width="1.500"/><circle cx="-3.200" cy="4.500" r="1.300" fill="#fff"/><circle cx="2.800" cy="4.500" r="1.300" fill="#fff"/><circle cx="10.500" cy="8.500" r="2.500" fill="${l}" stroke="#fff" stroke-width="1"/>`,
-    cage: () => `<ellipse cy="13" rx="11" ry="3" fill="#000" opacity=".22"/>` + f("path", 'd="M-10 9V-2C-10 -13 10 -13 10 -2V9Z"') + `<path d="M-5 -11V9M0 -12.500V9M5 -11V9" stroke="#fff" stroke-width="1.500" opacity=".88"/><path d="M-10 -1H10" stroke="${k}" stroke-width=".8" opacity=".5"/>` + f("rect", 'x="-12" y="9" width="24" height="4.500" rx="1.800"', l) + `<circle cy="-15.500" r="2.200" fill="#fff" stroke="${k}" stroke-width=".9"/>`,
-    requiem: () => `<path d="M-6 -13C-7 -17 -4 -19 -3 -16C-2 -20 2 -20 3 -16C4 -19 7 -17 6 -13Z" fill="${l}" stroke="${k}" stroke-width=".8" stroke-linejoin="round" opacity=".9"/>` + f("path", 'd="M-9.500 4C-13 -3 -10 -13 0 -13C10 -13 13 -3 9.500 4V8H-9.500Z"') + `<circle cx="-4.200" cy="-2.800" r="3" fill="${sh(c, -0.88)}"/><circle cx="4.200" cy="-2.800" r="3" fill="${sh(c, -0.88)}"/><circle cx="-4.200" cy="-3.500" r="1" fill="#fff"/><circle cx="4.200" cy="-3.500" r="1" fill="#fff"/><path d="M-1.600 2.200H1.600L0 -0.600Z" fill="${sh(c, -0.88)}"/>` + f("rect", 'x="-7.500" y="8" width="15" height="5.500" rx="2"', "#fff") + `<path d="M-3.500 8V13.500M0 8V13.500M3.500 8V13.500" stroke="${k}" stroke-width="1" opacity=".6"/>`,
-    grave: () => `<ellipse cy="13.500" rx="12" ry="3" fill="#000" opacity=".22"/><path d="M0 -15C-3 -18.500 -2 -22 0 -24C2 -22 3 -18.500 0 -15Z" fill="#ffe58f" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/>` + f("path", 'd="M-9 12V-3C-9 -13.500 9 -13.500 9 -3V12Z"') + `<path d="M0 -8.500V4M-4 -4H4" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>` + f("rect", 'x="-12" y="11" width="24" height="3.500" rx="1.500"', l),
-    bard: () => f("circle", 'cy="3" r="9"') + `<path d="M-6 2.500Q-4 0 -2 2.500M2 2.500Q4 0 6 2.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M-3 7Q0 9.500 3 7" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/><path d="M11 -9V-19C15.500 -18 16.500 -14.500 15 -12.500" fill="none" stroke="${k}" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 -9V-19C15.500 -18 16.500 -14.500 15 -12.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8.500" cy="-8.500" rx="3.600" ry="2.700" transform="rotate(-20 8.500 -8.500)" fill="#fff" stroke="${k}" stroke-width=".9"/>`,
-    cloud: () => f("circle", 'cx="-6" cy="3" r="7"') + f("circle", 'cx="6" cy="3" r="7"') + f("circle", 'cy="-3" r="8"') + `<circle cx="-3" cy="0" r="1.7" fill="#fff"/><circle cx="3" cy="0" r="1.7" fill="#fff"/>`,
-    engi: () => f("rect", 'x="-11" y="-6" width="22" height="16" rx="4"') + `<circle cy="3" r="4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 2"/><path d="M-8 -6a8 6 0 0 1 16 0z" fill="#ffd166" stroke="${k}" stroke-width="1.2"/>`,
-    sentry: () => [f("rect", 'x="-9" y="-6" width="18" height="12" rx="3"') + `<circle r="2.4" fill="#fff"/>`, `<rect x="-2" y="-18" width="4" height="14" rx="1.5" fill="${k}" ${o}/>` + f("circle", 'r="4"')],
-    spike: () => f("polygon", `points="${poly(10, 13.5, -90, 0.55)}"`) + `<circle r="3" fill="#fff"/>`,
-    taunt: () => `<path d="M-9 -9L-13 -17M9 -9L13 -17" stroke="${k}" stroke-width="3" stroke-linecap="round"/>` + f("rect", 'x="-11" y="-11" width="22" height="22" rx="7"') + `<path d="M-6 -3L-2 0M6 -3L2 0" ${W2}/><path d="M-4 6Q0 9 4 6" ${W2}/>`,
-    gunner: () => [f("rect", 'x="-10" y="-8" width="20" height="16" rx="5"') + `<circle r="2.4" fill="#fff"/>`, `<rect x="-5.5" y="-21" width="4" height="15" rx="1.4" fill="${k}" ${o}/><rect x="1.5" y="-21" width="4" height="15" rx="1.4" fill="${k}" ${o}/>`],
-    shotgun: () => [f("rect", 'x="-10" y="-9" width="20" height="18" rx="5"') + `<circle r="2.4" fill="#fff"/>`, `<rect x="-5" y="-20" width="10" height="14" rx="2" fill="${k}" ${o}/><rect x="-5" y="-22" width="10" height="4" rx="1.5" fill="#fff" stroke="${k}" stroke-width=".9"/>`],
-    curse: () => f("circle", 'r="11"') + `<path d="M-8 0Q0 -8 8 0Q0 8 -8 0Z" fill="#fff"/><circle r="3" fill="${k}"/><path d="M-6 -10l2 5M6 -10l-2 5" stroke="${k}" stroke-width="2" stroke-linecap="round"/>`,
-    clock: () => f("circle", 'r="11.5"') + `<circle r="7.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M0 0V-5M0 0L4 2" ${W2}/>`,
-    rewind: () => f("circle", 'r="11.5"') + `<path d="M5 -3a6 6 0 1 0 1 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M6 -7v4h-4" ${W2}/>`,
-    lava: () => f("circle", 'r="12"') + `<path d="M-6 -4L-1 0L-4 6M3 -6L1 -1L7 3" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round"/>`,
-    boomer: () => f("path", 'd="M-13 5C-12 -5 -5 -12 5 -11.500C9.500 -11 12.500 -8.500 13.500 -5L8 -1.500C6 -3.500 3 -4.500 0 -3.500C-4 -2.500 -7.500 0 -8.500 7Z"') + `<circle cx="-9.800" cy="2.800" r="1.700" fill="${k}" opacity=".6"/><path d="M-9 -3C-6 -8 -1 -10 4 -9.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".75"/>`,
-    mini: () => f("circle", 'r="10"', m) + `<path d="M-4 -3l4-5 4 5" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/>`
+    dash: () => `<g class="mo" data-m="flick,0.38,13,0,13"><path d="M-3.500 13Q0 23 3.500 13Z" fill="#ffd27a"/></g><g class="mo" data-m="sx,0.09,6.5,0,7"><path d="M-6 5L-15 14L-4.500 11ZM6 5L15 14L4.500 11Z" fill="${k}"/></g>` + f("path", 'd="M0 -16C6.500 -10 9.500 -2 9.500 6C9.500 11 5 14 0 14C-5 14 -9.500 11 -9.500 6C-9.500 -2 -6.500 -10 0 -16Z"') + `<path d="M0 -16C3 -13 4.800 -10.500 5.300 -7.500L-5.300 -7.500C-4.800 -10.500 -3 -13 0 -16Z" fill="${l}" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/><rect x="-1.900" y="-4" width="3.800" height="14" rx="1.900" fill="#fff" opacity=".92"/>`,
+    tank: () => f("rect", 'x="-11" y="-11" width="22" height="22" rx="4"') + `<rect x="-11" y="-11" width="22" height="6.5" rx="3" fill="#fff" opacity=".92"/><g class="mo" data-m="glow,0.55,1.7"><rect x="-6" y="-1" width="12" height="9" rx="2" fill="${k}" opacity=".45"/></g>`,
+    snipe: () => [f("circle", 'r="8.5"') + `<g class="mo" data-m="glow,0.6,2.2"><circle r="3" fill="${k}" opacity=".5"/></g>`, `<rect x="-1.8" y="-27" width="3.6" height="23" rx="1" fill="${k}" ${o}/><rect x="-3.2" y="-29" width="6.4" height="4.5" rx="1" fill="#fff" stroke="${k}" stroke-width=".9"/><rect x="-3.2" y="-6" width="6.4" height="12" rx="2.4" fill="${c}" ${o}/><g class="mo" data-m="glow,0.7,3.1"><circle cy="-1" r="1.9" fill="#fff"/></g>`],
+    heal: () => f("path", 'd="M-4.5 -11.5h9v7h7v9h-7v7h-9v-7h-7v-9h7z"') + `<g class="mo" data-m="beat,0.8,2.6,0,0"><circle r="2.6" fill="#fff"/></g>`,
+    summon: () => f("polygon", `points="${poly(5, 12.5)}"`) + `<g class="mo" data-m="spin,55,0,0,0"><circle r="4.6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4.4 2.5"/></g><g class="mo" data-m="pulse,0.4,3,0,0"><circle r="1.4" fill="#fff"/></g>`,
+    bomb: () => `<g class="mo" data-m="sway,5,2.1,2,-9"><path d="M2 -9Q5 -15 9 -15" fill="none" stroke="#9a7b4f" stroke-width="1.8" stroke-linecap="round"/></g><g class="mo" data-m="flick,0.5,15,9.5,-15.5"><circle cx="9.5" cy="-15.5" r="3" fill="#ffb347"/><circle cx="9.5" cy="-15.5" r="1.2" fill="#fff"/></g><rect x="-3.5" y="-12.5" width="7" height="4" rx="1" fill="#8a8f98" stroke="${k}"/>` + f("circle", 'cy="2" r="10.5"', sh(c, -0.62)) + `<path d="M-8 -1A10.5 10.5 0 0 1 8 -1" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`,
+    hook: () => `<g class="mo" data-m="sway,5,1.7,0,-10"><path d="M0 -10V-18" stroke="${k}" stroke-width="2.6" stroke-linecap="round"/><path d="M0 -18C0 -25 9 -25 9 -19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M9 -19l-3.2-1.2 3.2 4z" fill="#fff"/></g>` + f("path", 'd="M0 -11L9 0L0 11L-9 0Z"') + `<circle r="2.2" fill="#fff"/>`,
+    spin: () => `<g class="mo" data-m="spin,24,0,0,0">` + [0, 120, 240].map((a) => f("path", `transform="rotate(${a})" d="M0 -2C4 -6 5 -12 1 -16C10 -13 12 -5 5 0Z"`)).join("") + `</g>` + f("circle", 'r="4.8"', k) + `<circle r="1.8" fill="#fff"/>`,
+    chain: () => f("polygon", `points="${poly(8, 11.5, -67.5)}"`) + `<g class="mo" data-m="flick,0.2,14,0,0"><path d="M2.2 -8L-4 1H0L-2 8L5 -2H1Z" fill="#fff"/></g>`,
+    nova: () => `<g class="mo" data-m="pulse,0.06,2.2,0,0">` + f("path", 'd="M-11 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0zM-5.2 0a5.2 5.2 0 1 1 10.4 0a5.2 5.2 0 1 1 -10.4 0z" fill-rule="evenodd"') + `</g>` + `<g class="mo" data-m="beat,0.7,2.2,0,0"><circle r="2.4" fill="#fff"/></g>`,
+    trap: () => f("path", 'd="M-12 6C-12 -8 12 -8 12 6Z"') + `<g class="mo" data-m="sy,0.16,2.4,0,6"><path d="M-11 6l2.4-5 2.4 5 2.4-5 2.4 5 2.4-5 2.4 5 2.4-5 2.4 5 2.4-5 2.4 5" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/></g>`,
+    orbit: () => `<g class="mo" data-m="sway,7,1.2,0,0,0,7"><g transform="rotate(-22)"><path d="M-13 0A13 4.800 0 0 1 13 0" fill="none" stroke="${k}" stroke-width="3.400"/><path d="M-13 0A13 4.800 0 0 1 13 0" fill="none" stroke="${l}" stroke-width="1.500"/></g></g>` + f("circle", 'r="7.500"') + `<g class="mo" data-m="glow,0.5,1.5"><circle cx="-2.400" cy="-2.600" r="2" fill="#fff" opacity=".8"/></g><g class="mo" data-m="sway,7,1.2,0,0,0,7"><g transform="rotate(-22)"><path d="M-13 0A13 4.800 0 0 0 13 0" fill="none" stroke="${k}" stroke-width="3.400"/><path d="M-13 0A13 4.800 0 0 0 13 0" fill="none" stroke="${l}" stroke-width="1.500"/></g></g>`,
+    leech: () => `<g class="mo" data-m="sway,9,2.2,0,8"><path d="M-6 8Q-9 14 -6 18M0 9Q0 16 2 19M6 8Q9 13 8 18" fill="none" stroke="${m}" stroke-width="2.4" stroke-linecap="round"/></g>` + f("path", 'd="M0 -13C9 -13 12 -3 10 5C8 11 -8 11 -10 5C-12 -3 -9 -13 0 -13Z"') + `<g class="mo" data-m="beat,0.2,1.8,0,0"><path d="M0 -5C-3 -1.500 -3 3 0 5.500C3 3 3 -1.500 0 -5Z" fill="#fff"/></g>`,
+    berserk: () => `<g class="mo" data-m="spin,-26,0,0,0">` + f("polygon", `points="${poly(12, 14, -90, 0.5)}"`) + `</g>` + `<g class="mo" data-m="glow,0.7,5"><circle r="5" fill="${k}" opacity=".5"/></g><circle r="2.4" fill="#fff"/>`,
+    phoenix: () => f("path", 'd="M0 -16C5 -9 11 -4 10 3C9 9 4 12 0 12C-4 12 -9 9 -10 3C-11 -4 -5 -9 0 -16Z"') + `<g class="mo" data-m="flick,0.22,11,0,8"><path d="M0 -7C3 -3 6 0 5 4C4 7 2 8 0 8C-2 8 -4 7 -5 4C-6 0 -3 -3 0 -7Z" fill="#ffd166"/></g>`,
+    aegis: () => f("path", 'd="M0 -13L11 -9V1C11 8 6 12 0 15C-6 12 -11 8 -11 1V-9Z"') + `<g class="mo" data-m="glow,0.35,1.8"><path d="M0 -7V8M-5.5 -1H5.5" ${W2}/></g>`,
+    assassin: () => f("path", 'd="M0 -13L8 10L0 5L-8 10Z"', k) + `<path d="M0 -13L8 10L0 5Z" fill="${c}"/><g class="mo" data-m="glow,0.55,3.2"><path d="M-12 -7L-3 5M12 -7L3 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>`,
+    mortar: () => [`<g class="mo" data-m="sy,0.12,3.4,0,10"><circle cx="-9" cy="10" r="3.4" fill="${k}"/><circle cx="9" cy="10" r="3.4" fill="${k}"/></g>` + f("ellipse", 'cy="4" rx="13" ry="8"'), `<rect x="-5" y="-23" width="10" height="24" rx="2" fill="${k}" ${o}/><rect x="-6.500" y="-26" width="13" height="5" rx="1.200" fill="#fff" stroke="${k}" stroke-width=".9"/>` + f("circle", 'r="5"')],
+    magnet: () => `<path d="M-9 8V-2A9 9 0 0 1 9 -2V8" fill="none" stroke="${k}" stroke-width="10.5"/><path d="M-9 8V-2A9 9 0 0 1 9 -2V8" fill="none" stroke="${c}" stroke-width="7.5"/><g class="mo" data-m="drift,1.3,2.4,0,0,0,3"><rect x="-12.500" y="3" width="7" height="8" fill="#fff" stroke="${k}"/></g><g class="mo" data-m="drift,-1.3,2.4,0,0,0,3"><rect x="5.500" y="3" width="7" height="8" fill="#fff" stroke="${k}"/></g>`,
+    jelly: () => `<g class="mo" data-m="jig,0.07,2.3,0,10">` + `<path d="M-11 6C-14 -6 -6 -12 0 -12C7 -12 14 -6 11 6C9 11 -9 11 -11 6Z" fill="${c}" fill-opacity=".88" ${o}/><path d="M-11 6C-14 -6 -6 -12 0 -12C7 -12 14 -6 11 6C9 11 -9 11 -11 6Z" fill="url(#shd)"/><path d="M-6 -6C-4 -9 0 -9 2 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>` + `</g>`,
+    bat: () => `<g class="mo" data-m="jig,0.16,5.5,0,-1">` + f("path", 'd="M0 -3C-5 -11 -15 -8 -17 0C-13 -1 -11 1 -9 5C-7 2 -4 3 0 8C4 3 7 2 9 5C11 1 13 -1 17 0C15 -8 5 -11 0 -3Z"') + `</g>` + f("circle", 'cy="1" r="5.5"') + `<path d="M-4 -5l-1-6 4 3M4 -5l1-6-4 3" fill="${k}"/><g class="mo" data-m="blink,3.6,0,0,0"><circle cx="-2" cy="0" r="1.2" fill="#fff"/><circle cx="2" cy="0" r="1.2" fill="#fff"/></g>`,
+    laser: () => [f("rect", 'x="-9.5" y="-9.5" width="19" height="19" rx="5"') + `<g class="mo" data-m="glow,0.6,2.4"><circle r="3.2" fill="${k}" opacity=".5"/></g>`, `<rect x="-2.6" y="-23" width="5.2" height="17" rx="1.6" fill="${k}" ${o}/><rect x="-4" y="-25" width="8" height="4" rx="1.2" fill="#fff" stroke="${k}" stroke-width=".9"/><circle r="4.6" fill="${c}" ${o}/><g class="mo" data-m="beat,0.6,2.6,0,0"><circle r="1.8" fill="#fff"/></g>`],
+    counter: () => f("circle", 'r="12"') + `<g class="mo" data-m="spin,-34,0,0,0,0,2"><circle r="8.500" fill="none" stroke="#fff" stroke-width="1.400" stroke-dasharray="5 3" opacity=".8"/></g>` + f("circle", 'r="3.600"', l) + `<g class="mo" data-m="spin,34,0,0,0,0,2">` + [[-7.2, -7.2], [7.2, -7.2], [-7.2, 7.2], [7.2, 7.2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.100" fill="#fff"/>`).join("") + `</g>`,
+    bubble: () => `<g class="mo" data-m="jig,0.06,2.8,0,0"><circle r="12" fill="${c}" fill-opacity=".5" stroke="${k}" stroke-width="1.4"/><circle r="12" fill="url(#shd)"/></g><path d="M-7 -3a7.5 7.5 0 0 1 5-5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><g class="mo" data-m="drift,0.9,1.7,0,0,0.9"><circle cx="6" cy="5" r="2.2" fill="#fff" fill-opacity=".85"/><circle cx="-5" cy="6" r="1.2" fill="#fff" fill-opacity=".7"/></g>`,
+    meteor: () => `<g class="mo" data-m="flick,0.3,14,0,-10"><path d="M-5 -10Q0 -23 5 -10Z" fill="#ffb347"/></g>` + f("polygon", `points="${poly(7, 12.5, -90, 0.85)}"`) + `<circle cx="-3" cy="-2" r="2.6" fill="${k}" opacity=".5"/><circle cx="4" cy="4" r="1.8" fill="${k}" opacity=".5"/>`,
+    frost: () => f("polygon", `points="${poly(6, 12.5, 0)}"`) + `<g class="mo" data-m="spin,18,0,0,0"><path d="M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3" ${W2}/></g>`,
+    siren: () => `<g class="mo" data-m="beat,0.07,1.6,0,0">` + f("path", 'd="M0 13C-17 2 -14 -11 -6.5 -11C-3 -11 0 -8.5 0 -5C0 -8.5 3 -11 6.5 -11C14 -11 17 2 0 13Z"') + `</g>` + `<g class="mo" data-m="glow,0.5,1.6"><path d="M-8 -6.500Q-9.500 -3 -7 -1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>`,
+    shroom: () => `<rect x="-4.200" y="0" width="8.400" height="12" rx="3" fill="#f3e9ff" stroke="${k}" stroke-width="1.200"/>` + `<g class="mo" data-m="jig,0.05,2,0,1">` + f("path", 'd="M-13 1C-13 -14 13 -14 13 1Z"') + `<circle cx="-5" cy="-5" r="2.400" fill="#fff" opacity=".9"/><circle cx="4.500" cy="-7" r="1.800" fill="#fff" opacity=".9"/><circle cx="6" cy="-1.500" r="1.4" fill="#fff" opacity=".9"/></g>` + '<g class="mo" data-m="drift,1.7,1.2,0,0,3.4,1"><circle cx="-10" cy="-11" r="1.1" fill="#e7d4ff" opacity=".85"/></g><g class="mo" data-m="drift,-1.5,1.0,0,0,3,2"><circle cx="10" cy="-13" r="0.9" fill="#e7d4ff" opacity=".8"/></g>',
+    wraith: () => `<g class="mo" data-m="sway,2.6,1.1,0,12">` + f("path", 'd="M-11 12V-2C-11 -15 11 -15 11 -2V12L7 8.500L3.500 12L0 8.500L-3.500 12L-7 8.500Z"') + `<g class="mo" data-m="blink,4.4,0,0,-3"><ellipse cx="-4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/><ellipse cx="4" cy="-3" rx="2.300" ry="3.200" fill="#1b1030"/></g><g class="mo" data-m="sy,0.35,1.9,0,4"><ellipse cy="4" rx="2" ry="2.600" fill="#1b1030"/></g>` + `</g>`,
+    mute: () => f("circle", 'r="11"') + `<g class="mo" data-m="beat,0.14,2.2,-2,0"><path d="M-6.500 -2.600H-3.500L1.800 -6.800V6.800L-3.500 2.600H-6.500Z" fill="#fff"/></g><path d="M-7.500 8.500L7.500 -8.500" stroke="${k}" stroke-width="4.800" stroke-linecap="round"/><path d="M-7.500 8.500L7.500 -8.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>`,
+    swap: () => f("circle", 'r="11.5"') + `<g class="mo" data-m="spin,60,0,0,0"><path d="M-6 -3H5M2 -6l3 3-3 3M6 3H-5M-2 0l-3 3 3 3" ${W2}/></g>`,
+    sanct: () => `<g class="mo" data-m="jig,0.12,3,0,2"><path d="M-8 1C-18 -7 -18 5 -11 8ZM8 1C18 -7 18 5 11 8Z" fill="#fff" fill-opacity=".9" stroke="${k}" stroke-width="1" stroke-linejoin="round"/></g><g class="mo" data-m="bob,1.1,1.9"><ellipse cy="-13" rx="6" ry="2" fill="none" stroke="#ffe58f" stroke-width="2"/></g>` + f("circle", 'r="9.500"') + `<g class="mo" data-m="twinkle,0.3,2.2,0,0"><path d="M0 -5Q.8 -.8 5 0Q.8 .8 0 5Q-.8 .8 -5 0Q-.8 -.8 0 -5Z" fill="#fff"/></g>`,
+    reaper: () => f("path", 'd="M-10 9L-10 -2C-10 -11 10 -11 10 -2L10 9L5 6L0 9L-5 6Z"') + `<g class="mo" data-m="glow,0.55,2.4"><circle cx="-3.5" cy="-2" r="1.9" fill="#fff"/><circle cx="3.5" cy="-2" r="1.9" fill="#fff"/></g><g class="mo" data-m="sway,4,1.4,14,11"><path d="M14 -15V11" stroke="${k}" stroke-width="2.2" stroke-linecap="round"/><path d="M14 -15Q4 -17 3 -8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`,
+    banner: () => f("ellipse", 'cy="9" rx="8" ry="5"') + `<rect x="-1" y="-21" width="2" height="30" fill="${k}"/>` + `<g class="mo" data-m="wave,9,2.8,1,-14">` + f("path", 'd="M1 -20L16 -14L1 -8Z"') + `</g>`,
+    carpet: () => `<g class="mo" data-m="sway,4,1.5,0,0">` + f("path", 'd="M0 -14L4 -4L15 3L15 6L4 3L3 10L7 13L7 15L0 13L-7 15L-7 13L-3 10L-4 3L-15 6L-15 3L-4 -4Z"') + `<g class="mo" data-m="glow,0.6,2.4"><circle cy="-4" r="2" fill="#fff"/></g>` + `</g>`,
+    volley: () => f("circle", 'cy="5" r="8.500"') + `<path d="M-12.500 -1C-10 -15 10 -15 12.500 -1" fill="none" stroke="${k}" stroke-width="4.400" stroke-linecap="round"/><path d="M-12.500 -1C-10 -15 10 -15 12.500 -1" fill="none" stroke="${l}" stroke-width="2.200" stroke-linecap="round"/><g class="mo" data-m="bob,0.45,13"><path d="M-12.500 -1L12.500 -1" stroke="#fff" stroke-width="1" opacity=".8"/></g><g class="mo" data-m="bob,1,2.4"><path d="M0 7V-16" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-3.200 -12.500L0 -19L3.200 -12.500Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/></g>`,
+    blink: () => `<g class="mo" data-m="twinkle,0.08,1.8,0,0">` + f("path", 'd="M0 -15Q2.200 -2.200 15 0Q2.200 2.200 0 15Q-2.200 2.200 -15 0Q-2.200 -2.200 0 -15Z"') + `</g>` + `<circle r="3.600" fill="#fff"/><g class="mo" data-m="twinkle,0.5,3.6,9.5,-9.5"><circle cx="9.500" cy="-9.500" r="1.800" fill="#fff" opacity=".9"/></g><g class="mo" data-m="twinkle,0.5,2.9,-9.5,9.5"><circle cx="-9.500" cy="9.500" r="1.300" fill="#fff" opacity=".8"/></g>`,
+    twister: () => `<g class="mo" data-m="drift,2.6,3.4,0,0,0.5,1">` + f("ellipse", 'cy="-8" rx="11" ry="3.4"') + `</g>` + `<g class="mo" data-m="drift,-1.8,3.4,0,0,0.4,2">` + f("ellipse", 'cy="-1" rx="8" ry="3"') + `</g>` + `<g class="mo" data-m="drift,1.2,3.4,0,0,0.3,3">` + f("ellipse", 'cy="6" rx="5" ry="2.6"') + `</g>` + `<circle cy="12" r="1.6" fill="${k}"/>`,
+    tide: () => `<g class="mo" data-m="jig,0.05,2.2,0,15">` + f("path", 'd="M0 -15C8 -5 11 1 11 6C11 12 6 15 0 15C-6 15 -11 12 -11 6C-11 1 -8 -5 0 -15Z"') + `</g>` + `<g class="mo" data-m="bob,0.7,2.2"><ellipse cx="-4" cy="3" rx="2.200" ry="4.200" fill="#fff" opacity=".7" transform="rotate(18 -4 3)"/></g><g class="mo" data-m="bob,-0.9,2.9"><circle cx="3.500" cy="9" r="1.400" fill="#fff" opacity=".6"/></g>`,
+    tempest: () => `<g class="mo" data-m="pulse,0.04,1.4,0,4">` + f("path", 'd="M-12 4C-14 -3 -9 -7 -4 -6C-3 -12 6 -12 8 -6C13 -6 15 1 12 4C10 7 -10 7 -12 4Z"') + `</g>` + `<g class="mo" data-m="flick,0.25,16,0,-1"><path d="M2 -1L-4 8H0L-2 15L6 4H2Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/></g>`,
+    oil: () => `<rect x="-3.500" y="-15" width="7" height="6" rx="1.500" fill="${k}"/><rect x="-5" y="-17" width="10" height="3.500" rx="1.500" fill="${l}" stroke="${k}" stroke-width="1"/>` + f("circle", 'cx="0" cy="3" r="11"') + `<g class="mo" data-m="jig,0.07,2.6,0,3"><path d="M-8 3C-8 -1 8 -1 8 3C8 9 -8 9 -8 3Z" fill="#2b1d12" opacity=".92"/><ellipse cx="-3.800" cy="1.800" rx="2" ry="1.100" fill="#fff" opacity=".6"/></g>`,
+    link: () => [-5, 5].map((x) => `<g class="mo" data-m="drift,${x < 0 ? 1.3 : -1.3},2.2,0,0,0,5"><circle cx="${x}" r="7.600" fill="none" stroke="${k}" stroke-width="6.400"/></g>`).join("") + [-5, 5].map((x) => `<g class="mo" data-m="drift,${x < 0 ? 1.3 : -1.3},2.2,0,0,0,5"><circle cx="${x}" r="7.600" fill="none" stroke="${c}" stroke-width="4"/></g>`).join("") + `<path d="M-1.500 -7.200A7.600 7.600 0 0 1 3.500 -6.700" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>`,
+    tow: () => `<path d="M0 -13V8" stroke="${k}" stroke-width="5.200" stroke-linecap="round"/><path d="M0 -13V8" stroke="${l}" stroke-width="2.600" stroke-linecap="round"/><path d="M-9.500 2C-9 9 -4 13 0 13C4 13 9 9 9.500 2" fill="none" stroke="${k}" stroke-width="5.400" stroke-linecap="round"/><path d="M-9.500 2C-9 9 -4 13 0 13C4 13 9 9 9.500 2" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M-5.500 -6H5.500" stroke="${k}" stroke-width="4.800" stroke-linecap="round"/><path d="M-5.500 -6H5.500" stroke="${l}" stroke-width="2.200" stroke-linecap="round"/><g class="mo" data-m="sway,14,1.5,0,-11"><circle cy="-15" r="3.600" fill="none" stroke="${k}" stroke-width="3.200"/><circle cy="-15" r="3.600" fill="none" stroke="#fff" stroke-width="1.400"/></g>`,
+    net: () => f("circle", 'r="11"') + `<g class="mo" data-m="spin,12,0,0,0"><circle r="6.400" fill="none" stroke="#fff" stroke-width="1.300" opacity=".85"/><path d="M-11 0H11M0 -11V11M-7.800 -7.800L7.800 7.800M7.800 -7.800L-7.800 7.800" stroke="#fff" stroke-width="1.200" opacity=".75"/></g><g class="mo" data-m="beat,0.5,2.2,0,0"><circle r="1.800" fill="#fff"/></g>`,
+    crush: () => `<path d="M-8 -3L-12.500 3M8 -3L12.500 3" stroke="${k}" stroke-width="5" stroke-linecap="round"/>` + f("rect", 'x="-8" y="-8" width="16" height="19" rx="6"') + f("circle", 'cy="-10" r="5.200"') + `<g class="mo" data-m="blink,4.1,0,0,-10"><circle cx="-2" cy="-10" r="1.200" fill="#fff"/><circle cx="2" cy="-10" r="1.200" fill="#fff"/></g><path d="M-3 -2L0 2L-2 7M4 0L2 4" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".7"/>` + `<g class="mo" data-m="bob,1.5,2,0,0,0,4">` + f("circle", 'cx="-12.500" cy="4" r="5"', l) + `</g>` + `<g class="mo" data-m="bob,-1.5,2,0,0,0,4">` + f("circle", 'cx="12.500" cy="4" r="5"', l) + `</g>`,
+    windwall: () => `<path d="M-11 12L11 -13" stroke="${k}" stroke-width="4.600" stroke-linecap="round"/><path d="M-11 12L11 -13" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>` + f("circle", 'cy="2" r="9.500"') + `<path d="M-9.300 -2.500Q0 -6 9.300 -2.500L9.100 0.500Q0 -3 -9.100 0.500Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/><g class="mo" data-m="drift,2,2.6,0,0,0.6"><path d="M8.500 -2C13 -4 14 0 18 -1.500M8.500 0C12 0 13 3.500 17 2.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></g><path d="M-6.500 4.200H-2.500M6.500 4.200H2.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g class="mo" data-m="drift,-2,2.2,0,0,0.5"><path d="M8 7C13 6 14 11 19 9M7 11C11 11 12 15 16 14" fill="none" stroke="${l}" stroke-width="1.800" stroke-linecap="round" opacity=".9"/></g>`,
+    plague: () => `<g class="mo" data-m="sway,10,2,6,8"><path d="M6 8C14 8 16 14 11 17" fill="none" stroke="${k}" stroke-width="3.200" stroke-linecap="round"/><path d="M6 8C14 8 16 14 11 17" fill="none" stroke="${l}" stroke-width="1.400" stroke-linecap="round"/></g>` + f("circle", 'cx="-6" cy="-8" r="4.200"') + f("circle", 'cx="6" cy="-8" r="4.200"') + f("path", 'd="M0 -12C7 -12 10 -4 9 4C8 10 -8 10 -9 4C-10 -4 -7 -12 0 -12Z"') + `<path d="M-2.400 -1.500H2.400L0 2.600Z" fill="#fff" stroke="${k}" stroke-width=".7" stroke-linejoin="round"/><g class="mo" data-m="blink,4.7,0,0,-5"><circle cx="-3.800" cy="-5" r="1.200" fill="#fff"/><circle cx="3.800" cy="-5" r="1.200" fill="#fff"/></g><g class="mo" data-m="bob,0.9,1.8"><g transform="translate(-12 6)"><path d="M-2 -6H2V-2L5.500 4C6 6.500 4.500 7.500 2.500 7.500H-2.500C-4.500 7.500 -6 6.500 -5.500 4L-2 -2Z" fill="#fff" fill-opacity=".9" stroke="${k}" stroke-width="1" stroke-linejoin="round"/><path d="M-4.200 3H4.200L5.500 5C5.800 6.500 4.500 7.500 2.500 7.500H-2.500C-4.500 7.500 -5.800 6.500 -5.500 5Z" fill="#9ccc65"/><circle cx="-0.500" cy="0.500" r="1" fill="#9ccc65"/></g></g>`,
+    portal: () => `<ellipse cy="13" rx="11" ry="3.400" fill="#000" opacity=".25"/>` + f("path", 'd="M-10 12V-2C-10 -13 10 -13 10 -2V12Z"') + `<path d="M-6 9V-1C-6 -8 6 -8 6 -1V9Z" fill="${sh(c, -0.8)}"/><g class="mo" data-m="spin,95,0,0,-1"><path d="M0 -4C4.500 -4 4.500 2 0 2C-2.600 2 -2.600 -0.800 0 -0.800" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round"/></g><g class="mo" data-m="twinkle,0.5,3.1,-13,-6"><circle cx="-13" cy="-6" r="1.200" fill="#fff"/></g><g class="mo" data-m="twinkle,0.5,2.5,13.5,1"><circle cx="13.500" cy="1" r="1.500" fill="#fff"/></g>`,
+    arcane: () => `<g class="mo" data-m="twinkle,0.18,2.4,9.5,-7.5"><path d="M8 -9L9.500 -13L11 -9L15 -7.500L11 -6L9.500 -2L8 -6L4 -7.500Z" fill="#fff" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/></g>` + f("circle", 'cy="3" r="9"') + f("ellipse", 'cx="-1" cy="-3.500" rx="11" ry="3"', sh(c, -0.5)) + f("path", 'd="M-6.500 -3.500C-6.500 -12 4.500 -12 4.500 -3.500Z"', sh(c, -0.5)) + `<path d="M-6.200 -5.600H4.200" stroke="#fff" stroke-width="1.500"/><g class="mo" data-m="blink,3.8,0,0,4.5"><circle cx="-3.200" cy="4.500" r="1.300" fill="#fff"/><circle cx="2.800" cy="4.500" r="1.300" fill="#fff"/></g><g class="mo" data-m="bob,1.1,2.1"><circle cx="10.500" cy="8.500" r="2.500" fill="${l}" stroke="#fff" stroke-width="1"/></g>`,
+    cage: () => `<ellipse cy="13" rx="11" ry="3" fill="#000" opacity=".22"/>` + f("path", 'd="M-10 9V-2C-10 -13 10 -13 10 -2V9Z"') + `<g class="mo" data-m="glow,0.4,1.9"><path d="M-5 -11V9M0 -12.500V9M5 -11V9" stroke="#fff" stroke-width="1.500" opacity=".88"/></g><path d="M-10 -1H10" stroke="${k}" stroke-width=".8" opacity=".5"/>` + f("rect", 'x="-12" y="9" width="24" height="4.500" rx="1.800"', l) + `<g class="mo" data-m="bob,0.7,2"><circle cy="-15.500" r="2.200" fill="#fff" stroke="${k}" stroke-width=".9"/></g>`,
+    requiem: () => `<g class="mo" data-m="flick,0.25,10,0,-13"><path d="M-6 -13C-7 -17 -4 -19 -3 -16C-2 -20 2 -20 3 -16C4 -19 7 -17 6 -13Z" fill="${l}" stroke="${k}" stroke-width=".8" stroke-linejoin="round" opacity=".9"/></g>` + f("path", 'd="M-9.500 4C-13 -3 -10 -13 0 -13C10 -13 13 -3 9.500 4V8H-9.500Z"') + `<circle cx="-4.200" cy="-2.800" r="3" fill="${sh(c, -0.88)}"/><circle cx="4.200" cy="-2.800" r="3" fill="${sh(c, -0.88)}"/><g class="mo" data-m="glow,0.8,2.2"><circle cx="-4.200" cy="-3.500" r="1" fill="#fff"/><circle cx="4.200" cy="-3.500" r="1" fill="#fff"/></g><path d="M-1.600 2.200H1.600L0 -0.600Z" fill="${sh(c, -0.88)}"/>` + f("rect", 'x="-7.500" y="8" width="15" height="5.500" rx="2"', "#fff") + `<path d="M-3.500 8V13.500M0 8V13.500M3.500 8V13.500" stroke="${k}" stroke-width="1" opacity=".6"/>`,
+    grave: () => `<ellipse cy="13.500" rx="12" ry="3" fill="#000" opacity=".22"/><g class="mo" data-m="flick,0.3,9,0,-15"><path d="M0 -15C-3 -18.500 -2 -22 0 -24C2 -22 3 -18.500 0 -15Z" fill="#ffe58f" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/></g>` + f("path", 'd="M-9 12V-3C-9 -13.500 9 -13.500 9 -3V12Z"') + `<g class="mo" data-m="glow,0.35,1.4"><path d="M0 -8.500V4M-4 -4H4" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g>` + f("rect", 'x="-12" y="11" width="24" height="3.500" rx="1.500"', l),
+    bard: () => f("circle", 'cy="3" r="9"') + `<path d="M-6 2.500Q-4 0 -2 2.500M2 2.500Q4 0 6 2.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><g class="mo" data-m="sy,0.6,2.6,0,7"><path d="M-3 7Q0 9.500 3 7" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></g><g class="mo" data-m="drift,1.2,2.3,0,0,2"><path d="M11 -9V-19C15.500 -18 16.500 -14.500 15 -12.500" fill="none" stroke="${k}" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 -9V-19C15.500 -18 16.500 -14.500 15 -12.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8.500" cy="-8.500" rx="3.600" ry="2.700" transform="rotate(-20 8.500 -8.500)" fill="#fff" stroke="${k}" stroke-width=".9"/></g>`,
+    mimic: () => `<g class="mo" data-m="echo,-3.2,1.1,0,0,2.4,5,1"><circle cx="-6.500" cy="-3" r="6.500" fill="#b39ddb" fill-opacity=".32" stroke="${k}" stroke-width=".6"/></g><g class="mo" data-m="echo,3.8,1.45,0,0,2.8,0,1"><circle cx="6" cy="-1" r="9" fill="#b39ddb" fill-opacity=".5" stroke="${k}" stroke-width=".8"/></g>` + f("circle", 'cx="-1" cy="2" r="9.500"') + `<g class="mo" data-m="glow,0.8,1.3"><path d="M-1 -7.500A9.500 9.500 0 0 1 -1 11.500Z" fill="#fff" fill-opacity=".24"/></g><g class="mo" data-m="blink,3.9,0,0,0"><ellipse cx="-5" cy="0" rx="2.600" ry="3" fill="#fff"/><ellipse cx="3" cy="0" rx="2.600" ry="3" fill="#fff"/><circle cx="-4.500" cy=".5" r="1.300" fill="${k}"/><circle cx="3.500" cy=".5" r="1.300" fill="${k}"/></g><path d="M-5.500 7Q-1 10.500 3.500 7" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round"/>`,
+    cloud: () => `<g class="mo" data-m="drift,0.9,1.5,0,0,0.6,1">` + f("circle", 'cx="-6" cy="3" r="7"') + `</g>` + `<g class="mo" data-m="drift,-0.9,1.5,0,0,0.6,1">` + f("circle", 'cx="6" cy="3" r="7"') + `</g>` + `<g class="mo" data-m="pulse,0.04,1.7,0,-3">` + f("circle", 'cy="-3" r="8"') + `</g>` + `<g class="mo" data-m="blink,4.3,0,0,0"><circle cx="-3" cy="0" r="1.7" fill="#fff"/><circle cx="3" cy="0" r="1.7" fill="#fff"/></g>`,
+    engi: () => f("rect", 'x="-11" y="-6" width="22" height="16" rx="4"') + `<g class="mo" data-m="spin,70,0,0,3"><circle cy="3" r="4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 2"/></g><path d="M-8 -6a8 6 0 0 1 16 0z" fill="#ffd166" stroke="${k}" stroke-width="1.2"/>`,
+    sentry: () => [f("rect", 'x="-9" y="-6" width="18" height="12" rx="3"') + `<g class="mo" data-m="glow,0.7,2.4"><circle r="2.4" fill="#fff"/></g>`, `<rect x="-2" y="-18" width="4" height="14" rx="1.5" fill="${k}" ${o}/>` + f("circle", 'r="4"')],
+    spike: () => `<g class="mo" data-m="spin,-12,0,0,0">` + f("polygon", `points="${poly(10, 13.5, -90, 0.55)}"`) + `</g>` + `<g class="mo" data-m="glow,0.5,2.4"><circle r="3" fill="#fff"/></g>`,
+    taunt: () => `<g class="mo" data-m="sway,5,3,0,-9"><path d="M-9 -9L-13 -17M9 -9L13 -17" stroke="${k}" stroke-width="3" stroke-linecap="round"/></g>` + f("rect", 'x="-11" y="-11" width="22" height="22" rx="7"') + `<path d="M-6 -3L-2 0M6 -3L2 0" ${W2}/><g class="mo" data-m="sx,0.12,9,0,7.5"><path d="M-4 6Q0 9 4 6" ${W2}/></g>`,
+    gunner: () => [f("rect", 'x="-10" y="-8" width="20" height="16" rx="5"') + `<g class="mo" data-m="glow,0.7,2.2"><circle r="2.4" fill="#fff"/></g>`, `<rect x="-5.5" y="-21" width="4" height="15" rx="1.4" fill="${k}" ${o}/><rect x="1.5" y="-21" width="4" height="15" rx="1.4" fill="${k}" ${o}/>`],
+    shotgun: () => [f("rect", 'x="-10" y="-9" width="20" height="18" rx="5"') + `<g class="mo" data-m="glow,0.7,2.4"><circle r="2.4" fill="#fff"/></g>`, `<rect x="-5" y="-20" width="10" height="14" rx="2" fill="${k}" ${o}/><rect x="-5" y="-22" width="10" height="4" rx="1.5" fill="#fff" stroke="${k}" stroke-width=".9"/>`],
+    curse: () => f("circle", 'r="11"') + `<g class="mo" data-m="blink,4.6,0,0,0"><path d="M-8 0Q0 -8 8 0Q0 8 -8 0Z" fill="#fff"/><g class="mo" data-m="drift,1.7,1.3,0,0,0.9"><circle r="3" fill="${k}"/></g></g><g class="mo" data-m="sway,6,2.2,0,-6"><path d="M-6 -10l2 5M6 -10l-2 5" stroke="${k}" stroke-width="2" stroke-linecap="round"/></g>`,
+    clock: () => f("circle", 'r="11.5"') + `<circle r="7.5" fill="none" stroke="#fff" stroke-width="1.6"/><g class="mo" data-m="tick,30,1,0,0"><path d="M0 0V-5M0 0L4 2" ${W2}/></g>`,
+    rewind: () => f("circle", 'r="11.5"') + `<g class="mo" data-m="spin,-65,0,0,0"><path d="M5 -3a6 6 0 1 0 1 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M6 -7v4h-4" ${W2}/></g>`,
+    lava: () => f("circle", 'r="12"') + `<g class="mo" data-m="glow,0.7,2.1"><path d="M-6 -4L-1 0L-4 6M3 -6L1 -1L7 3" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round"/></g>`,
+    boomer: () => `<g class="mo" data-m="sway,10,1.6,-2,2">` + f("path", 'd="M-13 5C-12 -5 -5 -12 5 -11.500C9.500 -11 12.500 -8.500 13.500 -5L8 -1.500C6 -3.500 3 -4.500 0 -3.500C-4 -2.500 -7.500 0 -8.500 7Z"') + `<circle cx="-9.800" cy="2.800" r="1.700" fill="${k}" opacity=".6"/><path d="M-9 -3C-6 -8 -1 -10 4 -9.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".75"/>` + `</g>`,
+    mini: () => f("circle", 'r="10"', m) + `<g class="mo" data-m="bob,0.9,3"><path d="M-4 -3l4-5 4 5" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/></g>`
   };
   const v = (A[t] || A.dash)(), w = (x) => `<g transform="scale(${(r / 11).toFixed(3)})">${x}</g>`;
   return Array.isArray(v) ? [w(v[0]), w(v[1])] : [w(v), ""];
@@ -1433,6 +1616,13 @@ function draw(u) {
   })()}</g><g class="fsl" opacity="0"><circle r="6.5" fill="#1f2547" fill-opacity=".85" stroke="#9aa7ff" stroke-width="1.6"/><circle cx="-2.8" r="1" fill="#cfd6ff"/><circle r="1" fill="#cfd6ff"/><circle cx="2.8" r="1" fill="#cfd6ff"/><path d="M-4.6 4.6L4.6 -4.6" stroke="#ff6b81" stroke-width="1.8" stroke-linecap="round"/></g><g class="fa" opacity="0">${[0, 1].map(() => '<path d="M-5 3L0 -2L5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>').join("")}<path d="M-9 0V12M9 0V12M0 4V16" stroke="#e8f4ff" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".7"/></g><g class="fw" opacity="0"><circle r="${r * 1.5}" fill="${rg("#6ec8ff")}"/>${[0, 1, 2].map(() => `<path d="M0 -3C2.200 -.5 2.600 1.600 0 3C-2.600 1.600 -2.200 -.5 0 -3Z" fill="#8fdcff" stroke="#e6f6ff" stroke-width=".5"/>`).join("")}</g></g>` + u.buffs.map((b, i) => `<circle cx="${(i - (u.buffs.length - 1) / 2) * 7}" cy="${r + 8}" r="2.4" fill="${BF[b][1]}"/>`).join("");
   u.E = {};
   ["sh", "st", "bd", "ob", "sd", "tr", "ss", "sf", "eg"].forEach((k) => u.E[k] = u.el.querySelector("." + k));
+  u.E.mo = [...u.el.querySelectorAll(".mo")].map((e, i) => {
+    const q = (e.getAttribute("data-m") || "").split(","), n = (j, d) => q[j] != null && q[j] !== "" ? +q[j] : d, g = n(6, null);
+    const m = { e, k: q[0], a: n(1, 0), f: n(2, 1), px: n(3, 0), py: n(4, 0), b: n(5, 0), ang: 0, bs: 1 };
+    m.ph = u.id * 1.713 + (g != null ? g * 1.9 : i * 1.31);
+    if (m.k == "blink") m.a *= 0.85 + 0.3 * (u.id * 0.37 % 1);
+    return m;
+  });
   u.E.a = {};
   u.buffs.forEach((b) => {
     u.E.a[b] = u.el.querySelector(".a-" + b);
@@ -1453,6 +1643,71 @@ function mk(b) {
   $ul.appendChild(u.el);
   vis(u);
   return u;
+}
+// ======== 부위별 아이들 모션 (그림 속 .mo 그룹을 종류별로 움직인다) ========
+// data-m="종류,진폭,속도,중심x,중심y,보조,위상묶음,반응" — 같은 위상묶음은 서로 박자가 맞는다
+const MOS = (() => {
+  const S = Math.sin, F = (n) => n.toFixed(2), T = (m, q) => `translate(${m.px} ${m.py}) ${q} translate(${-m.px} ${-m.py})`;
+  const E = (x, p) => Math.pow(Math.max(0, S(x)), p);
+  return {
+    sway: (m, t, k) => [T(m, `rotate(${F(m.a * k * S(m.f * t + m.ph))})`)],
+    bob: (m, t, k) => [`translate(0 ${F(m.a * k * S(m.f * t + m.ph))})`],
+    drift: (m, t, k) => [`translate(${F(m.a * k * S(m.f * t + m.ph))} ${F(m.b * k * S(m.f * t * 0.77 + m.ph + 1.6))})`],
+    pulse: (m, t, k) => [T(m, `scale(${F(1 + m.a * k * S(m.f * t + m.ph))})`)],
+    beat: (m, t, k) => {
+      const x = m.f * t * 2.4 + m.ph;
+      return [T(m, `scale(${F(1 + m.a * k * (E(x, 6) + 0.55 * E(x - 1.1, 6)))})`)];
+    },
+    sx: (m, t, k) => [T(m, `scale(${F(1 + m.a * k * S(m.f * t + m.ph))} 1)`)],
+    sy: (m, t, k) => [T(m, `scale(1 ${F(1 + m.a * k * S(m.f * t + m.ph))})`)],
+    jig: (m, t, k) => {
+      const q = m.a * k * S(m.f * t + m.ph);
+      return [T(m, `scale(${F(1 + q)} ${F(1 - q * 0.9)})`)];
+    },
+    spin: (m, t, k, u, dt) => {
+      m.ang += m.a * k * dt;
+      return [T(m, `rotate(${F(m.ang + m.ph * 57)})`)];
+    },
+    tick: (m, t) => {
+      const x = m.f * t + m.ph, i = Math.floor(x), p = Math.min(1, (x - i) / 0.18), e = 1 - Math.pow(1 - p, 3);
+      return [T(m, `rotate(${F(m.a * (i + e))})`)];
+    },
+    flick: (m, t, k) => {
+      const x = m.f * t + m.ph, n = 0.6 * S(x) + 0.4 * S(x * 2.37 + 1.7);
+      return [T(m, `scale(${F(1 + m.a * 0.35 * n)} ${F(1 + m.a * k * n)})`), F(0.82 + 0.18 * n)];
+    },
+    glow: (m, t) => [null, F(1 - m.a * (0.5 - 0.5 * S(m.f * t + m.ph)))],
+    twinkle: (m, t, k) => {
+      const q = 0.5 + 0.5 * S(m.f * t + m.ph);
+      return [T(m, `rotate(${F((q - 0.5) * 30 * k)}) scale(${F(1 - m.a + m.a * 2 * q)})`), F(0.55 + 0.45 * q)];
+    },
+    blink: (m, t) => {
+      const c = (t + m.ph * 0.9) % m.a, d = 0.15, q = c < d ? 1 - 0.92 * S(Math.PI * c / d) : 1;
+      return [T(m, `scale(1 ${F(q)})`)];
+    },
+    wave: (m, t, k) => {
+      const x = m.f * t + m.ph;
+      return [T(m, `skewY(${F(m.a * k * S(x))}) scale(${F(1 + 0.05 * S(x + 1.2))} 1)`)];
+    },
+    // 모방자의 잔상: 스킬을 훔친 동안(u.stl)은 더 크고 빠르게 요동치며 선명해진다
+    echo: (m, t, k, u, dt) => {
+      m.bs += ((u.stl ? 1.6 : 1) - m.bs) * Math.min(1, dt * 6);
+      m.ang += m.f * m.bs * dt;
+      const x = m.ang + m.ph;
+      return [`translate(${F(m.a * k * m.bs * S(x))} ${F(m.b * k * m.bs * S(x * 0.8 + 1.3))})`, F(Math.min(1, 0.7 + 0.3 * S(x * 1.3) + (m.bs - 1) * 0.6))];
+    }
+  };
+})();
+function mot(u) {
+  const ms = u.E.mo;
+  if (!ms || !ms.length) return;
+  const k = u.egg > 0 ? 0 : u.stun > 0 ? 0.35 : 1, dt = Math.min(0.1, clk - (u.mlt == null ? clk : u.mlt));
+  u.mlt = clk;
+  for (const m of ms) {
+    const r = MOS[m.k](m, clk, k, u, dt);
+    if (r[0] != null) sa(m.e, "transform", r[0]);
+    if (r[1] != null) sa(m.e, "opacity", r[1]);
+  }
 }
 function vis(u) {
   const g = u.d.g || {}, v = Math.hypot(u.vx, u.vy), sp = Math.min(1, v / 50);
@@ -1496,6 +1751,7 @@ function vis(u) {
     sa(u.E.bd, "opacity", 1);
     sa(u.E.eg, "opacity", 0);
   }
+  mot(u);
   for (const b of u.buffs) {
     const e = u.E.a && u.E.a[b];
     if (e && AN[b]) AN[b](e, u, clk);
@@ -3227,7 +3483,7 @@ const SK = {
       later(0.1, () => {
         if (tt.dead || u.dead) return;
         const q = Math.hypot(tt.x - u.x, tt.y - u.y) || 1;
-        hit(u, tt, 10);
+        hit(u, tt, 6);
         tt.pre = null;
         tt.hop = null;
         tt.dash = 0;
@@ -4066,8 +4322,8 @@ const SK = {
   reaper(u, t, bd) {
     const c = sitCtx(u);
     const r = bestOf(c.foes.filter((o) => o.hp <= o.max * 0.15 && Math.hypot(o.x - u.x, o.y - u.y) < 220), (o) => {
-      let v = 60 + (o.d.range >= 70 ? 15 : 0) + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0) + c.foes.filter((e) => e !== o && e.hp <= 9 && Math.hypot(e.x - o.x, e.y - o.y) < 80).length * 15;
-      const around = c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 90).length;
+      let v = 60 + (o.d.range >= 70 ? 15 : 0) + (BACK.has(o.type) ? 8 : 0) + (o === t ? 5 : 0) + c.foes.filter((e) => e !== o && e.hp <= 9 && Math.hypot(e.x - o.x, e.y - o.y) < 44).length * 15;
+      const around = c.foes.filter((e) => e !== o && Math.hypot(e.x - o.x, e.y - o.y) < 50).length;
       if (around >= 3 && c.hpr < 0.5) v -= 30;
       if (HAZ_AT(o.x, o.y, u.team)) v -= 25;
       return v;
@@ -4087,9 +4343,9 @@ const SK = {
             u.sts.h += v.hp - h0;
             dn(v, "+14", "#58d68d");
             plusFx(v.x, v.y, 4);
-            wave(tt.x, tt.y, 80, "#fff", 2);
+            wave(tt.x, tt.y, 44, "#fff", 2);
             for (const o of units) {
-              if (o.dead || o.team === v.team || o === tt || Math.hypot(o.x - tt.x, o.y - tt.y) > 80) continue;
+              if (o.dead || o.team === v.team || o === tt || Math.hypot(o.x - tt.x, o.y - tt.y) > 44) continue;
               hit(v, o, 9, { nr: 1 });
               wave(o.x, o.y, o.r + 8, "#fff", 1.5);
               sparks(o.x, o.y, 0, "#fff", 5, 18, 6.28);
@@ -4466,6 +4722,36 @@ const SK = {
       if (A !== u) beam(u.x, u.y, A.x, A.y, "#ffe58f", 1.6, 0.3);
       u.bounce = 0.3;
     }, 1, A);
+  },
+  // 모방자: 적이 최근에 쓴 스킬을 훔쳐서 그대로 쓴다 (쓸 때를 못 찾으면 7초 뒤 사라진다)
+  mimic(u, t, bd, hl, hd) {
+    if (!u.stl || u.stl.exp < bT) {
+      u.stl = null;
+      let b = null;
+      for (const q in LASTC) {
+        const c = LASTC[q];
+        if (+q === u.team || !c || bT - c.t > 4 || !SK[c.ty]) continue;
+        if (!b || c.t > b.t) b = c;
+      }
+      if (!b) return;
+      u.stl = { ty: b.ty, exp: bT + 7 };
+      wave(u.x, u.y, u.r + 16, "#b39ddb", 2);
+      burst(u.x, u.y, "#b39ddb", 8, 90, 0.45, 2);
+      dn(u, D[b.ty].n, "#b39ddb");
+    }
+    const ty = u.stl.ty;
+    if (u.root > 0 && MOB.has(ty)) return;
+    let r;
+    try {
+      r = SK[ty](u, t, bd, hl, hd);
+    } catch (e) {
+      u.stl = null;
+      return;
+    }
+    if (r) {
+      u.stl = null;
+      return r;
+    }
   },
   // 악사: 상황에 맞는 노래를 고른다 — 치유(다친 아군 많음) / 힘(교전 중인 아군 많음, 공격력 +25%) / 속도(전장에 합류 중인 아군)
   bard(u, t, bd) {
@@ -4912,6 +5198,8 @@ const SK = {
 };
 
 // 속박 상태에서 쓸 수 없는 이동형 스킬 (스킬 코드에서 자동 판별)
+// 모방자가 훔칠 수 있도록 팀별로 가장 최근에 쓴 스킬을 기록한다
+const LASTC = {};
 const MOB = new Set(Object.keys(SK).filter((k) => /hopTo\(u|u\.dash =|u\.slam =|u\.x = /.test(SK[k].toString())));
 
 // ======== 기본 질주: 사거리 차이로 싸움이 안 될 때 추격/도주를 위해 잠깐 빨라진다 ========
@@ -5524,6 +5812,7 @@ function step(dt) {
     if (u.sk <= 0 && SK[ty] && !(u.sil > 0 || u.chm > 0 || u.fear > 0) && !(u.root > 0 && MOB.has(ty))) {
       const r = SK[ty](u, tg, bd, hl, hd);
       if (r) {
+        if (ty != "mimic" && d.skcd < 90) LASTC[u.team] = { ty, t: bT };
         u.sk = d.skcd;
         if (r == 1) spinU(u);
         if (r == 2) {
@@ -6101,7 +6390,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ======== UI: 유닛 목록 · 정보 패널 ========
-const ROLE = { dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래" };
+const ROLE = { dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래", mimic: "복제" };
 const II = { und: '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3"/>', red: '<path d="M15 14l5-5-5-5M20 9H10a6 6 0 1 0 0 12h3"/>', rnd: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>', clr: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', ff: '<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', rs: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', ed: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>' };
 let tab = "u", lastBuff = null, dirty = false, lastTeam = -1, HS = [], hi = -1;
 const $$ = (s) => document.querySelectorAll(s), fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
@@ -6508,15 +6797,98 @@ $("#clr").onclick = () => {
     commit();
   }
 };
-$("#rnd").onclick = () => {
+// ======== 랜덤 배치 (설정 팝업 포함) ========
+const RSD = { teams: 2, min: 1, max: 10, same: true, dup: true, bp: 50, bmax: 1 };
+const RS = Object.assign({}, RSD);
+const RSL = { teams: [2, 4], min: [1, 20], max: [1, 20], bp: [0, 100], bmax: [0, 5] };
+try {
+  const sv = JSON.parse(localStorage.getItem("tftRS") || "null");
+  if (sv) for (const k in RSD) if (typeof sv[k] == typeof RSD[k]) RS[k] = sv[k];
+} catch (e) {}
+function rsFix(k) {
+  for (const q in RSL) RS[q] = Math.max(RSL[q][0], Math.min(RSL[q][1], Math.round(+RS[q] || 0)));
+  if (RS.min > RS.max) {
+    if (k == "min") RS.max = RS.min;
+    else RS.min = RS.max;
+  }
+}
+rsFix();
+const rsSave = () => {
+  try {
+    localStorage.setItem("tftRS", JSON.stringify(RS));
+  } catch (e) {}
+};
+const shuf = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+const RSREG = (n, t) => {
+  const L = 40, Rr = W - 40, T = 30, B = H - 30, mx = W / 2;
+  if (n == 2) return [[L, Rr, T, T + H * 0.38], [L, Rr, H * 0.58, H * 0.58 + H * 0.38]][t];
+  if (n == 3) return [[L, mx - 15, T, H * 0.42], [mx + 15, Rr, T, H * 0.42], [L, Rr, H * 0.58, B]][t];
+  return [[L, mx - 15, T, H * 0.42], [mx + 15, Rr, T, H * 0.42], [L, mx - 15, H * 0.58, B], [mx + 15, Rr, H * 0.58, B]][t];
+};
+function randomPlace() {
   if (mode != "edit") return;
   clear();
-  const ks = Object.keys(D).filter((k) => k != "mini" && k != "sentry"), bs = Object.keys(BF);
-  const n0 = 1 + Math.random() * 9 | 0, cnt = [n0, n0];
-  for (let t = 0; t < 2; t++) for (let i = 0; i < cnt[t]; i++) units.push(mk({ x: 40 + Math.random() * (W - 80), y: t ? H * 0.58 + Math.random() * (H * 0.38) : 30 + Math.random() * (H * 0.38), team: t, type: R(ks), buffs: Math.random() < 0.5 ? [R(bs)] : [] }));
+  rsFix();
+  const ks = Object.keys(D).filter((k) => k != "mini" && k != "sentry"), bs = Object.keys(BF), nT = RS.teams;
+  const rn = () => RS.min + (Math.random() * (RS.max - RS.min + 1) | 0), base = rn();
+  const cnt = Array.from({ length: nT }, () => RS.same ? base : rn());
+  while (cnt.reduce((a, b) => a + b, 0) > 120) cnt[cnt.indexOf(Math.max(...cnt))]--;
+  for (let t = 0; t < nT; t++) {
+    const g = RSREG(nT, t), pool = RS.dup ? null : shuf(ks);
+    for (let i = 0; i < cnt[t]; i++) {
+      const nb = RS.bmax > 0 && Math.random() * 100 < RS.bp ? 1 + (Math.random() * RS.bmax | 0) : 0;
+      units.push(mk({ x: g[0] + Math.random() * (g[1] - g[0]), y: g[2] + Math.random() * (g[3] - g[2]), team: t, type: pool ? pool[i % pool.length] : R(ks), buffs: nb ? shuf(bs).slice(0, nb) : [] }));
+    }
+  }
   refresh();
   commit();
+  toast(nT + "팀 · 유닛 " + units.length + "개 배치");
+}
+$("#rnd").onclick = randomPlace;
+$("#rst").innerHTML = ic('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>');
+const rsStp = (k, f) => `<div class="stp2"><button data-a="s" data-rk="${k}" data-d="-1">−</button><b>${f ? f(RS[k]) : RS[k]}</b><button data-a="s" data-rk="${k}" data-d="1">+</button></div>`;
+const rsSw = (k) => `<button class="sw${RS[k] ? " on" : ""}" data-a="t" data-rk="${k}"><i></i></button>`;
+function rsRender(an) {
+  const e = $("#rset"), sc = e.querySelector(".rsb") ? e.querySelector(".rsb").scrollTop : 0, cr = RS.min == RS.max ? RS.min : RS.min + "~" + RS.max;
+  e.innerHTML = `<div class="rsc${an ? " an" : ""}"><div class="rsh">랜덤 배치 설정<button class="ib sm" data-a="x" aria-label="닫기">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="rsb">
+<div class="rsr"><div class="tt">랜덤 팀 수</div><div class="sgs">${[2, 3, 4].map((n) => `<button class="sgb${RS.teams == n ? " on" : ""}" data-a="n" data-n="${n}"><i>${TC.slice(0, n).map((c) => `<u style="background:${c}"></u>`).join("")}</i>${n}팀</button>`).join("")}</div><div class="ds">최대 4팀까지 가능해요</div></div>
+<div class="rsr"><div class="tt">팀당 최소 유닛${rsStp("min")}</div></div>
+<div class="rsr"><div class="tt">팀당 최대 유닛${rsStp("max")}</div></div>
+<div class="rsr"><div class="tt">팀 인원 동일${rsSw("same")}</div><div class="ds">켜면 모든 팀이 같은 수로 시작해요</div></div>
+<div class="rsr"><div class="tt">유닛 중복 허용${rsSw("dup")}</div><div class="ds">끄면 한 팀 안에 같은 유닛이 겹치지 않아요</div></div>
+<div class="rsr"><div class="tt">유닛당 최대 버프 수${rsStp("bmax")}</div><div class="ds">0이면 버프 없이 배치돼요. 버프는 1개부터 이 수까지 무작위로 붙어요</div></div>
+<div class="rsr${RS.bmax ? "" : " off"}"><div class="tt">버프 부여 확률${rsStp("bp", (v) => v + "%")}</div><div class="ds">유닛마다 버프가 붙을 확률이에요</div></div>
+<div class="rsm">${RS.teams}팀 × 팀당 ${cr}개${RS.same ? " (동일 인원)" : ""} · 버프 ${RS.bmax ? "최대 " + RS.bmax + "개 · " + RS.bp + "%" : "없음"}</div>
+</div><div class="rsf"><button class="rb2 sec" data-a="d" style="flex:.8">기본값</button><button class="rb2 sec" data-a="x">닫기</button><button class="rb2 pri" data-a="g">랜덤 배치</button></div></div>`;
+  e.querySelector(".rsb").scrollTop = sc;
+}
+const rsOpen = () => {
+  if (mode != "edit") return;
+  rsRender(1);
+  $("#rset").style.display = "flex";
 };
+const rsClose = () => {
+  $("#rset").style.display = "none";
+  rsSave();
+};
+$("#rst").onclick = rsOpen;
+$("#rset").addEventListener("click", (e) => {
+  if (e.target.id == "rset") return rsClose();
+  const b = e.target.closest("[data-a]");
+  if (!b) return;
+  const a = b.dataset.a, k = b.dataset.rk;
+  if (a == "x") return rsClose();
+  if (a == "g") {
+    rsClose();
+    return randomPlace();
+  }
+  if (a == "d") Object.assign(RS, RSD);
+  else if (a == "n") RS.teams = +b.dataset.n;
+  else if (a == "t") RS[k] = !RS[k];
+  else if (a == "s") RS[k] += +b.dataset.d * (k == "bp" ? 10 : 1);
+  rsFix(k);
+  rsRender();
+});
 function counts() {
   let h = "";
   for (let t = 0; t < 4; t++) {
@@ -6605,6 +6977,7 @@ function begin() {
   slowT = 0;
   paused = false;
   bT = 0;
+  for (const q in LASTC) delete LASTC[q];
   enr = 0;
   thinkT = 0;
   autoCam = true;
