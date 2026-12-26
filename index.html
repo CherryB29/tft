@@ -1191,7 +1191,7 @@ const D = {
   assassin: { fs: 0.3, aim: "body", n: "암살자", hp: 50, spd: 60, dmg: 9, range: 6, acd: 0.55, sz: 0.9, skcd: 9, acc: 11, dg: 1, ai: ["back", "flank"], g: { w: 8, f: 0.1, b: 2 }, desc: "모습을 감추고 뒤를 노려요. 은신 중 첫 공격은 3.2배 피해" },
   mortar: { aim: "turret", mz: 26, n: "포격", hp: 60, spd: 26, dmg: 4, range: 110, acd: 1.6, sz: 1.1, skcd: 3.8, acc: 5, ai: ["cluster", "kite", 80, 120], g: { b: 1.5, q: 0.07, f: 0.04, du: 1 }, desc: "포탄을 쏘아 올려 뭉친 적을 폭격해요" },
   magnet: { n: "중력", hp: 108, spd: 30, dmg: 6, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "넓은 중력장으로 적을 강하게 끌어모은 뒤 터뜨려요" },
-  jelly: { n: "젤리", hp: 115, spd: 40, dmg: 5, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, ai: ["near", "rush"], g: { q: 0.22, f: 0.07 }, desc: "맞을수록 작은 젤리로 갈라져 튀어나와요" },
+  jelly: { n: "젤리", hp: 115, spd: 40, dmg: 3, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, ai: ["near", "rush"], g: { q: 0.22, f: 0.07 }, desc: "맞을수록 작은 젤리로 갈라져 튀어나와요" },
   boomer: { aim: "body", mz: 8, n: "부메랑", hp: 44, spd: 38, dmg: 3.4, range: 90, acd: 1.5, sz: 1, skcd: 4.6, acc: 8, dg: 1, ai: ["near", "kite", 60, 100], g: { w: 10, f: 0.07 }, desc: "부메랑을 던져 오가는 길의 적을 두 번 베어요" },
   bat: { n: "박쥐", hp: 64, spd: 70, dmg: 4, range: 6, acd: 0.35, sz: 0.85, skcd: 99, acc: 9, inh: ["vamp"], ai: ["weak", "orbit", 30, 60], of: 0.5, g: { h: 3, f: 0.2, w: 5 }, desc: "약한 적 주위를 날며 물어뜯고, 피를 빨아 체력을 회복해요" },
   laser: { aim: "turret", mz: 22, n: "광선", hp: 58, spd: 30, dmg: 0, range: 100, acd: 9, sz: 1.05, skcd: 4.6, acc: 6, ai: ["near", "kite", 75, 110], g: { w: 3, f: 0.05, h: 1 }, desc: "에너지를 모아 일직선으로 발사해요. 선 위의 적을 모두 관통해요" },
@@ -1241,6 +1241,7 @@ const D = {
   pinball: { n: "핀볼", hp: 72, spd: 40, dmg: 4, range: 75, acd: 1.2, sz: 1, skcd: 9, acc: 7, ai: ["near", "kite", 70, 110], g: { b: 2, w: 4, f: 0.05 }, desc: "강철 구슬을 일직선으로 굴려 처음 맞은 적을 그대로 끌고 가요. 끌려가는 동안 계속 피해를 입고, 다른 적이나 벽에 부딪히면 큰 피해와 기절을 줘요" },
   acro: { n: "곡예사", hp: 76, spd: 48, dmg: 5, range: 6, acd: 0.95, sz: 1, skcd: 7, acc: 7, ai: ["near", "skirm"], g: { b: 3, w: 6, f: 0.07 }, desc: "적 하나를 공중으로 띄워 기절시키고, 사방으로 날렵하게 옮겨 다니며 연속으로 베다가 내려찍어요. 내려찍을 때 주변 적이 튕겨 나가요" },
   tailor: { n: "재봉사", hp: 66, spd: 42, dmg: 5, range: 80, acd: 1.1, sz: 1, skcd: 9, acc: 7, ai: ["cluster", "kite", 65, 85], g: { b: 2, w: 5, f: 0.06 }, desc: "바늘로 적을 최대 4명까지 차례로 꿴 뒤 실을 확 당겨 한곳에 처박아요. 많이 꿸수록 충돌 피해가 커지고, 상대 최대 체력의 4%가 더 들어가요" },
+  rail: { n: "기관사", hp: 70, spd: 36, dmg: 6, range: 130, acd: 1.3, sz: 1, skcd: 12, acc: 7, ai: ["cluster", "kite", 95, 135], g: { b: 2, w: 5, f: 0.06 }, desc: "적이 늘어선 방향으로 철길을 깔아요. 경고등이 깜빡인 뒤 열차가 전장을 가로질러 들이받아 큰 피해를 주고 튕겨내요" },
   pyro: { n: "불꽃놀이", hp: 58, spd: 44, dmg: 4, range: 80, acd: 1.2, sz: 1, skcd: 5.5, acc: 7, ai: ["near", "kite", 90, 130], g: { b: 2, w: 3, f: 0.05 }, desc: "폭죽을 하늘로 쏘아 올려 터뜨려요. 터지면 나선형 불꽃 줄기가 뻗어 나가고, 줄기에 닿은 적은 살짝 밀리면서 작은 피해를 연달아 입어요" },
   breaker: { n: "해체", hp: 98, spd: 40, dmg: 7, range: 6, acd: 1.1, sz: 1.05, skcd: 8, acc: 7, ai: ["near", "rush"], g: { w: 4, f: 0.05 }, desc: "적의 보호막, 방어 자세, 풍벽, 연결을 망치로 부수고 피해와 짧은 기절을 줘요. 방어 중인 적에게는 평타도 30% 더 세요" },
   launcher: { n: "발사대", hp: 92, spd: 34, dmg: 4, range: 6, acd: 1.2, sz: 1.1, skcd: 5, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.05 }, desc: "아군 근접 유닛 하나를 적 한복판으로 쏘아 보내요. 착지하면 주변 적이 튕겨 나가며 0.6초 기절하고, 날아간 아군은 잠시 단단해져요" },
@@ -1328,6 +1329,7 @@ const MOT = {
   bard: ["float", { h: 2.4, hf: 2.2, w: 4, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
   grave: ["float", { h: 2.2, hf: 2, w: 4, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
   pinball: ["agile", { b: 3, w: 6, q: 0.1, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
+  rail: ["agile", { b: 2.6, w: 5, ln: 3, atk: "lunge", imp: "pierce", ib: 0.04 }],
   tailor: ["agile", { b: 2.6, w: 5, ln: 3, atk: "lunge", imp: "pierce", ib: 0.04 }],
   acro: ["agile", { b: 3.4, w: 7, ln: 4, tr: "wisp", trr: 4, atk: "twist", imp: "pierce", ib: 0.04 }],
   pyro: ["agile", { b: 3, w: 6, q: 0.1, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
@@ -1440,6 +1442,7 @@ function artP(t, c, r = 11) {
     grave: () => `<ellipse cy="13.500" rx="12" ry="3" fill="#000" opacity=".22"/><g class="mo" data-m="flick,0.3,9,0,-15"><path d="M0 -15C-3 -18.500 -2 -22 0 -24C2 -22 3 -18.500 0 -15Z" fill="#ffe58f" stroke="${k}" stroke-width=".8" stroke-linejoin="round"/></g>` + f("path", 'd="M-9 12V-3C-9 -13.500 9 -13.500 9 -3V12Z"') + `<g class="mo" data-m="glow,0.35,1.4"><path d="M0 -8.500V4M-4 -4H4" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g>` + f("rect", 'x="-12" y="11" width="24" height="3.500" rx="1.500"', l) + `` + ``,
     bard: () => f("circle", 'cy="3" r="9"') + `<path d="M-6 2.500Q-4 0 -2 2.500M2 2.500Q4 0 6 2.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><g class="mo" data-m="sy,0.6,2.6,0,7"><path d="M-3 7Q0 9.500 3 7" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></g><g class="mo" data-m="drift,1.2,2.3,0,0,2"><path d="M11 -9V-19C15.500 -18 16.500 -14.500 15 -12.500" fill="none" stroke="${k}" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 -9V-19C15.500 -18 16.500 -14.500 15 -12.500" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8.500" cy="-8.500" rx="3.600" ry="2.700" transform="rotate(-20 8.500 -8.500)" fill="#fff" stroke="${k}" stroke-width=".9"/></g>` + ``,
     pinball: () => `<circle r="11.5" fill="${c}" stroke="${k}" stroke-width="1.6"/><path d="M-8.5 4.5Q0 11 8.5 4.5" fill="none" stroke="${k}" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="-3.8" cy="-4.4" rx="4" ry="2.8" transform="rotate(-38 -3.8 -4.4)" fill="#fff" opacity=".9"/><circle cx="2" cy="-7.6" r="1.1" fill="#fff" opacity=".8"/>`,
+    rail: () => `<path d="M-12 9L0 16L12 9Z" fill="#c9d0de" stroke="${k}" stroke-width="1.2"/><rect x="-11" y="-7" width="22" height="18" rx="5" fill="${c}" stroke="${k}" stroke-width="1.4"/><rect x="-4" y="-15" width="8" height="9" fill="${c}" stroke="${k}" stroke-width="1.2"/><rect x="-6" y="-17" width="12" height="3.5" rx="1.5" fill="#2a2d38"/><circle cy="2" r="6" fill="#2a2d38" stroke="#fff" stroke-width="1.4"/><circle cy="2" r="2.4" fill="#fff6b0"/><g class="mo" data-m="drift,2,1.6,0,0,3"><circle cx="5" cy="-19" r="3" fill="#dfe3ee" opacity=".85"/></g>`,
     tailor: () => `<g class="mo" data-m="tent,3,2.2,0,0,1,4" data-d="7,4,13,8,10,13,17,13"><path d="M7 4C13 8 10 13 17 13" fill="none" stroke="${k}" stroke-width="2.8" stroke-linecap="round"/><path d="M7 4C13 8 10 13 17 13" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g><rect x="-7" y="-8" width="14" height="16" rx="3" fill="${c}" stroke="${k}" stroke-width="1.2"/><path d="M-7 -4L7 -1M-7 0L7 3M-7 4L7 7" stroke="${l}" stroke-width="1.1"/><rect x="-10" y="-12" width="20" height="5" rx="2.5" fill="#d9b27c" stroke="${k}" stroke-width="1.2"/><rect x="-10" y="7" width="20" height="5" rx="2.5" fill="#d9b27c" stroke="${k}" stroke-width="1.2"/><g class="mo" data-m="sway,7,2,0,0"><path d="M-14 13L13 -15" stroke="${k}" stroke-width="3.6" stroke-linecap="round"/><path d="M-14 13L13 -15" stroke="#eef3ff" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="11" cy="-13" rx="2.6" ry="1" transform="rotate(-46 11 -13)" fill="${k}"/></g>`,
     acro: () => `<g class="mo" data-m="tent,3,2.4,0,0,1,4" data-d="7,-4,11,-8,14,-4,18,-7"><path d="M7 -4C11 -8 14 -4 18 -7" fill="none" stroke="${k}" stroke-width="3.6" stroke-linecap="round"/><path d="M7 -4C11 -8 14 -4 18 -7" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/></g>` + f("circle", 'cy="3" r="8.800"') + `<path d="M-8 -.5Q0 -5 8 -.5" fill="none" stroke="${k}" stroke-width="4.200" stroke-linecap="round"/><path d="M-8 -.5Q0 -5 8 -.5" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><g class="mo" data-m="blink,4.100,0,0,4.500"><circle cx="-3.200" cy="4.500" r="1.800" fill="#fff"/><circle cx="3.200" cy="4.500" r="1.800" fill="#fff"/><circle cx="-3.200" cy="4.800" r=".8" fill="${k}"/><circle cx="3.200" cy="4.800" r=".8" fill="${k}"/></g><path d="M-2.500 8Q1 10.200 4 7.800" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/><g class="mo" data-m="orb,9,2.600,0,-13,4,0"><circle cx="0" cy="-13" r="2.100" fill="#ff5d73" stroke="${k}" stroke-width=".8"/></g><g class="mo" data-m="orb,9,2.600,0,-13,4,1.1"><circle cx="0" cy="-13" r="2.100" fill="#ffd166" stroke="${k}" stroke-width=".8"/></g><g class="mo" data-m="orb,9,2.600,0,-13,4,2.2"><circle cx="0" cy="-13" r="2.100" fill="#6cc6ff" stroke="${k}" stroke-width=".8"/></g>`,
     pyro: () => `<g class="mo" data-m="sy,0,1,9,8,,,,,-0.3"><rect x="5.500" y="-9" width="7" height="18" rx="2.200" fill="#c9503d" stroke="${k}" stroke-width="1" transform="rotate(25 9 0)"/><rect x="5.500" y="-2" width="7" height="3" fill="#fff" opacity=".85" transform="rotate(25 9 0)"/><rect x="5" y="-10.500" width="8" height="3" rx="1" fill="#3a3f4f" stroke="${k}" stroke-width=".8" transform="rotate(25 9 0)"/></g>` + f("circle", 'cy="3" r="9"') + `<g class="mo" data-m="sway,4,1.4,0,-3"><path d="M-6.500 -3L0 -17.500L6.500 -3Z" fill="#ffd166" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/><path d="M-4.200 -8.800H4.200" stroke="#e5484d" stroke-width="2"/><path d="M-2.200 -13.500H2.200" stroke="#6cc6ff" stroke-width="2"/><g class="mo" data-m="bob,0.8,2.600"><circle cx="0" cy="-18" r="2.200" fill="#fff" stroke="${k}" stroke-width=".9"/></g></g>` + `<g class="mo" data-m="blink,4.300,0,0,5"><circle cx="-3.400" cy="5" r="1.800" fill="#fff"/><circle cx="3.400" cy="5" r="1.800" fill="#fff"/><circle cx="-3.400" cy="5.300" r=".8" fill="${k}"/><circle cx="3.400" cy="5.300" r=".8" fill="${k}"/></g><path d="M-2.800 8.600Q0 11 2.800 8.600" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/>`,
@@ -1823,7 +1826,7 @@ const QK = {
   tempest: ["shake", 3.3, 4], oil: ["stretch", 5.1, 1], link: ["look", 4.4, 6], net: ["spin", 6.2, 1], crush: ["thud", 4.3, 0.14], cloud: ["hop", 4, 1.5],
   engi: ["look", 4.1, 5], spike: ["shake", 4.8, 3], taunt: ["shake", 2.8, 5], curse: ["look", 3.7, 8], clock: ["shake", 3, 2], rewind: ["spin", 6, -1],
   lava: ["thud", 5.6, 0.1], windwall: ["look", 4.6, 6], plague: ["shake", 3.6, 4], portal: ["stretch", 5.3, 1], arcane: ["look", 4.9, 6], cage: ["thud", 6.1, 0.08],
-  requiem: ["look", 5.4, 6], grave: ["stretch", 5.9, 1], bard: ["hop", 1.9, 1.8], mimic: ["look", 3.2, 7], launcher: ["thud", 5.2, 0.1], breaker: ["thud", 4.8, 0.12], pyro: ["hop", 3.2, 2.2], acro: ["hop", 2.2, 3], tailor: ["stretch", 3.8, 1], pinball: ["hop", 2.6, 2.2], gambler: ["hop", 2.8, 2], mini: ["hop", 2.4, 2.5], carpet: ["hop", 3.6, 2],
+  requiem: ["look", 5.4, 6], grave: ["stretch", 5.9, 1], bard: ["hop", 1.9, 1.8], mimic: ["look", 3.2, 7], launcher: ["thud", 5.2, 0.1], breaker: ["thud", 4.8, 0.12], pyro: ["hop", 3.2, 2.2], acro: ["hop", 2.2, 3], tailor: ["stretch", 3.8, 1], rail: ["stretch", 3, 1], pinball: ["hop", 2.6, 2.2], gambler: ["hop", 2.8, 2], mini: ["hop", 2.4, 2.5], carpet: ["hop", 3.6, 2],
   volley: ["look", 4, 6], blink: ["spin", 4.2, 1], tow: ["shake", 4.5, 3], gunner: ["look", 4.3, 5], shotgun: ["shake", 3.9, 4], boomer: ["spin", 5, 1]
 };
 const QD = { hop: 0.6, shake: 0.55, look: 1.5, stretch: 1, thud: 0.55, spin: 0.9 };
@@ -2569,6 +2572,7 @@ function push(o, f, force) {
 // ======== 전투: 피해 처리 · 사망 · 폭발 ========
 function hit(s, u, a, o = {}) {
   if (u.dead) return;
+  if (s && s.child && s.type == "jelly") a *= 0.6;
   // 묘지기 유예: 체력 1에서 한 번 더 맞으면 되살아나며 원혼 폭발
   if (u.gr > 0 && u.hp <= 1 && a > 0 && (!s || s.team !== u.team)) {
     graveRise(u);
@@ -5017,7 +5021,7 @@ const SK = {
     }
     v += kills * 25;
     if (enemiesNear(u, 60).length >= 2 && c.hpr < 0.45) return;
-    if (v < 42 && !(idleT(u) > 6 && fs.length >= 2)) return;
+    if (fs.length > 1 && v < 42 && !(idleT(u) > 6)) return;
     u.skr = null;
     const col = TC[u.team], CH = 1.0, VIO = "#9575cd";
     // 시전 연출: 시전자 주위로 번지는 보랏빛 파문과 떠오르는 영혼 입자, 모든 적 발밑에 회전하는 문양
@@ -5334,6 +5338,63 @@ const SK = {
         });
       });
     }, 0, first);
+  },
+  // 기관사: 철길이 깔리고 경고등이 깜빡인 뒤, 열차가 전장을 가로질러 들이받는다
+  rail(u, t, bd) {
+    const foes = sitCtx(u).foes.filter((o) => !(o.egg > 0));
+    const inLine = (o) => {
+      const d = Math.hypot(o.x - u.x, o.y - u.y) || 1, ux = (o.x - u.x) / d, uy = (o.y - u.y) / d;
+      return foes.filter((e) => Math.abs((e.x - o.x) * uy - (e.y - o.y) * ux) < 32).length;
+    };
+    const aim = bestOf(foes, inLine).o;
+    if (!aim) return;
+    u.skr = null;
+    return pre(u, 0.3, () => {
+      if (u.dead) return;
+      const d = Math.hypot(aim.x - u.x, aim.y - u.y) || 1, ux = (aim.x - u.x) / d, uy = (aim.y - u.y) / d;
+      const cx = aim.x, cy = aim.y, col = TC[u.team], deg = (Math.atan2(uy, ux) * 180 / Math.PI).toFixed(1);
+      const L = 520, WARN = 0.75, RUN = 1.15, END = WARN + RUN + 0.35;
+      const place = (p) => `translate(${(cx + ux * p).toFixed(1)} ${(cy + uy * p).toFixed(1)}) rotate(${deg})`;
+      // 철길
+      const rails = ce("g", {});
+      rails.innerHTML = `<path d="M${-L} 0H${L}" stroke="#6b4a32" stroke-width="34" stroke-dasharray="7 13"/><path d="M${-L} -11H${L}M${-L} 11H${L}" stroke="#c9d0de" stroke-width="3.5"/>` + [-90, 90].map((x) => `<circle cx="${x}" cy="-28" r="7" fill="#ff3b4e" stroke="#fff" stroke-width="2"/>`).join("");
+      rails.setAttribute("transform", place(0));
+      fx(rails, END, (k) => {
+        const tm = k * END;
+        rails.setAttribute("opacity", Math.min(0.9, tm * 5, (END - tm) * 3).toFixed(2));
+        for (const c of rails.querySelectorAll("circle")) c.setAttribute("opacity", tm < WARN && Math.floor(tm * 9) % 2 ? 0.2 : 1);
+      });
+      // 열차: 기관차 1량 + 객차 3량
+      const car = (x) => `<g transform="translate(${x} 0)"><rect x="-24" y="-17" width="46" height="34" rx="7" fill="${col}" stroke="#12131a" stroke-width="2.5"/>` + [-16, -3, 10].map((w) => `<rect x="${w}" y="-9" width="9" height="18" rx="2" fill="#ffe9a8"/>`).join("") + "</g>";
+      const tr = ce("g", {});
+      tr.innerHTML = car(-156) + car(-104) + car(-52) + `<path d="M22 -18L44 0L22 18Z" fill="#c9d0de" stroke="#12131a" stroke-width="2.5"/><rect x="-26" y="-20" width="50" height="40" rx="10" fill="${col}" stroke="#12131a" stroke-width="3"/><rect x="-22" y="-14" width="17" height="28" rx="4" fill="#12131a"/><circle cx="9" cy="0" r="9" fill="#2a2d38" stroke="#fff" stroke-width="2"/><circle cx="23" cy="0" r="5" fill="#fff6b0"/>`;
+      tr.setAttribute("opacity", 0);
+      const pos = (tm) => -L + Math.max(0, (tm - WARN) / RUN) * (L * 2 + 200);
+      fx(tr, END, (k) => {
+        const tm = k * END, p = pos(tm);
+        tr.setAttribute("opacity", tm < WARN ? 0 : Math.max(0, Math.min(1, (L + 60 - p + 150) / 100)).toFixed(2));
+        tr.setAttribute("transform", place(p));
+      });
+      const got = new Set();
+      for (let tm = WARN; tm < WARN + RUN; tm += 0.035) later(tm, () => {
+        const p = pos(tm), hx = cx + ux * p, hy = cy + uy * p;
+        if (hx < -20 || hx > W + 20 || hy < -20 || hy > H + 20) return;
+        shake = Math.max(shake, 3);
+        burst(hx - ux * 10, hy - uy * 10, "#cfd3de", 3, 70, 0.6, 4);
+        for (const o of units) {
+          if (o.dead || o.team === u.team || got.has(o)) continue;
+          const along = (o.x - hx) * ux + (o.y - hy) * uy, side = (o.x - hx) * -uy + (o.y - hy) * ux;
+          if (along > 40 || along < -40 || Math.abs(side) > o.r + 22) continue;
+          got.add(o);
+          hit(u, o, 21, { nr: 1 });
+          stn(o, 0.7);
+          const sg = side < 0 ? -1 : 1;
+          push(o, { x: o.x + uy * sg * 10 - ux * 6, y: o.y - ux * sg * 10 - uy * 6 }, 800);
+          burst(o.x, o.y, "#ffd166", 10, 180, 0.35, 2.4);
+          wave(o.x, o.y, 30, "#fff", 3);
+        }
+      });
+    }, 0, aim);
   },
   // 불꽃놀이: 폭죽이 터지면 나선형 불꽃 줄기가 뻗어 나가고, 줄기가 닿은 적은 살짝 밀리며 작은 피해가 우드드득 연달아 들어간다
   pyro(u, t, bd) {
@@ -7321,7 +7382,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ======== UI: 유닛 목록 · 정보 패널 ========
-const ROLE = { tailor: "봉합", dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래", mimic: "복제", launcher: "발사", gambler: "도박", breaker: "해체", pyro: "폭죽", acro: "콤보", pinball: "핀볼" };
+const ROLE = { rail: "돌파", tailor: "봉합", dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래", mimic: "복제", launcher: "발사", gambler: "도박", breaker: "해체", pyro: "폭죽", acro: "콤보", pinball: "핀볼" };
 const II = { und: '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3"/>', red: '<path d="M15 14l5-5-5-5M20 9H10a6 6 0 1 0 0 12h3"/>', rnd: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>', clr: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', ff: '<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', rs: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', ed: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>' };
 let tab = "u", lastBuff = null, dirty = false, lastTeam = -1, HS = [], hi = -1;
 const $$ = (s) => document.querySelectorAll(s), fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
@@ -8032,22 +8093,63 @@ commit();
   const el = document.createElement("div");
   el.id = "boot";
   el.innerHTML = `<style>
-#boot{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s;cursor:pointer;user-select:none;touch-action:none}
-#boot h1{margin:0;font-size:clamp(64px,18vw,104px);line-height:1;font-weight:900;letter-spacing:.06em;padding-left:.06em}
-#boot .vs{display:flex;width:min(70vw,280px);gap:12px;align-items:center;font-size:12px;font-weight:800}
-#boot .sd{flex:1;min-width:0}
-#boot .hp{position:relative;height:6px;margin-top:5px;background:#1c1c22;border-radius:3px;overflow:hidden}
-#boot .hp i,#boot .hp b{position:absolute;inset:0;transform-origin:left;will-change:transform}
-#boot .hp b{background:#fff;opacity:.75}
-#boot .sd+span+.sd .hp i,#boot .sd+span+.sd .hp b{transform-origin:right}
-#boot .st{width:min(90vw,380px,52vh);aspect-ratio:9/10;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse farthest-side,#000 86%,transparent);mask-image:radial-gradient(ellipse farthest-side,#000 86%,transparent)}
-#boot #field{display:block;width:100%;height:100%;background:#000}
+#boot{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6vh,22px);overflow:hidden;transition:opacity .45s;cursor:pointer;user-select:none;touch-action:none}
+#boot:before,#boot:after{content:"";position:absolute;top:20%;width:70vmax;height:70vmax;border-radius:50%;opacity:.2;pointer-events:none;animation:bglow 3s ease-in-out infinite alternate}
+#boot:before{right:62%;background:radial-gradient(${TC[0]},transparent 62%)}
+#boot:after{left:62%;background:radial-gradient(${TC[1]},transparent 62%);animation-delay:-1.5s}
+@keyframes bglow{to{opacity:.34}}
+@keyframes bin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes bshine{to{background-position:-100% 0}}
+#boot>*{position:relative;z-index:1;animation:bin .6s both}
+#boot h1{margin:0;font-size:clamp(68px,19vw,112px);line-height:1;font-weight:900;font-style:italic;letter-spacing:.04em;padding:0 .12em;background:linear-gradient(105deg,#fff 40%,#8d9ab8 50%,#fff 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bshine 2.4s .3s ease-in-out infinite}
+#boot .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;width:min(92vw,420px);animation-delay:.12s}
+#boot .vs>span{font-size:13px;font-weight:600;letter-spacing:.12em;color:#6f788c},3px 0 ${TC[1]}}
+#boot .sd{min-width:0;font-size:15px;font-weight:900}
+#boot .who{display:flex;align-items:center;gap:8px}
+#boot .sd+span+.sd .who{flex-direction:row-reverse}
+#boot .who small{display:block;font-size:11px;font-weight:600;color:#7d879c}
+#boot .bhp{position:relative;height:9px;margin-top:7px;background:#171a22;overflow:hidden;transform:skewX(-20deg)}
+#boot .sd+span+.sd .bhp{transform:skewX(20deg)}
+#boot .bhp i,#boot .bhp b{position:absolute;inset:0;transform-origin:left;will-change:transform}
+#boot .bhp b{background:#fff;opacity:.75}
+#boot .sd+span+.sd .bhp i,#boot .sd+span+.sd .bhp b{transform-origin:right}
+#boot .st{width:min(80vw,310px,36vh);aspect-ratio:9/10;pointer-events:none;border-radius:22px;background:radial-gradient(ellipse at center,#1a2033,#0e111b);overflow:hidden;animation-delay:.24s}
+#boot #field{display:block;width:100%;height:100%;background:transparent;}
 #boot #world>rect,#boot #world>path,#boot #world>circle,#boot #world>g[stroke],#boot #amb{display:none}
-#boot small{color:#666;font-size:11px}
-</style><h1>TFT</h1>
-<div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}">${D[k].n}<div class="hp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><small>화면을 누르면 건너뛰어요</small>`;
+#boot .tip{margin:0;width:min(86vw,370px);min-height:6.4em;font-size:13px;line-height:1.6;text-align:center;color:#c3cade;word-break:keep-all;transition:opacity .35s,transform .35s}
+#boot .tip b{display:block;margin-bottom:3px;color:#ffd166;font-size:14px}
+#boot .tip.out{opacity:0;transform:translateX(-28px)}
+#boot .tip.in{opacity:0;transform:translateX(28px);transition:none}
+#boot>small{color:#aab3c8;font-size:12px;padding:8px 18px;border-radius:99px;background:#141824}
+</style><div><h1>TFT</h1></div>
+<div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
+<div class="st"></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small>`;
   document.body.appendChild(el);
+  const TIPS = [
+    ["재봉사", "바늘 하나로 적을 넷까지 꿰어 한곳에 모읍니다. 뒤에 광역 유닛을 세워 두면, 모인 손님들을 정성껏 대접해 줄 겁니다."],
+    ["기관사", "경고등이 깜빡이면 곧 열차가 도착합니다. 줄을 잘 서는 적일수록 좋아하지만, 정작 태워 주지는 않습니다."],
+    ["묘지기", "쓰러져 가는 동료에게 잠깐의 유예를 선물합니다. 그때 한 번 더 건드린 적은, 벌떡 일어난 동료와 원혼을 함께 만나게 됩니다."],
+    ["연결", "다친 친구와 튼튼한 친구를 사슬로 묶어 피해를 절반씩 나눕니다. 튼튼한 친구의 동의는 따로 받지 않았습니다."],
+    ["악사", "상황에 맞춰 치유, 힘, 속도의 노래를 연주합니다. 신청곡은 받지 않지만 분위기 파악 하나는 확실합니다."],
+    ["진혼", "긴 주문 끝에 모든 적에게 죽음의 일격을 내립니다. 외우는 도중 말을 끊으면 처음부터 다시이니, 예의를 모르는 적을 조심하세요."],
+    ["젤리", "때릴수록 작은 젤리로 갈라집니다. 수는 늘었지만 주먹은 예전보다 훨씬 말랑해졌습니다."],
+    ["핀볼", "보시다시피 그냥 공입니다. 복잡한 생각은 하지 않습니다. 굴러가고, 부딪치고, 만족합니다."]
+  ];
+  const tipEl = el.querySelector(".tip"), tipT = tipEl.querySelector("b"), tipTx = tipEl.querySelector("span");
+  let tip = Math.random() * TIPS.length | 0;
+  const showTip = () => [tipT.textContent, tipTx.textContent] = TIPS[tip];
+  showTip();
+  const tipTimer = setInterval(() => {
+    if (!el.isConnected) return clearInterval(tipTimer);
+    tipEl.classList.add("out");
+    setTimeout(() => {
+      tip = (tip + 1) % TIPS.length;
+      showTip();
+      tipEl.classList.replace("out", "in");
+      void tipEl.offsetWidth;
+      tipEl.classList.remove("in");
+    }, 360);
+  }, 10000);
   // 진짜 전장을 잠시 로딩 창 안으로 옮겨 온다
   const home = svg.parentNode, next = svg.nextSibling;
   el.querySelector(".st").appendChild(svg);
@@ -8061,7 +8163,7 @@ commit();
   spd = 1;
   autoCam = false;
   setCam(W / 2, H / 2, FIT);
-  const bar = el.querySelectorAll(".hp i"), ghost = el.querySelectorAll(".hp b"), side = el.querySelectorAll(".sd"), t0 = performance.now();
+  const bar = el.querySelectorAll(".bhp i"), ghost = el.querySelectorAll(".bhp b"), side = el.querySelectorAll(".sd"), t0 = performance.now();
   const shown = [1, 1], trail = [1, 1], prev = [1, 1], hold = [0, 0], jolt = [0, 0];
   let prevT = t0, punch = 0;
   let endAt = 0, closed = false;
