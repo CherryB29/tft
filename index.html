@@ -1196,13 +1196,13 @@ const D = {
   bat: { n: "박쥐", hp: 64, spd: 70, dmg: 4, range: 6, acd: 0.35, sz: 0.85, skcd: 99, acc: 9, inh: ["vamp"], ai: ["weak", "orbit", 30, 60], of: 0.5, g: { h: 3, f: 0.2, w: 5 }, desc: "약한 적 주위를 날며 물어뜯고, 피를 빨아 체력을 회복해요" },
   laser: { aim: "turret", mz: 22, n: "광선", hp: 58, spd: 30, dmg: 0, range: 100, acd: 9, sz: 1.05, skcd: 4.6, acc: 6, ai: ["near", "kite", 75, 110], g: { w: 3, f: 0.05, h: 1 }, desc: "에너지를 모아 일직선으로 발사해요. 선 위의 적을 모두 관통해요" },
   counter: { n: "반격", hp: 110, spd: 36, dmg: 8, range: 6, acd: 1.5, sz: 1.1, skcd: 11, acc: 6, ai: ["near", "rush"], g: { q: 0.08, f: 0.05, w: 3 }, desc: "약 2.2초간 자세를 잡아요. 이 동안 날아오는 모든 투사체를 쏜 적에게 되돌려 보내고, 받는 피해가 50% 줄어요" },
-  bubble: { n: "거품", hp: 62, spd: 34, dmg: 4, range: 70, acd: 1.3, sz: 1, skcd: 5.5, acc: 7, ai: ["near", "kite", 45, 80], g: { h: 4, w: 3, f: 0.05 }, desc: "적을 거품에 가둬 1.9초간 움직이지 못하게 하고, 터질 때 피해를 줘요" },
+  bubble: { n: "거품", hp: 62, spd: 34, dmg: 4.6, range: 70, acd: 1.3, sz: 1, skcd: 5.5, acc: 7, ai: ["near", "kite", 45, 80], g: { h: 4, w: 3, f: 0.05 }, desc: "적을 거품에 가둬 1.9초간 움직이지 못하게 하고, 터질 때 피해를 줘요" },
   meteor: { n: "운석", hp: 48, spd: 30, dmg: 3, range: 90, acd: 1.5, sz: 1.05, skcd: 9, acc: 6, ai: ["cluster", "kite", 60, 100], g: { h: 3, w: 3, f: 0.05 }, desc: "하늘에서 운석 셋을 떨어뜨려 서로 다른 적을 폭격해요" },
-  frost: { n: "서리", hp: 65, spd: 32, dmg: 3, range: 80, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "바닥을 얼려 서리 지대를 만들어요. 안의 적은 느려지고 약간의 피해를 입어요" },
-  siren: { n: "매혹", hp: 60, spd: 34, dmg: 4, range: 90, acd: 1.4, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 60, 100], g: { h: 3, w: 3, f: 0.05 }, desc: "하트를 날려 적을 매혹해요. 매혹된 적은 공격하지 못하고 자신에게 걸어와요" },
-  shroom: { n: "혼란", hp: 70, spd: 30, dmg: 3, range: 80, acd: 1.4, sz: 1.05, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "포자 폭탄을 던져요. 혼란에 빠진 적은 엉뚱한 곳으로 움직이고 아무에게나 공격과 스킬을 써요" },
+  frost: { n: "서리", hp: 65, spd: 32, dmg: 5.3, range: 80, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "바닥을 얼려 서리 지대를 만들어요. 안의 적은 느려지고 약간의 피해를 입어요" },
+  siren: { n: "매혹", hp: 60, spd: 34, dmg: 4.6, range: 90, acd: 1.4, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 60, 100], g: { h: 3, w: 3, f: 0.05 }, desc: "하트를 날려 적을 매혹해요. 매혹된 적은 공격하지 못하고 자신에게 걸어와요" },
+  shroom: { n: "혼란", hp: 70, spd: 30, dmg: 4.6, range: 80, acd: 1.4, sz: 1.05, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "포자 폭탄을 던져요. 혼란에 빠진 적은 엉뚱한 곳으로 움직이고 아무에게나 공격과 스킬을 써요" },
   wraith: { n: "공포", hp: 72, spd: 42, dmg: 6.5, range: 6, acd: 1, sz: 1, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { h: 3.5, w: 4, f: 0.06 }, desc: "비명을 질러 주변 적을 공포에 빠뜨려요. 겁먹은 적은 공격하지 못하고 도망치며, 공포의 공격은 겁먹은 적에게 40% 더 아파요" },
-  mute: { n: "침묵", hp: 56, spd: 34, dmg: 4, range: 100, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "저주로 적의 입을 막아요. 침묵된 적은 스킬을 쓸 수 없고 기본 공격만 해요" },
+  mute: { n: "침묵", hp: 56, spd: 34, dmg: 5.3, range: 100, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "저주로 적의 입을 막아요. 침묵된 적은 스킬을 쓸 수 없고 기본 공격만 해요" },
   swap: { fs: 0.8, n: "교환", hp: 70, spd: 44, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 6, acc: 8, ai: ["back", "flank"], g: { b: 3, w: 6, f: 0.09 }, desc: "먼 적과 자리를 맞바꿔 내 진영 한가운데로 끌어들이고 기절시켜요" },
   sanct: { n: "성역", hp: 75, spd: 36, dmg: 2.6, range: 6, acd: 1, sz: 1, skcd: 8, acc: 7, ai: ["near", "guard"], g: { h: 3, w: 3, f: 0.05 }, desc: "다친 아군 발밑에 성역을 펼쳐, 머무는 동안 천천히 회복시켜요" },
   reaper: { n: "처형자", hp: 77, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 15% 이하의 적에게 순간 도약해 처형해요. 처형하면 체력을 조금 회복하고 주변 적에게 약간의 피해를 입히며 스킬 쿨다운이 초기화돼요" },
@@ -1211,21 +1211,21 @@ const D = {
   volley: { aim: "body", n: "속사", hp: 50, spd: 38, dmg: 4, range: 120, acd: 1.1, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 90, 130], g: { w: 5, f: 0.06, h: 1 }, desc: "화살을 4연발로 연달아 쏘고, 가까워지면 물러나요" },
   blink: { fs: 0.6, aim: "body", n: "점프", hp: 55, spd: 50, dmg: 10, range: 6, acd: 0.7, sz: 1, skcd: 6, acc: 10, dg: 1, ai: ["back", "flank"], g: { b: 6, q: 0.1, f: 0.07 }, desc: "공중으로 도약해 뒤쪽의 적에게 내려찍고, 착지 지점 주변을 광역으로 타격해요" },
   twister: { n: "돌풍", hp: 68, spd: 34, dmg: 4, range: 70, acd: 1, sz: 1, skcd: 6.5, acc: 7, ai: ["cluster", "kite", 45, 80], g: { h: 3, w: 5, f: 0.06 }, desc: "움직이는 회오리를 날려요. 휘말린 적은 빨려 들어가며 피해를 입고, 끝날 때 멀리 날아가요" },
-  tide: { n: "젖음", hp: 62, spd: 36, dmg: 3, range: 100, acd: 1.2, sz: 1, skcd: 8, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "물풍선으로 적을 흠뻑 적셔요. 젖은 적은 전기에 1.5배 피해+감전, 얼음에 얼어붙고, 불은 꺼져요. 불·용암 지대도 꺼요" },
+  tide: { n: "젖음", hp: 62, spd: 36, dmg: 4.6, range: 100, acd: 1.2, sz: 1, skcd: 8, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "물풍선으로 적을 흠뻑 적셔요. 젖은 적은 전기에 1.5배 피해+감전, 얼음에 얼어붙고, 불은 꺼져요. 불·용암 지대도 꺼요" },
   tempest: { n: "낙뢰", hp: 52, spd: 32, dmg: 4, range: 110, acd: 1.5, sz: 1, skcd: 8.5, acc: 6, ai: ["weak", "kite", 80, 120], g: { h: 3, w: 3, f: 0.05 }, desc: "젖은 적을 우선으로 최대 3명에게 벼락을 내려요. 젖은 적은 더 큰 피해를 받고 감전돼요" },
-  oil: { n: "기름", hp: 60, spd: 33, dmg: 3, range: 100, acd: 1.3, sz: 1, skcd: 9, acc: 6, ai: ["cluster", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "기름 웅덩이를 깔아 적을 느리게 해요. 불이나 용암, 화상 유닛이 닿으면 폭발적으로 불타올라요" },
+  oil: { n: "기름", hp: 60, spd: 33, dmg: 4.9, range: 100, acd: 1.3, sz: 1, skcd: 9, acc: 6, ai: ["cluster", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "기름 웅덩이를 깔아 적을 느리게 해요. 불이나 용암, 화상 유닛이 닿으면 폭발적으로 불타올라요" },
   link: { n: "연결", hp: 66, spd: 34, dmg: 2, range: 90, acd: 1.3, sz: 1, skcd: 14, acc: 6, ai: ["near", "kite", 60, 100], g: { h: 2, w: 3, f: 0.05 }, desc: "다친 아군과 튼튼한 아군을 9초간 연결하고 둘에게 보호막을 줘요. 연결된 동안 받는 피해의 절반을 서로 나눠 받아요" },
   tow: { aim: "body", mz: 14, n: "견인", hp: 64, spd: 34, dmg: 4, range: 100, acd: 1.3, sz: 1, skcd: 8, acc: 6, ai: ["back", "kite", 70, 110], g: { w: 6, f: 0.06 }, desc: "후방의 적을 사슬로 낚아채 가장 강한 근접 아군 앞으로 끌어와요. 끌려온 적은 기절하고, 아군은 바로 공격해요" },
-  net: { n: "포획", hp: 66, spd: 34, dmg: 3, range: 100, acd: 1.3, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "그물을 던져 적을 속박해요. 끌려오거나 제어당한 적은 침묵과 기절까지 걸려 완전히 잡혀요" },
-  crush: { n: "분쇄", hp: 125, spd: 32, dmg: 8, range: 6, acd: 1.1, sz: 1.15, skcd: 8, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.09, f: 0.05 }, desc: "붙잡힌 적(끌려오거나 제어당한 적)을 우선으로 들어 올려 적 무리 한복판에 내던져요. 맞은 적들은 튕겨 나가요" },
-  cloud: { n: "독안개", hp: 75, spd: 30, dmg: 3, range: 80, acd: 1.4, sz: 1.05, skcd: 6.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 3, w: 3, f: 0.05 }, desc: "독구름을 깔아요. 구름 안의 적은 중독되고, 구름을 벗어나도 잠시 독이 남아요" },
+  net: { n: "포획", hp: 66, spd: 34, dmg: 4.9, range: 100, acd: 1.3, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "그물을 던져 적을 속박해요. 끌려오거나 제어당한 적은 침묵과 기절까지 걸려 완전히 잡혀요" },
+  crush: { n: "분쇄", hp: 125, spd: 32, dmg: 7, range: 6, acd: 1.1, sz: 1.15, skcd: 10, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.09, f: 0.05 }, desc: "붙잡힌 적(끌려오거나 제어당한 적)을 우선으로 들어 올려 적 무리 한복판에 내던져요. 맞은 적들은 튕겨 나가요" },
+  cloud: { n: "독안개", hp: 75, spd: 30, dmg: 5.3, range: 80, acd: 1.4, sz: 1.05, skcd: 6.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 3, w: 3, f: 0.05 }, desc: "독구름을 깔아요. 구름 안의 적은 중독되고, 구름을 벗어나도 잠시 독이 남아요" },
   engi: { n: "공병", hp: 62, spd: 34, dmg: 6, range: 80, acd: 1, sz: 1, skcd: 6, acc: 7, ai: ["near", "kite", 55, 90], g: { b: 2, w: 4, f: 0.06 }, desc: "자동 포탑을 설치해요. 포탑은 최대 둘까지, 가까운 적을 쏘며 아주 천천히 적을 향해 나아가요. 아군을 향한 투사체 앞에 세워 대신 맞게 해요" },
   sentry: { aim: "turret", mz: 16, n: "포탑", hp: 40, spd: 0, dmg: 4, range: 130, acd: 0.55, sz: 0.9, skcd: 99, acc: 6, ai: ["near", "kite", 0, 999], desc: "" },
   spike: { n: "가시", hp: 82, spd: 36, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 5, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 5, f: 0.08 }, desc: "땅에서 가시를 일직선으로 솟구치게 해 지나는 길의 적을 밀어내요" },
   taunt: { n: "도발", hp: 110, spd: 30, dmg: 6, range: 6, acd: 1.2, sz: 1.2, skcd: 14, acc: 5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045 }, desc: "함성으로 주변 적의 시선을 끌고, 잠시 단단해져요" },
   gunner: { aim: "turret", mz: 22, n: "기관총", hp: 55, spd: 22, dmg: 1.6, range: 115, acd: 0.17, sz: 1.05, skcd: 99, acc: 5, ai: ["near", "kite", 85, 125], g: { w: 3, f: 0.04 }, desc: "느리지만 쉴 새 없이 총알을 난사해요" },
   shotgun: { aim: "turret", mz: 20, n: "산탄", hp: 80, spd: 40, dmg: 5, range: 6, acd: 0.9, sz: 1, skcd: 4, acc: 8, ai: ["near", "rush"], g: { b: 2, w: 4, f: 0.07 }, desc: "가까이 붙어 부채꼴로 산탄을 쏴요. 가까울수록 아파요" },
-  curse: { n: "저주", hp: 70, spd: 32, dmg: 5, range: 90, acd: 1.5, sz: 1, skcd: 5, acc: 6, ai: ["focus", "kite", 60, 100], g: { h: 3, w: 4, f: 0.05 }, desc: "적에게 저주 표식을 새겨, 한동안 받는 피해를 크게 늘려요" },
+  curse: { n: "저주", hp: 70, spd: 32, dmg: 5.7, range: 90, acd: 1.5, sz: 1, skcd: 5, acc: 6, ai: ["focus", "kite", 60, 100], g: { h: 3, w: 4, f: 0.05 }, desc: "적에게 저주 표식을 새겨, 한동안 받는 피해를 크게 늘려요" },
   clock: { n: "시계", hp: 80, spd: 34, dmg: 0, range: 6, acd: 1, sz: 1, skcd: 7, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 4, f: 0.06 }, desc: "기본 공격을 하지 않아요. 시간이 뒤틀리는 영역을 펼치면 안의 적은 느려지고 아군은 빨라져요. 돌아가는 시계 바늘에 닿은 적은 약한 피해를 입어요" },
   rewind: { n: "회귀", hp: 75, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 18, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
   lava: { n: "용암", hp: 100, spd: 40, dmg: 7, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, lava: 1, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.08, f: 0.06 }, desc: "지나온 자리에 용암을 남겨, 밟은 적을 불태워요" },
@@ -1233,7 +1233,7 @@ const D = {
   plague: { n: "역병", hp: 52, spd: 40, dmg: 1.7, range: 115, acd: 0.8, sz: 0.95, skcd: 7.5, acc: 7, inh: ["poison"], ai: ["near", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "독 묻은 침으로 중독시켜요. 전염으로 중독된 적들을 한꺼번에 터뜨리고, 독을 주변 적에게 옮겨요" },
   portal: { n: "차원문", hp: 82, spd: 34, dmg: 3, range: 100, acd: 1.2, sz: 1, skcd: 12, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "차원문을 열고 잠시 뒤 자신과 주변 아군을 한꺼번에 이동시켜요. 불리하면 안전한 곳으로 빠지고, 흩어졌으면 아군에게 합류하고, 유리하면 적 한가운데로 뛰어들어요" },
   arcane: { n: "비전사", hp: 62, spd: 46, dmg: 3.9, range: 125, acd: 0.85, sz: 0.98, skcd: 6.5, acc: 8, ai: ["weak", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "비전 이동으로 짧게 점멸하며 가장 가까운 적에게 유도탄을 쏴요. 위험하면 뒤나 옆으로 피하고, 유리하면 앞으로 파고들어요" },
-  cage: { n: "결계", hp: 70, spd: 34, dmg: 3.5, range: 105, acd: 1.1, sz: 1, skcd: 11, acc: 7, ai: ["cluster", "kite", 75, 115], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적 무리를 둘러싸는 결계를 3.2초간 펼쳐요. 결계의 경계에 닿은 적은 안으로 들어가든 나가든 1.4초간 기절해요" },
+  cage: { n: "결계", hp: 70, spd: 34, dmg: 3.9, range: 105, acd: 1.1, sz: 1, skcd: 11, acc: 7, ai: ["cluster", "kite", 75, 115], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적 무리를 둘러싸는 결계를 3.2초간 펼쳐요. 결계의 경계에 닿은 적은 안으로 들어가든 나가든 1.4초간 기절해요" },
   requiem: { n: "진혼", hp: 66, spd: 32, dmg: 4, range: 110, acd: 1, sz: 1, skcd: 20, acc: 7, ai: ["weak", "kite", 80, 120], g: { h: 2.5, w: 3, f: 0.05 }, desc: "잠시 주문을 외운 뒤, 전장의 모든 적에게 죽음의 일격을 내려요. 이미 다친 적일수록 더 아프고, 맞은 적은 5초간 쇠약해져 입히는 피해가 25% 줄고 받는 회복이 절반이 돼요. 주문을 외우는 동안 제어당하면 끊겨요" },
   grave: { n: "묘지기", hp: 78, spd: 36, dmg: 2.3, range: 90, acd: 1.1, sz: 1, skcd: 14, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "쓰러지기 직전의 아군에게 4초 죽음 유예를 걸어요. 체력 1에서 한 번 더 공격받으면 체력 40%로 되살아나며 원혼이 폭발해 주변 적에게 피해와 기절을 줘요" },
   bard: { n: "악사", hp: 70, spd: 38, dmg: 2, range: 90, acd: 1, sz: 0.98, skcd: 9, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "상황에 맞는 노래를 크게 연주해 주변 아군을 도와요. 치유의 노래(체력 14 회복), 힘의 노래(6초간 공격력 +25%), 속도의 노래(5초간 이동 속도 +70%)" },
@@ -4588,7 +4588,7 @@ const SK = {
       }
       for (const k of ["pre", "hop", "pl"]) c[k] = null;
       c.dash = c.spin = c.slam = c.stun = 0;
-      hit(u, c, 6, { nr: 1 });
+      hit(u, c, 4, { nr: 1 });
       wave(c.x, c.y, c.r + 14, "#fff", 2);
       hopTo(c, lx, ly, 0.55, 52, (v) => {
         wave(v.x, v.y, 40, TC[u.team], 2.5);
@@ -4596,10 +4596,10 @@ const SK = {
         cracks(v.x, v.y + v.r * 0.6, 26);
         shake = Math.max(shake, 3.5);
         hstop(0.05);
-        hit(u, v, 18, { nr: 1 });
-        stn(v, 0.7);
+        hit(u, v, 12, { nr: 1 });
+        stn(v, 0.5);
         for (const e of near(v.x, v.y, u.team, 38)) if (e !== v) {
-          hit(u, e, 12, { nr: 1 });
+          hit(u, e, 8, { nr: 1 });
           push(e, v, 170);
           stn(e, 0.4);
         }
@@ -4680,8 +4680,8 @@ const SK = {
       zone(u.x + dx * 30, u.y + dy * 30, u, 44, 3.6, "#cfd8e8", (o, z) => {
         if (o.team === z.team) return;
         const ex = z.x - o.x, ey = z.y - o.y, d = Math.hypot(ex, ey) || 1;
-        o.kx += ex / d * 70 - ey / d * 90;
-        o.ky += ey / d * 70 + ex / d * 90;
+        o.kx += ex / d * 170 - ey / d * 80;
+        o.ky += ey / d * 170 + ex / d * 80;
         dmgT(o, 0.4, "#e8eef8", z.src);
         o.sq = 0.2;
       }, 1, "tornado", { iv: 0.1, mv: [dx * 55, dy * 55], end: (z) => {
@@ -4694,6 +4694,7 @@ const SK = {
           stn(o, 0.5);
         }
       } });
+      ZN[ZN.length - 1].pull = 130;
       wave(u.x, u.y, 36, "#cfd8e8", 2);
       burst(u.x + dx * 20, u.y + dy * 20, "#e8eef8", 10, 150, 0.4, 2);
       u.bounce = 0.3;
@@ -6954,6 +6955,14 @@ function step(dt) {
         z.y = z.fo.y;
       }
     }
+    if (z.pull) for (const o of units) {
+      if (o.dead || o.team === z.team || o.egg > 0) continue;
+      const ex = z.x - o.x, ey = z.y - o.y, d = Math.hypot(ex, ey);
+      if (d > z.r && d < z.pull) {
+        o.kx += ex / d * 1100 * dt;
+        o.ky += ey / d * 1100 * dt;
+      }
+    }
     if (z.mv) {
       z.x = Math.max(10, Math.min(W - 10, z.x + z.mv[0] * dt));
       z.y = Math.max(10, Math.min(H - 10, z.y + z.mv[1] * dt));
@@ -8093,7 +8102,7 @@ commit();
   const el = document.createElement("div");
   el.id = "boot";
   el.innerHTML = `<style>
-#boot{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6vh,22px);overflow:hidden;transition:opacity .45s;cursor:pointer;user-select:none;touch-action:none}
+#boot{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.2vh,20px);overflow:hidden;transition:opacity .45s;cursor:pointer;user-select:none;touch-action:none}
 #boot:before,#boot:after{content:"";position:absolute;top:20%;width:70vmax;height:70vmax;border-radius:50%;opacity:.2;pointer-events:none;animation:bglow 3s ease-in-out infinite alternate}
 #boot:before{right:62%;background:radial-gradient(${TC[0]},transparent 62%)}
 #boot:after{left:62%;background:radial-gradient(${TC[1]},transparent 62%);animation-delay:-1.5s}
@@ -8101,7 +8110,7 @@ commit();
 @keyframes bin{from{opacity:0;transform:translateY(14px) scale(.96)}}
 @keyframes bshine{to{background-position:-100% 0}}
 #boot>*{position:relative;z-index:1;animation:bin .6s both}
-#boot h1{margin:0;font-size:clamp(68px,19vw,112px);line-height:1;font-weight:900;font-style:italic;letter-spacing:.04em;padding:0 .12em;background:linear-gradient(105deg,#fff 40%,#8d9ab8 50%,#fff 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bshine 2.4s .3s ease-in-out infinite}
+#boot h1{margin:0;font-size:clamp(132px,42vw,210px);filter:drop-shadow(2.5px 0 #e3e8f4) drop-shadow(-2.5px 0 #e3e8f4);line-height:1;font-weight:900;font-style:italic;letter-spacing:.04em;padding:0 .12em;background:linear-gradient(105deg,#fff 40%,#8d9ab8 50%,#fff 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bshine 2.4s .3s ease-in-out infinite}
 #boot .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;width:min(92vw,420px);animation-delay:.12s}
 #boot .vs>span{font-size:13px;font-weight:600;letter-spacing:.12em;color:#6f788c},3px 0 ${TC[1]}}
 #boot .sd{min-width:0;font-size:15px;font-weight:900}
@@ -8109,18 +8118,20 @@ commit();
 #boot .sd+span+.sd .who{flex-direction:row-reverse}
 #boot .who small{display:block;font-size:11px;font-weight:600;color:#7d879c}
 #boot .bhp{position:relative;height:9px;margin-top:7px;background:#171a22;overflow:hidden;transform:skewX(-20deg)}
-#boot .sd+span+.sd .bhp{transform:skewX(20deg)}
+#boot .sd+span+.sd .bhp{transform:skewX(20deg);margin-left:auto}
 #boot .bhp i,#boot .bhp b{position:absolute;inset:0;transform-origin:left;will-change:transform}
 #boot .bhp b{background:#fff;opacity:.75}
 #boot .sd+span+.sd .bhp i,#boot .sd+span+.sd .bhp b{transform-origin:right}
-#boot .st{width:min(80vw,310px,36vh);aspect-ratio:9/10;pointer-events:none;border-radius:22px;background:radial-gradient(ellipse at center,#1a2033,#0e111b);overflow:hidden;animation-delay:.24s}
+#boot .st{width:min(80vw,310px,27vh);aspect-ratio:9/10;pointer-events:none;border-radius:22px;background:radial-gradient(ellipse at center,#1a2033,#0e111b);overflow:hidden;animation-delay:.24s}
 #boot #field{display:block;width:100%;height:100%;background:transparent;}
 #boot #world>rect,#boot #world>path,#boot #world>circle,#boot #world>g[stroke],#boot #amb{display:none}
-#boot .tip{margin:0;width:min(86vw,370px);min-height:6.4em;font-size:13px;line-height:1.6;text-align:center;color:#c3cade;word-break:keep-all;transition:opacity .35s,transform .35s}
+#boot .tip{margin:0;width:min(86vw,370px);min-height:6.4em;font-size:13px;line-height:1.6;text-align:center;color:#c3cade;word-break:keep-all;transition:opacity .6s ease,transform .6s ease}
+#boot>.tip{animation:none}
 #boot .tip b{display:block;margin-bottom:3px;color:#ffd166;font-size:14px}
-#boot .tip.out{opacity:0;transform:translateX(-28px)}
-#boot .tip.in{opacity:0;transform:translateX(28px);transition:none}
+#boot .tip.out{opacity:0;transform:translateY(-12px)}
+#boot .tip.in{opacity:0;transform:translateY(12px);transition:none}
 #boot>small{color:#aab3c8;font-size:12px;padding:8px 18px;border-radius:99px;background:#141824}
+#boot>div:first-of-type{margin-top:3vh}
 </style><div><h1>TFT</h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
 <div class="st"></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small>`;
@@ -8215,7 +8226,7 @@ commit();
       tipEl.classList.replace("out", "in");
       void tipEl.offsetWidth;
       tipEl.classList.remove("in");
-    }, 360);
+    }, 620);
   }, 10000);
   // 진짜 전장을 잠시 로딩 창 안으로 옮겨 온다
   const home = svg.parentNode, next = svg.nextSibling;
