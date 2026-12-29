@@ -1181,7 +1181,7 @@ const D = {
   hook: { aim: "body", mz: 20, n: "갈고리", hp: 70, spd: 40, dmg: 8, range: 80, acd: 0.9, sz: 1, skcd: 7, acc: 7, ai: ["back", "kite", 55, 90], g: { w: 12, f: 0.07 }, desc: "멀리 있는 적을 내 앞까지 끌어와 기절시키고 바로 때려요" },
   spin: { n: "회오리", hp: 100, spd: 38, dmg: 7, range: 6, acd: 1, sz: 1.1, skcd: 7.5, acc: 6, ai: ["near", "orbit", 28, 60], g: { w: 7, q: 0.08, f: 0.06 }, desc: "빙글빙글 맴돌다 회전하며 뛰어들어 베어요" },
   chain: { n: "번개", hp: 55, spd: 38, dmg: 7, range: 100, acd: 1.3, sz: 1, skcd: 5, acc: 7, ai: ["cluster", "kite", 70, 110], g: { b: 2, w: 6, f: 0.12 }, desc: "뭉친 적 사이로 번개를 튕겨 연쇄 감전시켜요" },
-  nova: { n: "파동", hp: 90, spd: 34, dmg: 6, range: 6, acd: 1.2, sz: 1.1, skcd: 6, acc: 6, ai: ["near", "skirm"], g: { q: 0.1, f: 0.04, h: 1 }, desc: "치고 빠지며 넓은 파동으로 적을 강하게 밀치고 아프게 때리며 느리게 해요" },
+  nova: { n: "파동", hp: 90, spd: 34, dmg: 5, range: 6, acd: 1.2, sz: 1.1, skcd: 6, acc: 6, ai: ["near", "skirm"], g: { q: 0.1, f: 0.04, h: 1 }, desc: "치고 빠지며 넓은 파동으로 적을 강하게 밀치고 아프게 때리며 느리게 해요" },
   trap: { n: "함정", hp: 60, spd: 40, dmg: 6, range: 6, acd: 1, sz: 1, skcd: 3.4, acc: 9, ai: ["near", "skirm"], g: { b: 3, w: 8, f: 0.14 }, desc: "치고 빠지며 지뢰를 깔아요. 밟으면 터지고 2초간 속박돼요" },
   orbit: { n: "수호", hp: 120, spd: 36, dmg: 0, range: 6, acd: 9, sz: 1.1, skcd: 8, acc: 6, ai: ["near", "rush"], g: { h: 2, f: 0.04 }, desc: "구슬 셋이 주위를 돌며 닿는 적을 튕겨내요" },
   leech: { n: "흡수", hp: 58, spd: 36, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 9, acc: 7, ai: ["weak", "orbit", 35, 75], g: { q: 0.16, f: 0.06 }, desc: "약한 적에게 줄을 이어 체력을 빨아 내 체력으로 채워요" },
@@ -1190,7 +1190,7 @@ const D = {
   aegis: { n: "방패수", hp: 125, spd: 34, dmg: 3.9, range: 6, acd: 1, sz: 1.15, skcd: 11, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.045, h: 1 }, desc: "위험한 아군에게 얇은 보호막을 씌워 줘요" },
   assassin: { fs: 0.3, aim: "body", n: "암살자", hp: 50, spd: 60, dmg: 7, range: 6, acd: 0.55, sz: 0.9, skcd: 9, acc: 11, dg: 1, ai: ["back", "flank"], g: { w: 8, f: 0.1, b: 2 }, desc: "모습을 감추고 뒤를 노려요. 은신 중 첫 공격은 약 3.6배 피해" },
   mortar: { aim: "turret", mz: 26, n: "포격", hp: 60, spd: 26, dmg: 4, range: 110, acd: 1.6, sz: 1.1, skcd: 5.5, acc: 5, ai: ["cluster", "kite", 80, 120], g: { b: 1.5, q: 0.07, f: 0.04, du: 1 }, desc: "포탄을 쏘아 올려 뭉친 적을 폭격해요" },
-  magnet: { n: "중력", hp: 108, spd: 30, dmg: 6, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "넓은 중력장으로 적을 강하게 끌어모은 뒤 터뜨려요" },
+  magnet: { n: "중력", hp: 108, spd: 30, dmg: 5, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "넓은 중력장으로 적을 강하게 끌어모은 뒤 터뜨려요" },
   jelly: { n: "젤리", hp: 115, spd: 40, dmg: 3, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, ai: ["near", "rush"], g: { q: 0.22, f: 0.07 }, desc: "맞을수록 작은 젤리로 갈라져 튀어나와요" },
   boomer: { aim: "body", mz: 8, n: "부메랑", hp: 44, spd: 38, dmg: 3.4, range: 90, acd: 1.5, sz: 1, skcd: 4.6, acc: 8, dg: 1, ai: ["near", "kite", 60, 100], g: { w: 10, f: 0.07 }, desc: "부메랑을 던져 오가는 길의 적을 두 번 베어요" },
   bat: { n: "박쥐", hp: 64, spd: 70, dmg: 3, range: 6, acd: 0.35, sz: 0.85, skcd: 99, acc: 9, inh: ["vamp"], ai: ["weak", "orbit", 30, 60], of: 0.5, g: { h: 3, f: 0.2, w: 5 }, desc: "약한 적 주위를 날며 물어뜯고, 피를 빨아 체력을 회복해요" },
@@ -1227,7 +1227,7 @@ const D = {
   shotgun: { aim: "turret", mz: 20, n: "산탄", hp: 80, spd: 40, dmg: 5, range: 6, acd: 0.9, sz: 1, skcd: 4, acc: 8, ai: ["near", "rush"], g: { b: 2, w: 4, f: 0.07 }, desc: "가까이 붙어 부채꼴로 산탄을 쏴요. 가까울수록 아파요" },
   curse: { n: "저주", hp: 70, spd: 32, dmg: 5.7, range: 90, acd: 1.5, sz: 1, skcd: 5, acc: 6, ai: ["focus", "kite", 60, 100], g: { h: 3, w: 4, f: 0.05 }, desc: "적에게 저주 표식을 새겨, 한동안 받는 피해를 크게 늘려요" },
   clock: { n: "시계", hp: 80, spd: 34, dmg: 0, range: 6, acd: 1, sz: 1, skcd: 7, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 4, f: 0.06 }, desc: "기본 공격을 하지 않아요. 시간이 뒤틀리는 영역을 펼치면 안의 적은 느려지고 아군은 빨라져요. 돌아가는 분침에 닿은 적은 피해를 입고 회전 방향으로 밀려나요" },
-  rewind: { n: "회귀", hp: 75, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 18, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
+  rewind: { n: "회귀", hp: 90, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 18, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
   lava: { n: "용암", hp: 100, spd: 40, dmg: 4.5, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, lava: 1, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.08, f: 0.06 }, desc: "지나온 자리에 용암을 남겨, 밟은 적을 불태워요" },
   windwall: { n: "풍벽", hp: 105, spd: 44, dmg: 4.5, range: 6, acd: 0.85, sz: 1.02, skcd: 8, acc: 7, ai: ["near", "rush"], g: { b: 2, w: 6, f: 0.07 }, desc: "아군 한 명에게 따라다니는 바람 보호막을 씌워요. 보호막은 날아오는 투사체를 모두 없애고, 보호받는 아군은 원거리 유닛에게도 거침없이 달려들어요" },
   plague: { n: "역병", hp: 52, spd: 40, dmg: 1.7, range: 115, acd: 0.8, sz: 0.95, skcd: 7.5, acc: 7, inh: ["poison"], ai: ["near", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "독 묻은 침으로 중독시켜요. 전염으로 중독된 적들을 한꺼번에 터뜨리고, 독을 주변 적에게 옮겨요" },
@@ -3441,8 +3441,9 @@ function swingStep(u, dt) {
     u.oy = -Math.sin(b.a) * 4 * e;
     if (near && Math.hypot(near.x - u.x, near.y - u.y) > 34) {
       const d = Math.hypot(near.x - u.x, near.y - u.y);
-      u.x += (near.x - u.x) / d * 22 * dt;
-      u.y += (near.y - u.y) / d * 22 * dt;
+      const v = u.d.spd * SPD * (u.slow > 0 ? 0.5 : 1);
+      u.x += (near.x - u.x) / d * v * dt;
+      u.y += (near.y - u.y) / d * v * dt;
     }
     // 빠르게 돌아도 빠뜨리지 않도록 지나간 각도를 잘게 나눠 판정
     const n = Math.max(1, Math.ceil((b.a - a0) / 0.45));
@@ -4258,7 +4259,7 @@ const SK = {
       zoom = Math.max(zoom, 0.5);
       u.bounce = 0.3;
       for (const o of enemiesNear(u, 105)) {
-        hit(u, o, 17);
+        hit(u, o, 14);
         push(o, u, 330);
         o.slow = Math.max(o.slow, 1.8);
       }
@@ -7448,7 +7449,7 @@ function step(dt) {
         zoom = Math.max(zoom, 0.6);
         hstop(0.05);
         for (const o of enemiesNear(u, 64)) {
-          hit(u, o, 14);
+          hit(u, o, 11);
           push(o, u, 320);
         }
       }
@@ -9068,7 +9069,7 @@ MOB.add("swallow");
 #boot>div:first-of-type{margin-top:3vh}
 </style><div><h1 aria-label="TFT"><svg viewBox="-4 -4 382 144"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff"/><stop offset=".36" stop-color="#c9d2e6"/><stop offset=".52" stop-color="#7d89a8"/><stop offset=".68" stop-color="#eef2fc"/><stop offset=".95" stop-color="#9aa5c0"/></linearGradient><linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="420 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs><g transform="translate(30 0) skewX(-12)">${["#3b4358 translate(0 5)", "url(#bm)", "url(#bs)"].map((v) => { const [f, ...t] = v.split(" "); return `<path transform="${t.join(" ")}" fill="${f}" d="M0 0H112V40H79V132H33V40H0ZM122 0H220V38H168V52H210V88H168V132H122ZM228 0H340V40H307V132H261V40H228Z"/>`; }).join("")}</g></svg></h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v1.5</span>`;
+<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v1.6</span>`;
   document.body.appendChild(el);
   // 유닛별 팁: 지금 싸우는 두 유닛부터 보여주고, 나머지는 섞어서 전부 돌린다
   const TIPS = {
