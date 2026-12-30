@@ -1173,91 +1173,92 @@ const W = 560, H = 640, BACK = new Set(["banner", "sanct", "heal", "snipe", "sum
 // ======== 유닛 데이터 (체력/속도/공격/AI 성향) ========
 const D = {
   dash: { aim: "body", n: "돌진", hp: 85, spd: 42, dmg: 9, range: 6, acd: 0.8, sz: 1, skcd: 4, acc: 8, dg: 1, ai: ["near", "rush"], g: { q: 0.05, f: 0.05 }, desc: "웅크렸다가 적에게 쏜살같이 돌진해 들이받아요" },
-  tank: { n: "방벽", hp: 220, spd: 28, dmg: 4.8, range: 6, acd: 1.3, sz: 1.35, skcd: 8.5, acc: 4.5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045, du: 1 }, desc: "도약해 내려찍어 주변을 날려 기절시키고 단단해져요" },
+  tank: { n: "방벽", hp: 220, spd: 28, dmg: 4.8, range: 6, acd: 1.3, sz: 1.35, skcd: 7.5, acc: 4.5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045, du: 1 }, desc: "도약해 내려찍어 주변을 날려 기절시키고 단단해져요" },
   snipe: { aim: "turret", mz: 28, n: "저격", hp: 45, spd: 36, dmg: 7, range: 140, acd: 1.4, sz: 1, skcd: 8.5, acc: 7, ai: ["focus", "kite", 110, 150], g: { w: 5, f: 0.06, h: 1.5 }, desc: "아군이 노리는 적을 멀리서 쏘고, 다가오면 물러나요" },
-  heal: { n: "치유", hp: 65, spd: 44, dmg: 3.2, range: 80, acd: 1, sz: 1, skcd: 4.8, acc: 7, ai: ["near", "guard"], g: { h: 3.5, w: 3, f: 0.05 }, desc: "다친 아군을 따라다니며 회복시키고 상태이상을 씻어줘요" },
-  summon: { n: "소환", hp: 54, spd: 32, dmg: 5, range: 60, acd: 1.2, sz: 1, skcd: 10, acc: 7, ai: ["near", "kite", 45, 70], g: { h: 3, w: 3, f: 0.05 }, desc: "거리를 두고 작은 도형 셋을 불러내요" },
+  heal: { n: "치유", hp: 65, spd: 44, dmg: 3.2, range: 80, acd: 1, sz: 1, skcd: 4, acc: 7, ai: ["near", "guard"], g: { h: 3.5, w: 3, f: 0.05 }, desc: "다친 아군을 따라다니며 회복시키고 상태이상을 씻어줘요" },
+  summon: { n: "소환", hp: 54, spd: 32, dmg: 5, range: 60, acd: 1.2, sz: 1, skcd: 8.5, acc: 7, ai: ["near", "kite", 45, 70], g: { h: 3, w: 3, f: 0.05 }, desc: "거리를 두고 작은 도형 셋을 불러내요" },
   bomb: { n: "폭탄", hp: 40, spd: 75, dmg: 0, range: 6, acd: 9, sz: 0.9, skcd: 99, acc: 9, ai: ["cluster", "rush"], g: { b: 4, w: 9, q: 0.08, f: 0.12 }, desc: "적이 뭉친 곳으로 달려가 자폭해요" },
   hook: { aim: "body", mz: 20, n: "갈고리", hp: 70, spd: 40, dmg: 8, range: 80, acd: 0.9, sz: 1, skcd: 7, acc: 7, ai: ["back", "kite", 55, 90], g: { w: 12, f: 0.07 }, desc: "멀리 있는 적을 내 앞까지 끌어와 기절시키고 바로 때려요" },
-  spin: { n: "회오리", hp: 100, spd: 38, dmg: 7, range: 6, acd: 1, sz: 1.1, skcd: 7.5, acc: 6, ai: ["near", "orbit", 28, 60], g: { w: 7, q: 0.08, f: 0.06 }, desc: "빙글빙글 맴돌다 회전하며 뛰어들어 베어요" },
-  chain: { n: "번개", hp: 55, spd: 38, dmg: 7, range: 100, acd: 1.3, sz: 1, skcd: 5, acc: 7, ai: ["cluster", "kite", 70, 110], g: { b: 2, w: 6, f: 0.12 }, desc: "뭉친 적 사이로 번개를 튕겨 연쇄 감전시켜요" },
-  nova: { n: "파동", hp: 90, spd: 34, dmg: 5, range: 6, acd: 1.2, sz: 1.1, skcd: 6, acc: 6, ai: ["near", "skirm"], g: { q: 0.1, f: 0.04, h: 1 }, desc: "치고 빠지며 넓은 파동으로 적을 강하게 밀치고 아프게 때리며 느리게 해요" },
+  spin: { n: "회오리", hp: 100, spd: 38, dmg: 7, range: 6, acd: 1, sz: 1.1, skcd: 6.5, acc: 6, ai: ["near", "orbit", 28, 60], g: { w: 7, q: 0.08, f: 0.06 }, desc: "빙글빙글 맴돌다 회전하며 뛰어들어 베어요" },
+  chain: { n: "번개", hp: 55, spd: 38, dmg: 7, range: 100, acd: 1.3, sz: 1, skcd: 4.5, acc: 7, ai: ["cluster", "kite", 70, 110], g: { b: 2, w: 6, f: 0.12 }, desc: "뭉친 적 사이로 번개를 튕겨 연쇄 감전시켜요" },
+  nova: { n: "파동", hp: 90, spd: 34, dmg: 5, range: 6, acd: 1.2, sz: 1.1, skcd: 5, acc: 6, ai: ["near", "skirm"], g: { q: 0.1, f: 0.04, h: 1 }, desc: "치고 빠지며 넓은 파동으로 적을 강하게 밀치고 아프게 때리며 느리게 해요" },
   trap: { n: "함정", hp: 60, spd: 40, dmg: 6, range: 6, acd: 1, sz: 1, skcd: 3.4, acc: 9, ai: ["near", "skirm"], g: { b: 3, w: 8, f: 0.14 }, desc: "치고 빠지며 지뢰를 깔아요. 밟으면 터지고 2초간 속박돼요" },
-  orbit: { n: "수호", hp: 120, spd: 36, dmg: 0, range: 6, acd: 9, sz: 1.1, skcd: 8, acc: 6, ai: ["near", "rush"], g: { h: 2, f: 0.04 }, desc: "구슬 셋이 주위를 돌며 닿는 적을 튕겨내요" },
-  leech: { n: "흡수", hp: 58, spd: 36, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 9, acc: 7, ai: ["weak", "orbit", 35, 75], g: { q: 0.16, f: 0.06 }, desc: "약한 적에게 줄을 이어 체력을 빨아 내 체력으로 채워요" },
-  berserk: { n: "광전사", hp: 76, spd: 40, dmg: 6, range: 6, acd: 0.8, sz: 1.1, skcd: 12, acc: 7, ai: ["weak", "rush"], g: { b: 4, w: 6, q: 0.1, f: 0.08, du: 1 }, desc: "체력이 줄수록 빨라지고 강해져요. 함성으로 아군 가속" },
+  orbit: { n: "수호", hp: 120, spd: 36, dmg: 0, range: 6, acd: 9, sz: 1.1, skcd: 7, acc: 6, ai: ["near", "rush"], g: { h: 2, f: 0.04 }, desc: "구슬 셋이 주위를 돌며 닿는 적을 튕겨내요" },
+  leech: { n: "흡수", hp: 58, spd: 36, dmg: 4, range: 6, acd: 1, sz: 1, skcd: 8, acc: 7, ai: ["weak", "orbit", 35, 75], g: { q: 0.16, f: 0.06 }, desc: "약한 적에게 줄을 이어 체력을 빨아 내 체력으로 채워요" },
+  berserk: { n: "광전사", hp: 76, spd: 40, dmg: 6, range: 6, acd: 0.8, sz: 1.1, skcd: 8.5, acc: 7, ai: ["weak", "rush"], g: { b: 4, w: 6, q: 0.1, f: 0.08, du: 1 }, desc: "체력이 줄수록 빨라지고 강해져요. 함성으로 아군 가속" },
   phoenix: { aim: "body", n: "불사조", hp: 52, spd: 45, dmg: 6, range: 6, acd: 0.94, sz: 1, skcd: 7.5, acc: 8, inh: ["fire"], ai: ["near", "flank"], g: { b: 4, h: 3, w: 4, f: 0.06 }, desc: "불꽃 공격. 처음 죽으면 알로 변하고, 알이 3초 버티면 폭발하며 약해진 모습으로 부활해요" },
-  aegis: { n: "방패수", hp: 125, spd: 34, dmg: 3.9, range: 6, acd: 1, sz: 1.15, skcd: 11, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.045, h: 1 }, desc: "위험한 아군에게 얇은 보호막을 씌워 줘요" },
+  aegis: { n: "방패수", hp: 125, spd: 34, dmg: 3.9, range: 6, acd: 1, sz: 1.15, skcd: 8.5, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.045, h: 1 }, desc: "위험한 아군에게 얇은 보호막을 씌워 줘요" },
   assassin: { fs: 0.3, aim: "body", n: "암살자", hp: 50, spd: 60, dmg: 7, range: 6, acd: 0.55, sz: 0.9, skcd: 9, acc: 11, dg: 1, ai: ["back", "flank"], g: { w: 8, f: 0.1, b: 2 }, desc: "모습을 감추고 뒤를 노려요. 은신 중 첫 공격은 약 3.6배 피해" },
   mortar: { aim: "turret", mz: 26, n: "포격", hp: 60, spd: 26, dmg: 4, range: 110, acd: 1.6, sz: 1.1, skcd: 5.5, acc: 5, ai: ["cluster", "kite", 80, 120], g: { b: 1.5, q: 0.07, f: 0.04, du: 1 }, desc: "포탄을 쏘아 올려 뭉친 적을 폭격해요" },
-  magnet: { n: "중력", hp: 108, spd: 30, dmg: 5, range: 6, acd: 1, sz: 1.1, skcd: 9, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "넓은 중력장으로 적을 강하게 끌어모은 뒤 터뜨려요" },
+  magnet: { n: "중력", hp: 108, spd: 30, dmg: 5, range: 6, acd: 1, sz: 1.1, skcd: 8, acc: 5, ai: ["cluster", "rush"], g: { h: 3, f: 0.05 }, desc: "넓은 중력장으로 적을 강하게 끌어모은 뒤 터뜨려요" },
   jelly: { n: "젤리", hp: 115, spd: 40, dmg: 3, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, ai: ["near", "rush"], g: { q: 0.22, f: 0.07 }, desc: "맞을수록 작은 젤리로 갈라져 튀어나와요" },
   boomer: { aim: "body", mz: 8, n: "부메랑", hp: 44, spd: 38, dmg: 3.4, range: 90, acd: 1.5, sz: 1, skcd: 4.6, acc: 8, dg: 1, ai: ["near", "kite", 60, 100], g: { w: 10, f: 0.07 }, desc: "부메랑을 던져 오가는 길의 적을 두 번 베어요" },
   bat: { n: "박쥐", hp: 64, spd: 70, dmg: 3, range: 6, acd: 0.35, sz: 0.85, skcd: 99, acc: 9, inh: ["vamp"], ai: ["weak", "orbit", 30, 60], of: 0.5, g: { h: 3, f: 0.2, w: 5 }, desc: "약한 적 주위를 날며 물어뜯고, 피를 빨아 체력을 회복해요" },
   laser: { aim: "turret", mz: 22, n: "광선", hp: 58, spd: 30, dmg: 0, range: 100, acd: 9, sz: 1.05, skcd: 4.6, acc: 6, ai: ["near", "kite", 75, 110], g: { w: 3, f: 0.05, h: 1 }, desc: "에너지를 모아 일직선으로 발사해요. 선 위의 적을 모두 관통해요" },
-  counter: { n: "반격", hp: 110, spd: 36, dmg: 8, range: 6, acd: 1.5, sz: 1.1, skcd: 11, acc: 6, ai: ["near", "rush"], g: { q: 0.08, f: 0.05, w: 3 }, desc: "약 2.2초간 자세를 잡아요. 이 동안 날아오는 모든 투사체를 쏜 적에게 되돌려 보내고, 받는 피해가 50% 줄어요" },
+  counter: { n: "반격", hp: 110, spd: 36, dmg: 8, range: 6, acd: 1.5, sz: 1.1, skcd: 8.5, acc: 6, ai: ["near", "rush"], g: { q: 0.08, f: 0.05, w: 3 }, desc: "약 2.2초간 자세를 잡아요. 이 동안 날아오는 모든 투사체를 쏜 적에게 되돌려 보내고, 받는 피해가 50% 줄어요" },
   bubble: { n: "거품", hp: 62, spd: 34, dmg: 4.6, range: 70, acd: 1.3, sz: 1, skcd: 7, acc: 7, ai: ["near", "kite", 45, 80], g: { h: 4, w: 3, f: 0.05 }, desc: "적을 거품에 가둬 1.9초간 움직이지 못하게 하고, 터질 때 피해를 줘요" },
-  meteor: { n: "운석", hp: 48, spd: 30, dmg: 3, range: 90, acd: 1.5, sz: 1.05, skcd: 9, acc: 6, ai: ["cluster", "kite", 60, 100], g: { h: 3, w: 3, f: 0.05 }, desc: "하늘에서 운석 셋을 떨어뜨려 서로 다른 적을 폭격해요" },
-  frost: { n: "서리", hp: 65, spd: 32, dmg: 5.3, range: 80, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "바닥을 얼려 서리 지대를 만들어요. 안의 적은 느려지고 약간의 피해를 입어요" },
-  siren: { n: "매혹", hp: 60, spd: 34, dmg: 5.5, range: 90, acd: 1.4, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 60, 100], g: { h: 3, w: 3, f: 0.05 }, desc: "하트를 날려 주변 적까지 매혹하고 피해를 줘요. 매혹된 적은 공격하지 못하고 자신에게 걸어와요" },
-  shroom: { n: "혼란", hp: 70, spd: 30, dmg: 4.6, range: 80, acd: 1.4, sz: 1.05, skcd: 7.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "포자 폭탄을 던져요. 혼란에 빠진 적은 엉뚱한 곳으로 움직이고 아무에게나 공격과 스킬을 써요" },
-  wraith: { n: "공포", hp: 72, spd: 42, dmg: 6.5, range: 6, acd: 1, sz: 1, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { h: 3.5, w: 4, f: 0.06 }, desc: "비명을 질러 주변 적을 공포에 빠뜨려요. 겁먹은 적은 공격하지 못하고 도망치며, 공포의 공격은 겁먹은 적에게 40% 더 아파요" },
-  mute: { n: "침묵", hp: 56, spd: 34, dmg: 5.3, range: 100, acd: 1.4, sz: 1, skcd: 7.5, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적을 침묵시켜 3.5초 동안 스킬과 평타를 쓰지 못하게 해요" },
+  meteor: { n: "운석", hp: 48, spd: 30, dmg: 3, range: 90, acd: 1.5, sz: 1.05, skcd: 8, acc: 6, ai: ["cluster", "kite", 60, 100], g: { h: 3, w: 3, f: 0.05 }, desc: "하늘에서 운석 셋을 떨어뜨려 서로 다른 적을 폭격해요" },
+  frost: { n: "서리", hp: 65, spd: 32, dmg: 5.3, range: 80, acd: 1.4, sz: 1, skcd: 6.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "바닥을 얼려 서리 지대를 만들어요. 안의 적은 느려지고 약간의 피해를 입어요" },
+  siren: { n: "매혹", hp: 60, spd: 34, dmg: 5.5, range: 90, acd: 1.4, sz: 1, skcd: 6, acc: 6, ai: ["near", "kite", 60, 100], g: { h: 3, w: 3, f: 0.05 }, desc: "하트를 날려 주변 적까지 매혹하고 피해를 줘요. 매혹된 적은 공격하지 못하고 자신에게 걸어와요" },
+  shroom: { n: "혼란", hp: 70, spd: 30, dmg: 4.6, range: 80, acd: 1.4, sz: 1.05, skcd: 6.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 2.5, w: 3, f: 0.05 }, desc: "포자 폭탄을 던져요. 혼란에 빠진 적은 엉뚱한 곳으로 움직이고 아무에게나 공격과 스킬을 써요" },
+  wraith: { n: "공포", hp: 72, spd: 42, dmg: 6.5, range: 6, acd: 1, sz: 1, skcd: 7, acc: 8, ai: ["near", "skirm"], g: { h: 3.5, w: 4, f: 0.06 }, desc: "비명을 질러 주변 적을 공포에 빠뜨려요. 겁먹은 적은 공격하지 못하고 도망치며, 공포의 공격은 겁먹은 적에게 40% 더 아파요" },
+  mute: { n: "침묵", hp: 56, spd: 34, dmg: 5.3, range: 100, acd: 1.4, sz: 1, skcd: 6.5, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적을 침묵시켜 3.5초 동안 스킬과 평타를 쓰지 못하게 해요" },
   swap: { fs: 0.8, n: "교환", hp: 70, spd: 44, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 6, acc: 8, ai: ["back", "flank"], g: { b: 3, w: 6, f: 0.09 }, desc: "먼 적과 자리를 맞바꿔 내 진영 한가운데로 끌어들이고 기절시켜요" },
-  sanct: { n: "성역", hp: 75, spd: 36, dmg: 2.6, range: 6, acd: 1, sz: 1, skcd: 8, acc: 7, ai: ["near", "guard"], g: { h: 3, w: 3, f: 0.05 }, desc: "다친 아군 발밑에 성역을 펼쳐, 머무는 동안 천천히 회복시켜요" },
-  reaper: { n: "처형자", hp: 77, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3.5, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 15% 이하의 적에게 순간 도약해 처형해요. 처형하면 체력을 조금 회복하고 주변 적에게 약간의 피해를 입히며 스킬 쿨다운이 초기화돼요" },
-  banner: { n: "군기", hp: 100, spd: 34, dmg: 3.3, range: 6, acd: 2.6, sz: 1.1, skcd: 11.5, acc: 6, ai: ["near", "guard"], g: { w: 6, f: 0.045 }, desc: "주변 아군이 더 빠르고 세져요. 함성으로 가속" },
+  sanct: { n: "성역", hp: 75, spd: 36, dmg: 2.6, range: 6, acd: 1, sz: 1, skcd: 7, acc: 7, ai: ["near", "guard"], g: { h: 3, w: 3, f: 0.05 }, desc: "다친 아군 발밑에 성역을 펼쳐, 머무는 동안 천천히 회복시켜요" },
+  reaper: { n: "처형자", hp: 77, spd: 42, dmg: 8, range: 6, acd: 0.8, sz: 1, skcd: 3, acc: 8, ai: ["weak", "rush"], g: { w: 6, f: 0.08, b: 2 }, desc: "체력 15% 이하의 적에게 순간 도약해 처형해요. 처형하면 체력을 조금 회복하고 주변 적에게 약간의 피해를 입히며 스킬 쿨다운이 초기화돼요" },
+  banner: { n: "군기", hp: 100, spd: 34, dmg: 3.3, range: 6, acd: 2.6, sz: 1.1, skcd: 8.5, acc: 6, ai: ["near", "guard"], g: { w: 6, f: 0.045 }, desc: "주변 아군이 더 빠르고 세져요. 함성으로 가속" },
   carpet: { aim: "body", n: "폭격기", hp: 55, spd: 40, dmg: 3, range: 70, acd: 1.5, sz: 1, skcd: 7, acc: 6, ai: ["cluster", "kite", 45, 80], g: { h: 5, w: 4, f: 0.05 }, desc: "적 진영 위로 일렬로 폭탄을 연달아 투하해요" },
   volley: { aim: "body", n: "속사", hp: 50, spd: 38, dmg: 5, range: 120, acd: 1.1, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 90, 130], g: { w: 5, f: 0.06, h: 1 }, desc: "화살을 4연발로 연달아 쏘고, 가까워지면 물러나요" },
   blink: { fs: 0.6, aim: "body", n: "점프", hp: 55, spd: 50, dmg: 10, range: 6, acd: 0.7, sz: 1, skcd: 6, acc: 10, dg: 1, ai: ["back", "flank"], g: { b: 6, q: 0.1, f: 0.07 }, desc: "공중으로 도약해 뒤쪽의 적에게 내려찍고, 착지 지점 주변을 광역으로 타격해요" },
   twister: { n: "돌풍", hp: 68, spd: 34, dmg: 4, range: 70, acd: 1, sz: 1, skcd: 8.5, acc: 7, ai: ["cluster", "kite", 45, 80], g: { h: 3, w: 5, f: 0.06 }, desc: "움직이는 회오리를 날려요. 휘말린 적은 빨려 들어가며 피해를 입고, 끝날 때 멀리 날아가요" },
-  tide: { n: "젖음", hp: 62, spd: 36, dmg: 5.8, range: 100, acd: 1.2, sz: 1, skcd: 8, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "물풍선으로 적을 흠뻑 적셔요. 젖은 적은 전기에 1.5배 피해+감전, 얼음에 얼어붙고, 불은 꺼져요. 불·용암 지대도 꺼요" },
-  tempest: { n: "낙뢰", hp: 52, spd: 32, dmg: 4, range: 110, acd: 1.5, sz: 1, skcd: 8.5, acc: 6, ai: ["weak", "kite", 80, 120], g: { h: 3, w: 3, f: 0.05 }, desc: "젖은 적을 우선으로 최대 3명에게 벼락을 내려요. 젖은 적은 더 큰 피해를 받고 감전돼요" },
-  oil: { n: "기름", hp: 60, spd: 33, dmg: 6, range: 100, acd: 1.3, sz: 1, skcd: 9, acc: 6, ai: ["cluster", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "기름 웅덩이를 깔아 적을 느리게 해요. 불이나 용암, 화상 유닛이 닿으면 폭발적으로 불타올라요" },
-  link: { n: "연결", hp: 66, spd: 34, dmg: 2, range: 90, acd: 1.3, sz: 1, skcd: 14, acc: 6, ai: ["near", "kite", 60, 100], g: { h: 2, w: 3, f: 0.05 }, desc: "다친 아군과 튼튼한 아군을 9초간 연결하고 둘에게 보호막을 줘요. 연결된 동안 받는 피해의 절반을 서로 나눠 받아요" },
+  tide: { n: "젖음", hp: 62, spd: 36, dmg: 5.8, range: 100, acd: 1.2, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "물풍선으로 적을 흠뻑 적셔요. 젖은 적은 전기에 1.5배 피해+감전, 얼음에 얼어붙고, 불은 꺼져요. 불·용암 지대도 꺼요" },
+  tempest: { n: "낙뢰", hp: 52, spd: 32, dmg: 4, range: 110, acd: 1.5, sz: 1, skcd: 7.5, acc: 6, ai: ["weak", "kite", 80, 120], g: { h: 3, w: 3, f: 0.05 }, desc: "젖은 적을 우선으로 최대 3명에게 벼락을 내려요. 젖은 적은 더 큰 피해를 받고 감전돼요" },
+  oil: { n: "기름", hp: 60, spd: 33, dmg: 6, range: 100, acd: 1.3, sz: 1, skcd: 8, acc: 6, ai: ["cluster", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "기름 웅덩이를 깔아 적을 느리게 해요. 불이나 용암, 화상 유닛이 닿으면 폭발적으로 불타올라요" },
+  link: { n: "연결", hp: 66, spd: 34, dmg: 2, range: 90, acd: 1.3, sz: 1, skcd: 8.5, acc: 6, ai: ["near", "kite", 60, 100], g: { h: 2, w: 3, f: 0.05 }, desc: "다친 아군과 튼튼한 아군을 9초간 연결하고 둘에게 보호막을 줘요. 연결된 동안 받는 피해의 절반을 서로 나눠 받아요" },
   tow: { aim: "body", mz: 14, n: "견인", hp: 64, spd: 34, dmg: 4, range: 100, acd: 1.3, sz: 1, skcd: 8, acc: 6, ai: ["back", "kite", 70, 110], g: { w: 6, f: 0.06 }, desc: "후방의 적을 사슬로 낚아채 가장 강한 근접 아군 앞으로 끌어와요. 끌려온 적은 기절하고, 아군은 바로 공격해요" },
-  net: { n: "포획", hp: 66, spd: 34, dmg: 6, range: 100, acd: 1.3, sz: 1, skcd: 7, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "그물을 던져 적을 속박해요. 끌려오거나 제어당한 적은 침묵과 기절까지 걸려 완전히 잡혀요" },
-  crush: { n: "분쇄", hp: 125, spd: 32, dmg: 7, range: 6, acd: 1.1, sz: 1.15, skcd: 10, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.09, f: 0.05 }, desc: "붙잡힌 적(끌려오거나 제어당한 적)을 우선으로 들어 올려 적 무리 한복판에 내던져요. 맞은 적들은 튕겨 나가요" },
-  cloud: { n: "독안개", hp: 75, spd: 30, dmg: 5.3, range: 80, acd: 1.4, sz: 1.05, skcd: 6.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 3, w: 3, f: 0.05 }, desc: "독구름을 깔아요. 구름 안의 적은 중독되고, 구름을 벗어나도 잠시 독이 남아요" },
-  engi: { n: "공병", hp: 62, spd: 34, dmg: 6, range: 80, acd: 1, sz: 1, skcd: 6, acc: 7, ai: ["near", "kite", 55, 90], g: { b: 2, w: 4, f: 0.06 }, desc: "자동 포탑을 설치해요. 포탑은 최대 둘까지, 가까운 적을 쏘며 아주 천천히 적을 향해 나아가요. 아군을 향한 투사체 앞에 세워 대신 맞게 해요" },
+  net: { n: "포획", hp: 66, spd: 34, dmg: 6, range: 100, acd: 1.3, sz: 1, skcd: 6, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "그물을 던져 적을 속박해요. 끌려오거나 제어당한 적은 침묵과 기절까지 걸려 완전히 잡혀요" },
+  crush: { n: "분쇄", hp: 125, spd: 32, dmg: 7, range: 6, acd: 1.1, sz: 1.15, skcd: 8.5, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.09, f: 0.05 }, desc: "붙잡힌 적(끌려오거나 제어당한 적)을 우선으로 들어 올려 적 무리 한복판에 내던져요. 맞은 적들은 튕겨 나가요" },
+  cloud: { n: "독안개", hp: 75, spd: 30, dmg: 5.3, range: 80, acd: 1.4, sz: 1.05, skcd: 5.5, acc: 6, ai: ["cluster", "kite", 50, 90], g: { h: 3, w: 3, f: 0.05 }, desc: "독구름을 깔아요. 구름 안의 적은 중독되고, 구름을 벗어나도 잠시 독이 남아요" },
+  engi: { n: "공병", hp: 62, spd: 34, dmg: 6, range: 80, acd: 1, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 55, 90], g: { b: 2, w: 4, f: 0.06 }, desc: "자동 포탑을 설치해요. 포탑은 최대 둘까지, 가까운 적을 쏘며 아주 천천히 적을 향해 나아가요. 아군을 향한 투사체 앞에 세워 대신 맞게 해요" },
   sentry: { aim: "turret", mz: 16, n: "포탑", hp: 40, spd: 0, dmg: 4, range: 130, acd: 0.55, sz: 0.9, skcd: 99, acc: 6, ai: ["near", "kite", 0, 999], desc: "" },
-  spike: { n: "가시", hp: 82, spd: 36, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 6, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 5, f: 0.08 }, desc: "가까운 적 최대 3명에게 가시를 박아요. 박힌 채 돌진하거나 뛰거나 끌려가면 연달아 살이 뜯기고, 잠시 뒤 가시를 뽑으며 내 앞으로 끌어당겨요" },
-  taunt: { n: "도발", hp: 110, spd: 30, dmg: 6, range: 6, acd: 1.2, sz: 1.2, skcd: 14, acc: 5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045 }, desc: "함성으로 주변 적의 시선을 끌고, 잠시 단단해져요" },
+  spike: { n: "가시", hp: 82, spd: 36, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 5, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 5, f: 0.08 }, desc: "가까운 적 최대 3명에게 가시를 박아요. 박힌 채 움직이면 빠를수록 더 많이 뜯기고(돌진·끌려감에 특히 아파요), 잠시 뒤 가시를 뽑으며 내 앞으로 끌어당겨요" },
+  taunt: { n: "도발", hp: 110, spd: 30, dmg: 6, range: 6, acd: 1.2, sz: 1.2, skcd: 8, acc: 5, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.1, f: 0.045 }, desc: "함성으로 주변 적의 시선을 끌고, 잠시 단단해져요" },
   gunner: { aim: "turret", mz: 22, n: "기관총", hp: 55, spd: 22, dmg: 1.6, range: 115, acd: 0.17, sz: 1.05, skcd: 99, acc: 5, ai: ["near", "kite", 85, 125], g: { w: 3, f: 0.04 }, desc: "느리지만 쉴 새 없이 총알을 난사해요" },
   shotgun: { aim: "turret", mz: 20, n: "산탄", hp: 80, spd: 40, dmg: 5, range: 6, acd: 0.9, sz: 1, skcd: 4, acc: 8, ai: ["near", "rush"], g: { b: 2, w: 4, f: 0.07 }, desc: "가까이 붙어 부채꼴로 산탄을 쏴요. 가까울수록 아파요" },
-  curse: { n: "저주", hp: 70, spd: 32, dmg: 5.7, range: 90, acd: 1.5, sz: 1, skcd: 5, acc: 6, ai: ["focus", "kite", 60, 100], g: { h: 3, w: 4, f: 0.05 }, desc: "적에게 저주 표식을 새겨, 한동안 받는 피해를 크게 늘려요" },
-  clock: { n: "시계", hp: 80, spd: 34, dmg: 0, range: 6, acd: 1, sz: 1, skcd: 7, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 4, f: 0.06 }, desc: "기본 공격을 하지 않아요. 시간이 뒤틀리는 영역을 펼치면 안의 적은 느려지고 아군은 빨라져요. 돌아가는 분침에 닿은 적은 피해를 입고 회전 방향으로 밀려나요" },
-  rewind: { n: "회귀", hp: 90, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 18, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
+  curse: { n: "저주", hp: 70, spd: 32, dmg: 5.7, range: 90, acd: 1.5, sz: 1, skcd: 4.5, acc: 6, ai: ["focus", "kite", 60, 100], g: { h: 3, w: 4, f: 0.05 }, desc: "적에게 저주 표식을 새겨, 한동안 받는 피해를 크게 늘려요" },
+  clock: { n: "시계", hp: 80, spd: 34, dmg: 0, range: 6, acd: 1, sz: 1, skcd: 6, acc: 7, ai: ["near", "skirm"], g: { b: 2, w: 4, f: 0.06 }, desc: "기본 공격을 하지 않아요. 시간이 뒤틀리는 영역을 펼치면 안의 적은 느려지고 아군은 빨라져요. 돌아가는 분침에 닿은 적은 피해를 입고 회전 방향으로 밀려나요" },
+  rewind: { n: "회귀", hp: 90, spd: 38, dmg: 7, range: 6, acd: 0.9, sz: 1, skcd: 11, acc: 7, rw: 1, ai: ["near", "rush"], g: { w: 4, f: 0.06, b: 2 }, desc: "위험해지면 몇 초 전의 위치와 체력으로 시간을 되돌려요" },
   lava: { n: "용암", hp: 100, spd: 40, dmg: 4.5, range: 6, acd: 0.9, sz: 1.1, skcd: 99, acc: 6, lava: 1, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.08, f: 0.06 }, desc: "지나온 자리에 용암을 남겨, 밟은 적을 불태워요" },
-  windwall: { n: "풍벽", hp: 105, spd: 44, dmg: 4.5, range: 6, acd: 0.85, sz: 1.02, skcd: 8, acc: 7, ai: ["near", "rush"], g: { b: 2, w: 6, f: 0.07 }, desc: "아군 한 명에게 따라다니는 바람 보호막을 씌워요. 보호막은 날아오는 투사체를 모두 없애고, 보호받는 아군은 원거리 유닛에게도 거침없이 달려들어요" },
-  plague: { n: "역병", hp: 52, spd: 40, dmg: 1.7, range: 115, acd: 0.8, sz: 0.95, skcd: 7.5, acc: 7, inh: ["poison"], ai: ["near", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "독 묻은 침으로 중독시켜요. 전염으로 중독된 적들을 한꺼번에 터뜨리고, 독을 주변 적에게 옮겨요" },
-  portal: { n: "차원문", hp: 82, spd: 34, dmg: 3, range: 100, acd: 1.2, sz: 1, skcd: 12, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "차원문을 열고 잠시 뒤 자신과 주변 아군을 한꺼번에 이동시켜요. 불리하면 안전한 곳으로 빠지고, 흩어졌으면 아군에게 합류하고, 유리하면 적 한가운데로 뛰어들어요" },
-  arcane: { n: "비전사", hp: 62, spd: 46, dmg: 3.9, range: 125, acd: 0.85, sz: 0.98, skcd: 6.5, acc: 8, ai: ["weak", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "비전 이동으로 짧게 점멸하며 가장 가까운 적에게 유도탄을 쏴요. 위험하면 뒤나 옆으로 피하고, 유리하면 앞으로 파고들어요" },
-  cage: { n: "결계", hp: 70, spd: 34, dmg: 3.9, range: 105, acd: 1.1, sz: 1, skcd: 11, acc: 7, ai: ["cluster", "kite", 75, 115], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적 무리를 둘러싸는 결계를 3.2초간 펼쳐요. 결계의 경계에 닿은 적은 안으로 들어가든 나가든 1.4초간 기절해요" },
-  requiem: { n: "진혼", hp: 66, spd: 32, dmg: 4, range: 110, acd: 1, sz: 1, skcd: 20, acc: 7, ai: ["weak", "kite", 80, 120], g: { h: 2.5, w: 3, f: 0.05 }, desc: "잠시 주문을 외운 뒤, 전장의 모든 적에게 죽음의 일격을 내려요. 이미 다친 적일수록 더 아프고, 맞은 적은 5초간 쇠약해져 입히는 피해가 25% 줄고 받는 회복이 절반이 돼요. 주문을 외우는 동안 제어당하면 끊겨요" },
-  grave: { n: "묘지기", hp: 78, spd: 36, dmg: 2.3, range: 90, acd: 1.1, sz: 1, skcd: 14, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "쓰러지기 직전의 아군에게 4초 죽음 유예를 걸어요. 체력 1에서 한 번 더 공격받으면 체력 40%로 되살아나며 원혼이 폭발해 주변 적에게 피해와 기절을 줘요" },
-  bard: { n: "악사", hp: 70, spd: 38, dmg: 2, range: 90, acd: 1, sz: 0.98, skcd: 9, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "상황에 맞는 노래를 크게 연주해 주변 아군을 도와요. 치유의 노래(체력 14 회복), 힘의 노래(6초간 공격력 +25%), 속도의 노래(5초간 이동 속도 +70%)" },
-  mimic: { n: "모방자", hp: 72, spd: 43, dmg: 6, range: 6, acd: 0.85, sz: 1, skcd: 4.5, acc: 8, ai: ["near", "skirm"], g: { w: 6, f: 0.07 }, desc: "적이 최근 4초 안에 쓴 스킬을 훔쳐 그대로 사용해요. 훔친 스킬은 7초 안에 쓸 기회를 노려요. 적이 스킬을 안 쓰면 평타만 해요" },
-  pinball: { n: "핀볼", hp: 72, spd: 40, dmg: 4, range: 75, acd: 1.2, sz: 1, skcd: 9, acc: 7, ai: ["near", "kite", 70, 110], g: { b: 2, w: 4, f: 0.05 }, desc: "강철 구슬을 일직선으로 굴려 처음 맞은 적을 그대로 끌고 가요. 끌려가는 동안 계속 피해를 입고, 다른 적이나 벽에 부딪히면 큰 피해와 기절을 줘요" },
-  acro: { n: "곡예사", hp: 76, spd: 48, dmg: 5, range: 6, acd: 0.95, sz: 1, skcd: 7, acc: 7, ai: ["near", "skirm"], g: { b: 3, w: 6, f: 0.07 }, desc: "적 하나를 공중으로 띄워 기절시키고, 사방으로 날렵하게 옮겨 다니며 연속으로 베다가 내려찍어요. 내려찍을 때 주변 적이 튕겨 나가요" },
-  tailor: { n: "재봉사", hp: 66, spd: 42, dmg: 5, range: 80, acd: 1.1, sz: 1, skcd: 9, acc: 7, ai: ["cluster", "kite", 65, 85], g: { b: 2, w: 5, f: 0.06 }, desc: "바늘로 적을 최대 4명까지 차례로 꿴 뒤 실을 확 당겨 한곳에 처박아요. 많이 꿸수록 충돌 피해가 커지고, 상대 최대 체력의 4%가 더 들어가요" },
-  rail: { n: "기관사", hp: 70, spd: 36, dmg: 6, range: 130, acd: 1.3, sz: 1, skcd: 12, acc: 7, ai: ["cluster", "kite", 95, 135], g: { b: 2, w: 5, f: 0.06 }, desc: "적이 늘어선 방향으로 철길을 깔아요. 경고등이 깜빡인 뒤 열차가 전장을 가로질러 들이받아 큰 피해를 주고 튕겨내요" },
-  shark: { n: "상어", hp: 115, spd: 46, dmg: 6, range: 6, acd: 0.9, sz: 1, skcd: 12, acc: 7, ai: ["near", "rush"], g: { b: 2, w: 5, f: 0.06 }, desc: "먹잇감 주변을 천천히 배회하다 물속에서 덮쳐 주변 적을 공중에 띄우는 튼튼한 전사예요. 몸을 잘 피하지는 못해요" },
-  crow: { n: "까마귀", hp: 64, spd: 40, dmg: 5, range: 120, acd: 1.2, sz: 1, skcd: 11, acc: 7, ai: ["cluster", "kite", 90, 125], g: { b: 2, w: 5, f: 0.06 }, desc: "까마귀 여덟 마리를 날려 보내요. 떼가 날아올라 뭉친 적을 한 마리씩 쪼아 피해를 주고 느리게 만들어요" },
-  firefly: { n: "반딧불", hp: 60, spd: 40, dmg: 5, range: 130, acd: 1.2, sz: 1, skcd: 7, acc: 7, ai: ["cluster", "kite", 95, 135], g: { b: 2, w: 5, f: 0.06 }, desc: "반딧불 떼가 적 최대 3명에게 모였다가 연달아 터져요. 스킬을 쓸 때마다 반딧불이 늘어 2 → 3 → 5 → 8 → 12 → 18 → 24타로, 그 뒤로도 끝없이 강해져요" },
+  windwall: { n: "풍벽", hp: 105, spd: 44, dmg: 4.5, range: 6, acd: 0.85, sz: 1.02, skcd: 7, acc: 7, ai: ["near", "rush"], g: { b: 2, w: 6, f: 0.07 }, desc: "아군 한 명에게 따라다니는 바람 보호막을 씌워요. 보호막은 날아오는 투사체를 모두 없애고, 보호받는 아군은 원거리 유닛에게도 거침없이 달려들어요" },
+  plague: { n: "역병", hp: 52, spd: 40, dmg: 1.7, range: 115, acd: 0.8, sz: 0.95, skcd: 6.5, acc: 7, inh: ["poison"], ai: ["near", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "독 묻은 침으로 중독시켜요. 전염으로 중독된 적들을 한꺼번에 터뜨리고, 독을 주변 적에게 옮겨요" },
+  portal: { n: "차원문", hp: 82, spd: 34, dmg: 3, range: 100, acd: 1.2, sz: 1, skcd: 8.5, acc: 6, ai: ["near", "kite", 70, 110], g: { h: 2, w: 3, f: 0.05 }, desc: "차원문을 열고 잠시 뒤 자신과 주변 아군을 한꺼번에 이동시켜요. 불리하면 안전한 곳으로 빠지고, 흩어졌으면 아군에게 합류하고, 유리하면 적 한가운데로 뛰어들어요" },
+  arcane: { n: "비전사", hp: 62, spd: 46, dmg: 3.9, range: 125, acd: 0.85, sz: 0.98, skcd: 5.5, acc: 8, ai: ["weak", "kite", 85, 125], g: { b: 2, w: 6, f: 0.07 }, desc: "비전 이동으로 짧게 점멸하며 가장 가까운 적에게 유도탄을 쏴요. 위험하면 뒤나 옆으로 피하고, 유리하면 앞으로 파고들어요" },
+  cage: { n: "결계", hp: 70, spd: 34, dmg: 3.9, range: 105, acd: 1.1, sz: 1, skcd: 8.5, acc: 7, ai: ["cluster", "kite", 75, 115], g: { h: 2.5, w: 3, f: 0.05 }, desc: "적 무리를 둘러싸는 결계를 3.2초간 펼쳐요. 결계의 경계에 닿은 적은 안으로 들어가든 나가든 1.4초간 기절해요" },
+  requiem: { n: "진혼", hp: 66, spd: 32, dmg: 4, range: 110, acd: 1, sz: 1, skcd: 13, acc: 7, ai: ["weak", "kite", 80, 120], g: { h: 2.5, w: 3, f: 0.05 }, desc: "잠시 주문을 외운 뒤, 전장의 모든 적에게 죽음의 일격을 내려요. 이미 다친 적일수록 더 아프고, 맞은 적은 5초간 쇠약해져 입히는 피해가 25% 줄고 받는 회복이 절반이 돼요. 주문을 외우는 동안 제어당하면 끊겨요" },
+  grave: { n: "묘지기", hp: 78, spd: 36, dmg: 2.3, range: 90, acd: 1.1, sz: 1, skcd: 9, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "쓰러지기 직전의 아군에게 4초 죽음 유예를 걸어요. 체력 1에서 한 번 더 공격받으면 체력 40%로 되살아나며 원혼이 폭발해 주변 적에게 피해와 기절을 줘요" },
+  bard: { n: "악사", hp: 70, spd: 38, dmg: 2, range: 90, acd: 1, sz: 0.98, skcd: 8, acc: 7, ai: ["near", "kite", 60, 100], g: { h: 2.5, w: 3, f: 0.05 }, desc: "상황에 맞는 노래를 크게 연주해 주변 아군을 도와요. 치유의 노래(체력 14 회복), 힘의 노래(6초간 공격력 +25%), 속도의 노래(5초간 이동 속도 +70%)" },
+  mimic: { n: "모방자", hp: 72, spd: 43, dmg: 6, range: 6, acd: 0.85, sz: 1, skcd: 4, acc: 8, ai: ["near", "skirm"], g: { w: 6, f: 0.07 }, desc: "적이 최근 4초 안에 쓴 스킬을 훔쳐 그대로 사용해요. 훔친 스킬은 7초 안에 쓸 기회를 노려요. 적이 스킬을 안 쓰면 평타만 해요" },
+  pinball: { n: "핀볼", hp: 72, spd: 40, dmg: 4, range: 75, acd: 1.2, sz: 1, skcd: 8, acc: 7, ai: ["near", "kite", 70, 110], g: { b: 2, w: 4, f: 0.05 }, desc: "강철 구슬을 일직선으로 굴려 처음 맞은 적을 그대로 끌고 가요. 끌려가는 동안 계속 피해를 입고, 다른 적이나 벽에 부딪히면 큰 피해와 기절을 줘요" },
+  acro: { n: "곡예사", hp: 76, spd: 48, dmg: 5, range: 6, acd: 0.95, sz: 1, skcd: 6, acc: 7, ai: ["near", "skirm"], g: { b: 3, w: 6, f: 0.07 }, desc: "적 하나를 공중으로 띄워 기절시키고, 사방으로 날렵하게 옮겨 다니며 연속으로 베다가 내려찍어요. 내려찍을 때 주변 적이 튕겨 나가요" },
+  tailor: { n: "재봉사", hp: 66, spd: 42, dmg: 5, range: 80, acd: 1.1, sz: 1, skcd: 8, acc: 7, ai: ["cluster", "kite", 65, 85], g: { b: 2, w: 5, f: 0.06 }, desc: "바늘로 적을 최대 4명까지 차례로 꿴 뒤 실을 확 당겨 한곳에 처박아요. 많이 꿸수록 충돌 피해가 커지고, 상대 최대 체력의 4%가 더 들어가요" },
+  rail: { n: "기관사", hp: 70, spd: 36, dmg: 6, range: 130, acd: 1.3, sz: 1, skcd: 8.5, acc: 7, ai: ["cluster", "kite", 95, 135], g: { b: 2, w: 5, f: 0.06 }, desc: "적이 늘어선 방향으로 철길을 깔아요. 경고등이 깜빡인 뒤 열차가 전장을 가로질러 들이받아 큰 피해를 주고 튕겨내요" },
+  shark: { n: "상어", hp: 115, spd: 46, dmg: 6, range: 6, acd: 0.9, sz: 1, skcd: 8.5, acc: 7, ai: ["near", "rush"], g: { b: 2, w: 5, f: 0.06 }, desc: "먹잇감 주변을 천천히 배회하다 물속에서 덮쳐 주변 적을 공중에 띄우는 튼튼한 전사예요. 몸을 잘 피하지는 못해요" },
+  crow: { n: "까마귀", hp: 64, spd: 40, dmg: 5, range: 120, acd: 1.2, sz: 1, skcd: 8.5, acc: 7, ai: ["cluster", "kite", 90, 125], g: { b: 2, w: 5, f: 0.06 }, desc: "까마귀 여덟 마리를 날려 보내요. 떼가 날아올라 뭉친 적을 한 마리씩 쪼아 피해를 주고 느리게 만들어요" },
+  firefly: { n: "반딧불", hp: 60, spd: 40, dmg: 5, range: 130, acd: 1.2, sz: 1, skcd: 6, acc: 7, ai: ["cluster", "kite", 95, 135], g: { b: 2, w: 5, f: 0.06 }, desc: "반딧불 떼가 적 최대 3명에게 모였다가 연달아 터져요. 스킬을 쓸 때마다 반딧불이 늘어 2 → 3 → 5 → 8 → 12 → 18 → 24타로, 그 뒤로도 끝없이 강해져요" },
   boxer: { n: "복서", hp: 92, spd: 50, dmg: 5, range: 6, acd: 0.7, sz: 1, skcd: 10.5, acc: 8, ai: ["near", "rush"], g: { b: 3, w: 5, f: 0.08 }, desc: "상체를 흔들며 파고들어 잽 6연타를 몰아친 뒤, 어퍼컷으로 적을 공중에 띄워요" },
-  iaido: { n: "검객", hp: 68, spd: 46, dmg: 7, range: 6, acd: 1, sz: 1, skcd: 9, acc: 8, ai: ["near", "skirm"], g: { b: 3, w: 6, f: 0.07 }, desc: "숨을 고른 뒤 적들을 가로질러 베고 지나가요. 한 박자 뒤에 베인 적들이 동시에 피해를 입어요" },
-  swallow: { n: "제비", hp: 50, spd: 72, dmg: 3, range: 6, acd: 0.6, sz: 0.85, skcd: 2.2, acc: 10, dg: 1, ai: ["weak", "skirm"], g: { b: 3, w: 6, f: 0.07 }, desc: "아주 짧은 쿨마다 곡선을 그리며 날아 적을 스치고 반대편으로 빠져요. 날아오는 공격도 잘 피해요" },
-  flail: { n: "철퇴병", hp: 80, spd: 36, dmg: 7, range: 8, acd: 1.1, sz: 1.1, skcd: 11, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.08, f: 0.06 }, desc: "쇠사슬 철퇴를 점점 빠르고 넓게 휘둘러 사슬 안쪽까지 때리다가, 마지막에 가까운 적에게 내던져 기절시켜요" },
-  pyro: { n: "불꽃놀이", hp: 58, spd: 44, dmg: 4, range: 80, acd: 1.2, sz: 1, skcd: 5.5, acc: 7, ai: ["near", "kite", 90, 130], g: { b: 2, w: 3, f: 0.05 }, desc: "폭죽을 하늘로 쏘아 올려 터뜨려요. 터지면 나선형 불꽃 줄기가 뻗어 나가고, 줄기에 닿은 적은 살짝 밀리면서 작은 피해를 연달아 입어요" },
-  breaker: { n: "해체", hp: 98, spd: 40, dmg: 7, range: 6, acd: 1.1, sz: 1.05, skcd: 8, acc: 7, ai: ["near", "rush"], g: { w: 4, f: 0.05 }, desc: "적의 보호막, 방어 자세, 풍벽, 연결을 망치로 부수고 피해와 짧은 기절을 줘요. 방어 중인 적에게는 평타도 30% 더 세요" },
-  launcher: { n: "발사대", hp: 92, spd: 34, dmg: 4, range: 6, acd: 1.2, sz: 1.1, skcd: 5, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.05 }, desc: "아군 근접 유닛 하나를 적 한복판으로 쏘아 보내요. 착지하면 주변 적이 튕겨 나가며 0.6초 기절하고, 날아간 아군은 잠시 단단해져요" },
-  gambler: { n: "도박사", hp: 68, spd: 38, dmg: 4, range: 85, acd: 1.2, sz: 1, skcd: 8.5, acc: 7, ai: ["near", "kite", 60, 110], g: { b: 2, w: 3, f: 0.05 }, desc: "주사위를 던져 나온 눈에 따라 적에게 피해를 줘요. 눈이 클수록 강하고, 5는 기절, 6은 아주 큰 피해와 기절에 아군 강화까지! 1이 나오면 자신이 큰 피해를 입고 1.6초간 기절해요" },
-  thief: { n: "도둑", hp: 70, spd: 52, dmg: 5, range: 6, acd: 0.8, sz: 0.95, skcd: 9, acc: 8, ai: ["near", "skirm"], g: { b: 3, w: 6, f: 0.08 }, desc: "스킬이 곧 준비되는 적에게 달려들어 쿨타임을 훔쳐요. 적은 처음부터 다시 기다리고, 가장 오래 기다려야 하는 아군은 3초 앞당겨져요" },
-  parcel: { n: "소포병", hp: 72, spd: 40, dmg: 5, range: 110, acd: 1.1, sz: 1, skcd: 10, acc: 7, ai: ["near", "kite", 75, 110], g: { b: 2, w: 4, f: 0.06 }, desc: "역병이 든 소포를 보내요. 받은 적은 4초간 앓고, 소포는 아직 안 걸린 가까운 적에게 최대 5명까지 넘어가요" },
-  hypno: { n: "최면술사", hp: 68, spd: 36, dmg: 4, range: 130, acd: 1.3, sz: 1, skcd: 11, acc: 7, ai: ["near", "kite", 95, 135], g: { b: 2, w: 4, f: 0.06 }, desc: "공격력이 가장 센 적을 3.5초 동안 우리 편으로 만들어요" },
+  iaido: { n: "검객", hp: 68, spd: 46, dmg: 7, range: 6, acd: 1, sz: 1, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { b: 3, w: 6, f: 0.07 }, desc: "숨을 고른 뒤 적들을 가로질러 베고 지나가요. 한 박자 뒤에 베인 적들이 동시에 피해를 입어요" },
+  swallow: { n: "제비", hp: 50, spd: 72, dmg: 3, range: 6, acd: 0.6, sz: 0.85, skcd: 1.9, acc: 10, dg: 1, ai: ["weak", "skirm"], g: { b: 3, w: 6, f: 0.07 }, desc: "아주 짧은 쿨마다 곡선을 그리며 날아 적을 스치고 반대편으로 빠져요. 날아오는 공격도 잘 피해요" },
+  flail: { n: "철퇴병", hp: 80, spd: 36, dmg: 7, range: 8, acd: 1.1, sz: 1.1, skcd: 8.5, acc: 6, ai: ["near", "rush"], g: { b: 2, w: 4, q: 0.08, f: 0.06 }, desc: "쇠사슬 철퇴를 점점 빠르고 넓게 휘둘러 사슬 안쪽까지 때리다가, 마지막에 가까운 적에게 내던져 기절시켜요" },
+  pyro: { n: "불꽃놀이", hp: 58, spd: 44, dmg: 4, range: 80, acd: 1.2, sz: 1, skcd: 5, acc: 7, ai: ["near", "kite", 90, 130], g: { b: 2, w: 3, f: 0.05 }, desc: "폭죽을 하늘로 쏘아 올려 터뜨려요. 터지면 나선형 불꽃 줄기가 뻗어 나가고, 줄기에 닿은 적은 살짝 밀리면서 작은 피해를 연달아 입어요" },
+  breaker: { n: "해체", hp: 98, spd: 40, dmg: 7, range: 6, acd: 1.1, sz: 1.05, skcd: 7, acc: 7, ai: ["near", "rush"], g: { w: 4, f: 0.05 }, desc: "적의 보호막, 방어 자세, 풍벽, 연결을 망치로 부수고 피해와 짧은 기절을 줘요. 방어 중인 적에게는 평타도 30% 더 세요" },
+  launcher: { n: "발사대", hp: 92, spd: 34, dmg: 4, range: 6, acd: 1.2, sz: 1.1, skcd: 4.5, acc: 6, ai: ["near", "guard"], g: { w: 3, f: 0.05 }, desc: "아군 근접 유닛 하나를 적 한복판으로 쏘아 보내요. 착지하면 주변 적이 튕겨 나가며 0.6초 기절하고, 날아간 아군은 잠시 단단해져요" },
+  gambler: { n: "도박사", hp: 68, spd: 38, dmg: 4, range: 85, acd: 1.2, sz: 1, skcd: 7.5, acc: 7, ai: ["near", "kite", 60, 110], g: { b: 2, w: 3, f: 0.05 }, desc: "주사위를 던져 나온 눈에 따라 적에게 피해를 줘요. 눈이 클수록 강하고, 5는 기절, 6은 아주 큰 피해와 기절에 아군 강화까지! 1이 나오면 자신이 큰 피해를 입고 1.6초간 기절해요" },
+  thief: { n: "도둑", hp: 70, spd: 52, dmg: 5, range: 6, acd: 0.8, sz: 0.95, skcd: 8, acc: 8, ai: ["near", "skirm"], g: { b: 3, w: 6, f: 0.08 }, desc: "스킬이 곧 준비되는 적에게 달려들어 쿨타임을 훔쳐요. 적은 처음부터 다시 기다리고, 가장 오래 기다려야 하는 아군은 3초 앞당겨져요" },
+  parcel: { n: "소포병", hp: 72, spd: 40, dmg: 5, range: 110, acd: 1.1, sz: 1, skcd: 8.5, acc: 7, ai: ["near", "kite", 75, 110], g: { b: 2, w: 4, f: 0.06 }, desc: "역병이 든 소포를 보내요. 받은 적은 4초간 앓고, 소포는 아직 안 걸린 가까운 적에게 최대 5명까지 넘어가요" },
+  hypno: { n: "최면술사", hp: 68, spd: 36, dmg: 4, range: 130, acd: 1.3, sz: 1, skcd: 8, acc: 7, ai: ["near", "kite", 95, 135], g: { b: 2, w: 4, f: 0.06 }, desc: "공격력이 가장 센 적을 2.8초 동안 우리 편으로 만들어요" },
   sparky: { n: "전격포", hp: 95, spd: 22, dmg: 35, range: 130, acd: 5.5, sz: 1.15, skcd: 99, acc: 4, ai: ["near", "kite", 85, 115], g: { b: 1, w: 3, f: 0.04 }, desc: "한참 충전해서 넓은 범위를 한 방에 터뜨려요. 맞으면 충전이 깎이고(피해 160이면 초기화), 기절하거나 뜨면 처음부터 다시 시작해요" },
-  mason: { n: "석공", hp: 90, spd: 32, dmg: 5, range: 90, acd: 1.2, sz: 1.1, skcd: 10, acc: 6, ai: ["near", "kite", 65, 95], g: { b: 2, w: 3, f: 0.04 }, desc: "위태로운 아군 앞에 4초 동안 돌벽을 세워요. 아군도 적도 지나가지 못하고, 적의 탄은 막히지만 아군의 탄은 통과해요" },
+  mason: { n: "석공", hp: 90, spd: 32, dmg: 5, range: 90, acd: 1.2, sz: 1.1, skcd: 8.5, acc: 6, ai: ["near", "kite", 65, 95], g: { b: 2, w: 3, f: 0.04 }, desc: "위태로운 아군 앞에 4초 동안 돌벽을 세워요. 아군도 적도 지나가지 못하고, 적의 탄은 막히지만 아군의 탄은 통과해요" },
+  element: { n: "원소술사", hp: 52, spd: 36, dmg: 4, range: 140, acd: 1.1, sz: 0.95, skcd: 2.2, acc: 8, ai: ["near", "kite", 100, 135], g: { b: 2, w: 4, f: 0.06 }, desc: "불, 독, 얼음을 번갈아 빠르게 던져요. 불은 태우고, 독은 서서히 갉고, 얼음은 느리게 해요. 몸이 아주 약해요" },
   mini: { n: "꼬마", hp: 18, spd: 62, dmg: 2, range: 6, acd: 0.7, sz: 0.6, skcd: 99, acc: 9, ai: ["near", "rush"], g: { b: 4, f: 0.1 }, desc: "" }
 };
 
@@ -1343,6 +1344,7 @@ const MOT = {
   pinball: ["agile", { b: 3, w: 6, q: 0.1, tr: "sparkle", trr: 4, atk: "pulse", imp: "holy" }],
   flail: ["agile", { b: 2.4, w: 4, ln: 5, atk: "lunge", imp: "pierce", ib: 0.05 }],
   mason: ["agile", { b: 2, w: 3, ln: 3, atk: "recoil", imp: "slash", ib: 0.04 }],
+  element: ["agile", { b: 2, w: 4, ln: 3, atk: "recoil", imp: "holy", ib: 0.04 }],
   thief: ["agile", { b: 3, w: 6, ln: 4, atk: "stab", imp: "slash", ib: 0.05 }],
   parcel: ["agile", { b: 2, w: 4, ln: 3, atk: "recoil", imp: "slash", ib: 0.04 }],
   hypno: ["agile", { b: 2, w: 4, ln: 3, atk: "recoil", imp: "holy", ib: 0.04 }],
@@ -1475,6 +1477,7 @@ function artP(t, c, r = 11) {
     hypno: () => f("path", 'd="M-10 12L-3 -13Q7 -14 12 -4Q6 -7 4 -5L10 12Z"') + `<circle cx="0" cy="4" r="6" fill="#fff" stroke="${k}" stroke-width="1.500"/><g class="mo" data-m="pulse,0.15,2,0,4"><circle cx="0" cy="4" r="2.800" fill="${k}"/></g>`,
     sparky: () => f("circle", 'cx="-8" cy="10" r="4.500"', k) + f("circle", 'cx="8" cy="10" r="4.500"', k) + f("path", 'd="M-13 9L-10 -2H10L13 9Z"') + f("path", 'd="M-7 -2L-9 -14H-4L-2 -2ZM7 -2L9 -14H4L2 -2Z"', l) + `<g class="mo" data-m="pulse,0.2,3,0,-11"><circle cx="0" cy="-11" r="3" fill="#fff" stroke="${k}" stroke-width="1.200"/></g>`,
     mason: () => f("path", 'd="M-14 3H-1V13H-14ZM1 3H14V13H1ZM-7 -8H7V1H-7Z"') + f("path", 'd="M-11 -13H11V-8H-11Z"', l) + `<circle cx="-3" cy="-3.500" r="1.600" fill="${k}"/><circle cx="3" cy="-3.500" r="1.600" fill="${k}"/>`,
+    element: () => f("path", 'd="M-11 12L-5 -3H5L11 12Z"') + f("circle", 'cx="0" cy="-7" r="5"', l) + `<g class="mo" data-m="sway,12,2.2,0,-7"><circle cx="-12" cy="-4" r="3.500" fill="#ff8a3d" stroke="${k}"/><circle cx="0" cy="-15" r="3.500" fill="#8fe35a" stroke="${k}"/><circle cx="12" cy="-4" r="3.500" fill="#9fe4ff" stroke="${k}"/></g>`,
     flail: () => `<rect x="-11" y="-6" width="20" height="19" rx="6" fill="${c}" stroke="${k}" stroke-width="1.5"/><path d="M-10 -5Q-1 -17 8 -5Z" fill="#c9d0de" stroke="${k}" stroke-width="1.3"/><path d="M-6 0H4" stroke="#10131c" stroke-width="3" stroke-linecap="round"/><g class="mo fw" data-m="sway,9,2,8,4"><path d="M8 4Q17 -2 14 -10" fill="none" stroke="#c9d0de" stroke-width="2" stroke-dasharray="3 2"/><path d="M14 -20L16 -15L21 -16L18 -12L21 -8L16 -9L14 -4L12 -9L7 -8L10 -12L7 -16L12 -15Z" fill="#8d96ab" stroke="${k}" stroke-width="1"/></g>`,
     crow: () => `<path d="M-10 13Q-11 -2 0 -4Q11 -2 10 13Z" fill="${c}" stroke="${k}" stroke-width="1.4"/><g class="mo" data-m="sway,9,2.6,0,-9"><circle cx="0" cy="-9" r="7" fill="#171922" stroke="${c}" stroke-width="1.6"/><path d="M5 -10L14 -7L5 -5Z" fill="#ffd166" stroke="${k}" stroke-width=".9"/><circle cx="2" cy="-10.5" r="1.6" fill="#fff"/></g>`,
     shark: () => `<g class="mo" data-m="sway,7,1.6,0,9"><path d="M-12 9Q-7 -13 11 -17Q5 -5 12 9Z" fill="${c}" stroke="${k}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="1" cy="-3" r="2" fill="#fff"/></g><g class="mo" data-m="drift,2,2.2,0,0,0"><path d="M-16 10Q-8 5 0 10T16 10" fill="none" stroke="#bfe4ff" stroke-width="2.6" stroke-linecap="round"/></g>`,
@@ -1653,27 +1656,7 @@ const BX = {
 function draw(u) {
   if (!u.owner && !ROS.includes(u)) ROS.push(u);
   const c = TC[u.team], r = u.r, ap = artP(u.type, c, r), au = u.buffs.map((b) => AUR[b] ? `<g class="a-${b}">${AUR[b](r)}</g>` : "").join("");
-  u.el.innerHTML = (u.type == "banner" ? `<circle r="110" fill="${c}" fill-opacity=".05" stroke="${c}" stroke-opacity=".3" stroke-dasharray="4 7"/>` : "") + `<ellipse cy="${r * 0.9}" rx="${r * 1.7}" ry="${r * 0.75}" fill="${c}" fill-opacity=".16"/><ellipse class="sd" cy="${r * 0.9}" rx="${r * 0.95}" ry="${r * 0.32}" fill="#000" opacity=".35"/><g class="bd">${ap[0]}<g class="tr">${ap[1]}</g><circle class="sh" r="${r + 3}" fill="#94a3b8" fill-opacity=".14" stroke="#cbd5e1" stroke-width="1.4" opacity="0"/><circle class="st" r="${r}" opacity="0"/>${au}</g><g class="ob"></g><g class="ss" opacity="0">${[0, 1, 2, 3].map(() => `<polygon points="${poly(10, 4.6, -90, 0.46)}" fill="#ffe58f" stroke="#fff" stroke-width=".7" stroke-linejoin="round"/>`).join("")}</g><g class="eg" opacity="0"><circle r="${r * 1.9}" fill="${rg("#ff9a2a")}" opacity=".6"/><ellipse rx="${r * 0.72}" ry="${r * 0.92}" fill="#fff3df" stroke="${c}" stroke-width="2"/><circle cx="${-r * 0.32}" cy="${r * 0.62}" r="${r * 0.11}" fill="#ffb25a"/><circle cx="${r * 0.3}" cy="${r * 0.55}" r="${r * 0.14}" fill="#ffb25a"/><circle cx="${-r * 0.02}" cy="${r * 0.74}" r="${r * 0.08}" fill="#ffb25a"/><path d="M${-r * 0.1} ${-r * 0.9}l${r * 0.2} ${r * 0.3}l${-r * 0.2} ${r * 0.25}l${r * 0.18} ${r * 0.3}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${r * 0.08} ${-r * 0.35}l${r * 0.3} ${r * 0.08}l${r * 0.08} ${r * 0.28}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${-r * 0.1} ${r * 0.18}l${-r * 0.32} ${r * 0.06}l${-r * 0.06} ${r * 0.26}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g><g class="sf"><ellipse class="fr" rx="${r * 0.9}" ry="${r * 0.3}" fill="none" stroke="#ffe58f" stroke-width="1.2" stroke-opacity=".55" opacity="0"/><g class="fz" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.5}" ry="${r * 0.6}" fill="${rg("#bfe9ff")}"/>${[0, 1, 2].map(() => `<g><circle r="4.5" fill="${rg("#dff6ff")}"/><circle r="1.2" fill="#fff"/></g>`).join("")}</g><g class="fb" opacity="0"><circle r="${r * 2}" fill="${rg("#ff7a1a")}"/><circle cy="${-r * 0.15}" r="${r * 1.1}" fill="${rg("#ffd27a")}"/>${[0, 1, 2, 3].map(() => `<ellipse rx="${r * 0.34}" ry="${r * 0.5}" fill="${rg("#ff9a2a")}"/>`).join("")}${[0, 1].map(() => `<ellipse rx="${r * 0.2}" ry="${r * 0.3}" fill="${rg("#ffe08a")}"/>`).join("")}</g><g class="fp" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.4}" ry="${r * 0.55}" fill="${rg("#7ccf3a")}"/><circle r="${r * 1.6}" fill="${rg("#8bd44a")}"/>${[0, 1, 2].map(() => `<circle r="${r * 0.45}" fill="${rg("#9be15d")}"/>`).join("")}${[0, 1, 2].map(() => `<g><circle r="2.2" fill="#8fd14f" fill-opacity=".28" stroke="#d8f5a8" stroke-width=".8"/><circle cx="-.7" cy="-.7" r=".6" fill="#fff" fill-opacity=".85"/></g>`).join("")}${[0, 1].map(() => `<path d="M0 -3C2 0 2 2 0 3C-2 2 -2 0 0 -3Z" fill="#7fc93f"/>`).join("")}</g><g class="fd" opacity="0"><circle r="${r + 4}" fill="none" stroke="#ff4f8b" stroke-width="1.6" stroke-opacity=".7"/><circle class="fd2" r="3" fill="#ff4f8b"/></g><g class="fm" opacity="0"><circle r="10" fill="${rg("#ff4d6d")}"/><circle r="5" fill="none" stroke="#ff6b81" stroke-width="1.4"/><circle r="1.7" fill="#fff"/></g><g class="fh" opacity="0">${[0, 1].map(() => '<path d="M0 3.2C-4.6 0 -4.2 -3.2 -2.1 -3.2C-1 -3.2 0 -2.2 0 -1C0 -2.2 1 -3.2 2.1 -3.2C4.2 -3.2 4.6 0 0 3.2Z" fill="#ff8fc0"/>').join("")}</g><g class="fq" opacity="0">${[0, 1, 2].map(() => '<g><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#4a2f7a" stroke-width="4" stroke-linecap="round"/><circle cy="4.6" r="2" fill="#4a2f7a"/><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#e2c8ff" stroke-width="2" stroke-linecap="round"/><circle cy="4.6" r="1.1" fill="#e2c8ff"/></g>').join("")}</g><g class="ff" opacity="0"><g><path d="M0 -5.5V-0.5" fill="none" stroke="#4a3a9a" stroke-width="5" stroke-linecap="round"/><circle cy="4" r="2.5" fill="#4a3a9a"/><path d="M0 -5.5V-0.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cy="4" r="1.4" fill="#fff"/></g>${[0, 1].map(() => '<path d="M0 -4C2.5 -1 3 1 0 3C-3 1 -2.5 -1 0 -4Z" fill="#9fd8ff" stroke="#fff" stroke-width=".6"/>').join("")}</g><g class="fo" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.55}" ry="${r * 0.64}" fill="${rg("#dfe9ff")}"/>${(() => {
-    const f1 = (n) => n.toFixed(1), cy = r * 0.9, rx = r * 1.4, ry = r * 0.56, N = 8, ang = (i) => i / N * 6.283 + 0.2;
-    let g = "";
-    for (let i = 0; i < N; i++) g += `M0 ${f1(cy)}L${f1(Math.cos(ang(i)) * rx)} ${f1(cy + Math.sin(ang(i)) * ry)}`;
-    for (const k of [0.4, 0.7, 1]) {
-      for (let i = 0; i < N; i++) g += `${i ? "L" : "M"}${f1(Math.cos(ang(i)) * rx * k)} ${f1(cy + Math.sin(ang(i)) * ry * k)}`;
-      g += "Z";
-    }
-    const ex = r * 1.04, ey = r * 1.1, ec = -r * 0.1, T = [-1.2, -0.6, 0, 0.6, 1.2];
-    let n = "", kn = "";
-    T.forEach((t) => {
-      const q = Math.sqrt(2 - t * t), a = (t - q) / 2, b = (t + q) / 2;
-      n += `M${f1(a * ex)} ${f1(ec + (t - a) * ey)}L${f1(b * ex)} ${f1(ec + (t - b) * ey)}M${f1(a * ex)} ${f1(ec + (a - t) * ey)}L${f1(b * ex)} ${f1(ec + (b - t) * ey)}`;
-      T.forEach((w) => {
-        const x = (t + w) / 2, y = (t - w) / 2;
-        if (Math.hypot(x, y) < 0.86) kn += `<circle cx="${f1(x * ex)}" cy="${f1(ec + y * ey)}" r="${f1(r * 0.09)}" fill="#fff"/>`;
-      });
-    });
-    const o = `<ellipse cy="${f1(ec)}" rx="${f1(ex)}" ry="${f1(ey)}"/>`;
-    return `<path d="${g}" fill="none" stroke="#6b7690" stroke-width="2.2" stroke-linejoin="round" opacity=".45"/><path d="${g}" fill="none" stroke="#f4f8ff" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round" opacity=".95"/><g fill="#f4f8ff" fill-opacity=".1" stroke="#6b7690" stroke-width="2.2" opacity=".45">${o}</g><g fill="none"><path d="${n}" stroke="#6b7690" stroke-width="2" opacity=".4"/><path d="${n}" stroke="#f4f8ff" stroke-width=".9" stroke-linecap="round" opacity=".9"/></g><g fill="#f4f8ff" fill-opacity=".1" stroke="#fff" stroke-width="1.3">${o}</g>${kn}<circle cy="${f1(ec - ey)}" r="${f1(r * 0.16)}" fill="#fff" stroke="#6b7690" stroke-width=".8"/>`;
-  })()}</g><g class="fsl" opacity="0"><circle r="6.5" fill="#1f2547" fill-opacity=".85" stroke="#9aa7ff" stroke-width="1.6"/><circle cx="-2.8" r="1" fill="#cfd6ff"/><circle r="1" fill="#cfd6ff"/><circle cx="2.8" r="1" fill="#cfd6ff"/><path d="M-4.6 4.6L4.6 -4.6" stroke="#ff6b81" stroke-width="1.8" stroke-linecap="round"/></g><g class="fa" opacity="0">${[0, 1].map(() => '<path d="M-5 3L0 -2L5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>').join("")}<path d="M-9 0V12M9 0V12M0 4V16" stroke="#e8f4ff" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".7"/></g><g class="fw" opacity="0"><circle r="${r * 1.5}" fill="${rg("#6ec8ff")}"/>${[0, 1, 2].map(() => `<path d="M0 -3C2.200 -.5 2.600 1.600 0 3C-2.600 1.600 -2.200 -.5 0 -3Z" fill="#8fdcff" stroke="#e6f6ff" stroke-width=".5"/>`).join("")}</g></g>` + u.buffs.map((b, i) => `<circle cx="${(i - (u.buffs.length - 1) / 2) * 7}" cy="${r + 8}" r="2.4" fill="${BF[b][1]}"/>`).join("");
+  u.el.innerHTML = (u.type == "banner" ? `<circle r="110" fill="${c}" fill-opacity=".05" stroke="${c}" stroke-opacity=".3" stroke-dasharray="4 7"/>` : "") + `<ellipse cy="${r * 0.9}" rx="${r * 1.7}" ry="${r * 0.75}" fill="${c}" fill-opacity=".16"/><ellipse class="sd" cy="${r * 0.9}" rx="${r * 0.95}" ry="${r * 0.32}" fill="#000" opacity=".35"/><g class="bd">${ap[0]}<g class="tr">${ap[1]}</g><circle class="sh" r="${r + 3}" fill="#94a3b8" fill-opacity=".14" stroke="#cbd5e1" stroke-width="1.4" opacity="0"/><circle class="st" r="${r}" opacity="0"/>${au}</g><g class="ob"></g><g class="ss" opacity="0">${[0, 1, 2, 3].map(() => `<polygon points="${poly(10, 4.6, -90, 0.46)}" fill="#ffe58f" stroke="#fff" stroke-width=".7" stroke-linejoin="round"/>`).join("")}</g><g class="eg" opacity="0"><circle r="${r * 1.9}" fill="${rg("#ff9a2a")}" opacity=".6"/><ellipse rx="${r * 0.72}" ry="${r * 0.92}" fill="#fff3df" stroke="${c}" stroke-width="2"/><circle cx="${-r * 0.32}" cy="${r * 0.62}" r="${r * 0.11}" fill="#ffb25a"/><circle cx="${r * 0.3}" cy="${r * 0.55}" r="${r * 0.14}" fill="#ffb25a"/><circle cx="${-r * 0.02}" cy="${r * 0.74}" r="${r * 0.08}" fill="#ffb25a"/><path d="M${-r * 0.1} ${-r * 0.9}l${r * 0.2} ${r * 0.3}l${-r * 0.2} ${r * 0.25}l${r * 0.18} ${r * 0.3}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${r * 0.08} ${-r * 0.35}l${r * 0.3} ${r * 0.08}l${r * 0.08} ${r * 0.28}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M${-r * 0.1} ${r * 0.18}l${-r * 0.32} ${r * 0.06}l${-r * 0.06} ${r * 0.26}" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g><g class="sf"><ellipse class="fr" rx="${r * 0.9}" ry="${r * 0.3}" fill="none" stroke="#ffe58f" stroke-width="1.2" stroke-opacity=".55" opacity="0"/><g class="fz" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.5}" ry="${r * 0.6}" fill="${rg("#bfe9ff")}"/>${[0, 1, 2].map(() => `<g><circle r="4.5" fill="${rg("#dff6ff")}"/><circle r="1.2" fill="#fff"/></g>`).join("")}</g><g class="fb" opacity="0"><circle r="${r * 2}" fill="${rg("#ff7a1a")}"/><circle cy="${-r * 0.15}" r="${r * 1.1}" fill="${rg("#ffd27a")}"/>${[0, 1, 2, 3].map(() => `<ellipse rx="${r * 0.34}" ry="${r * 0.5}" fill="${rg("#ff9a2a")}"/>`).join("")}${[0, 1].map(() => `<ellipse rx="${r * 0.2}" ry="${r * 0.3}" fill="${rg("#ffe08a")}"/>`).join("")}</g><g class="fp" opacity="0"><ellipse cy="${r * 0.9}" rx="${r * 1.4}" ry="${r * 0.55}" fill="${rg("#7ccf3a")}"/><circle r="${r * 1.6}" fill="${rg("#8bd44a")}"/>${[0, 1, 2].map(() => `<circle r="${r * 0.45}" fill="${rg("#9be15d")}"/>`).join("")}${[0, 1, 2].map(() => `<g><circle r="2.2" fill="#8fd14f" fill-opacity=".28" stroke="#d8f5a8" stroke-width=".8"/><circle cx="-.7" cy="-.7" r=".6" fill="#fff" fill-opacity=".85"/></g>`).join("")}${[0, 1].map(() => `<path d="M0 -3C2 0 2 2 0 3C-2 2 -2 0 0 -3Z" fill="#7fc93f"/>`).join("")}</g><g class="fd" opacity="0"><circle r="${r + 4}" fill="none" stroke="#ff4f8b" stroke-width="1.6" stroke-opacity=".7"/><circle class="fd2" r="3" fill="#ff4f8b"/></g><g class="fm" opacity="0"><circle r="10" fill="${rg("#ff4d6d")}"/><circle r="5" fill="none" stroke="#ff6b81" stroke-width="1.4"/><circle r="1.7" fill="#fff"/></g><g class="fh" opacity="0">${[0, 1].map(() => '<path d="M0 3.2C-4.6 0 -4.2 -3.2 -2.1 -3.2C-1 -3.2 0 -2.2 0 -1C0 -2.2 1 -3.2 2.1 -3.2C4.2 -3.2 4.6 0 0 3.2Z" fill="#ff8fc0"/>').join("")}</g><g class="fq" opacity="0">${[0, 1, 2].map(() => '<g><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#4a2f7a" stroke-width="4" stroke-linecap="round"/><circle cy="4.6" r="2" fill="#4a2f7a"/><path d="M-2.4 -2.6C-2.4 -6 2.6 -6.2 2.6 -2.8C2.6 -0.6 0 -0.6 0 1.6" fill="none" stroke="#e2c8ff" stroke-width="2" stroke-linecap="round"/><circle cy="4.6" r="1.1" fill="#e2c8ff"/></g>').join("")}</g><g class="ff" opacity="0"><g><path d="M0 -5.5V-0.5" fill="none" stroke="#4a3a9a" stroke-width="5" stroke-linecap="round"/><circle cy="4" r="2.5" fill="#4a3a9a"/><path d="M0 -5.5V-0.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cy="4" r="1.4" fill="#fff"/></g>${[0, 1].map(() => '<path d="M0 -4C2.5 -1 3 1 0 3C-3 1 -2.5 -1 0 -4Z" fill="#9fd8ff" stroke="#fff" stroke-width=".6"/>').join("")}</g><g class="fo" opacity="0"><ellipse cy="${r * 0.82}" rx="${r * 1.2}" ry="${r * 0.42}" fill="#b7e4a0" fill-opacity=".07" stroke="#b7e4a0" stroke-width=".8" stroke-opacity=".45"/><path d="M${-r * 1.2} ${r * 0.82}A${r * 1.2} ${r * 0.42} 0 0 0 ${r * 1.2} ${r * 0.82}" fill="none" stroke="#cdeebc" stroke-width="1.6" stroke-linecap="round"/></g><g class="fsl" opacity="0"><circle r="6.5" fill="#1f2547" fill-opacity=".85" stroke="#9aa7ff" stroke-width="1.6"/><circle cx="-2.8" r="1" fill="#cfd6ff"/><circle r="1" fill="#cfd6ff"/><circle cx="2.8" r="1" fill="#cfd6ff"/><path d="M-4.6 4.6L4.6 -4.6" stroke="#ff6b81" stroke-width="1.8" stroke-linecap="round"/></g><g class="fa" opacity="0">${[0, 1].map(() => '<path d="M-5 3L0 -2L5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>').join("")}<path d="M-9 0V12M9 0V12M0 4V16" stroke="#e8f4ff" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".7"/></g><g class="fw" opacity="0"><circle r="${r * 1.5}" fill="${rg("#6ec8ff")}"/>${[0, 1, 2].map(() => `<path d="M0 -3C2.200 -.5 2.600 1.600 0 3C-2.600 1.600 -2.200 -.5 0 -3Z" fill="#8fdcff" stroke="#e6f6ff" stroke-width=".5"/>`).join("")}</g></g>` + u.buffs.map((b, i) => `<circle cx="${(i - (u.buffs.length - 1) / 2) * 7}" cy="${r + 8}" r="2.4" fill="${BF[b][1]}"/>`).join("");
   u.E = {};
   ["sh", "st", "bd", "ob", "sd", "tr", "ss", "sf", "eg"].forEach((k) => u.E[k] = u.el.querySelector("." + k));
   u.E.mo = moParse(u, u.el);
@@ -1862,7 +1845,7 @@ const QK = {
   tempest: ["shake", 3.3, 4], oil: ["stretch", 5.1, 1], link: ["look", 4.4, 6], net: ["spin", 6.2, 1], crush: ["thud", 4.3, 0.14], cloud: ["hop", 4, 1.5],
   engi: ["look", 4.1, 5], spike: ["shake", 4.8, 3], taunt: ["shake", 2.8, 5], curse: ["look", 3.7, 8], clock: ["shake", 3, 2], rewind: ["spin", 6, -1],
   lava: ["thud", 5.6, 0.1], windwall: ["look", 4.6, 6], plague: ["shake", 3.6, 4], portal: ["stretch", 5.3, 1], arcane: ["look", 4.9, 6], cage: ["thud", 6.1, 0.08],
-  requiem: ["look", 5.4, 6], grave: ["stretch", 5.9, 1], bard: ["hop", 1.9, 1.8], mimic: ["look", 3.2, 7], launcher: ["thud", 5.2, 0.1], breaker: ["thud", 4.8, 0.12], pyro: ["hop", 3.2, 2.2], acro: ["hop", 2.2, 3], tailor: ["stretch", 3.8, 1], rail: ["stretch", 3, 1], shark: ["stretch", 3.4, 1], crow: ["look", 3.5, 6], firefly: ["look", 3, 5], boxer: ["hop", 2.6, 3], iaido: ["look", 3, 4], thief: ["look", 2, 3], mason: ["look", 3, 4], sparky: ["look", 2, 3], parcel: ["look", 3, 4], hypno: ["look", 3, 4], swallow: ["hop", 3.2, 3], flail: ["stretch", 2.6, 1], pinball: ["hop", 2.6, 2.2], gambler: ["hop", 2.8, 2], mini: ["hop", 2.4, 2.5], carpet: ["hop", 3.6, 2],
+  requiem: ["look", 5.4, 6], grave: ["stretch", 5.9, 1], bard: ["hop", 1.9, 1.8], mimic: ["look", 3.2, 7], launcher: ["thud", 5.2, 0.1], breaker: ["thud", 4.8, 0.12], pyro: ["hop", 3.2, 2.2], acro: ["hop", 2.2, 3], tailor: ["stretch", 3.8, 1], rail: ["stretch", 3, 1], shark: ["stretch", 3.4, 1], crow: ["look", 3.5, 6], firefly: ["look", 3, 5], boxer: ["hop", 2.6, 3], iaido: ["look", 3, 4], thief: ["look", 2, 3], element: ["look", 3, 4], mason: ["look", 3, 4], sparky: ["look", 2, 3], parcel: ["look", 3, 4], hypno: ["look", 3, 4], swallow: ["hop", 3.2, 3], flail: ["stretch", 2.6, 1], pinball: ["hop", 2.6, 2.2], gambler: ["hop", 2.8, 2], mini: ["hop", 2.4, 2.5], carpet: ["hop", 3.6, 2],
   volley: ["look", 4, 6], blink: ["spin", 4.2, 1], tow: ["shake", 4.5, 3], gunner: ["look", 4.3, 5], shotgun: ["shake", 3.9, 4], boomer: ["spin", 5, 1]
 };
 const QD = { hop: 0.6, shake: 0.55, look: 1.5, stretch: 1, thud: 0.55, spin: 0.9 };
@@ -4848,7 +4831,7 @@ const SK = {
       if (A.dead || B.dead) return;
       A.lnk = B;
       B.lnk = A;
-      A.lnt = B.lnt = 9;
+      A.lnt = B.lnt = 7;
       const g = ce("g", {});
       g.appendChild(ce("line", { stroke: TC[u.team], "stroke-width": 6, "stroke-linecap": "round", "stroke-opacity": 0.25 }));
       g.appendChild(ce("line", { stroke: "#fff", "stroke-width": 1.8, "stroke-linecap": "round" }));
@@ -4860,7 +4843,7 @@ const SK = {
       beam(u.x, u.y, B.x, B.y, TC[u.team], 3, 0.35);
       shake = Math.max(shake, 1.5);
       for (const o of [A, B]) {
-        o.sh = Math.min(24, (o.sh || 0) + 14);
+        o.sh = Math.min(24, (o.sh || 0) + 10);
         wave(o.x, o.y, 44, TC[u.team], 4);
         flashAt(o.x, o.y, 44, TC[u.team], 0.4);
       }
@@ -5406,7 +5389,7 @@ const SK = {
   requiem(u, t, bd) {
     const c = sitCtx(u), fs = c.foes.filter((o) => o.type != "mini");
     if (!fs.length) return;
-    const dm = (o) => 8 + (1 - o.hp / o.max) * 12;
+    const dm = (o) => 6 + (1 - o.hp / o.max) * 10;
     let v = 0, kills = 0;
     for (const o of fs) {
       const d = dm(o);
@@ -5484,7 +5467,7 @@ const SK = {
     u.skr = null;
     return pre(u, 0.12, () => {
       if (A.dead || u.dead) return;
-      A.gr = 4;
+      A.gr = 3;
       A.grs = u;
       const D = 4, R = A.r + 14, el = ce("g", {});
       el.innerHTML = `<circle r="${R.toFixed(1)}" fill="#ffe58f" fill-opacity=".12" stroke="#ffe58f" stroke-width="2"/><circle r="${(R - 4).toFixed(1)}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".6"/><path d="M0 ${(-R - 6).toFixed(1)}C-3 ${(-R - 9).toFixed(1)} -2 ${(-R - 13).toFixed(1)} 0 ${(-R - 15).toFixed(1)}C2 ${(-R - 13).toFixed(1)} 3 ${(-R - 9).toFixed(1)} 0 ${(-R - 6).toFixed(1)}Z" fill="#ffe58f"/>`;
@@ -5699,7 +5682,7 @@ const SK = {
       // 꿰기
       L4.forEach((o, i) => later((i + 1) * STEP, () => {
         if (o.dead) return;
-        hit(u, o, 2, { nr: 1 });
+        hit(u, o, 1.5, { nr: 1 });
         stn(o, PULL - (i + 1) * STEP);
         burst(o.x, o.y, col, 4, 80, 0.22, 1.6);
       }));
@@ -5726,7 +5709,7 @@ const SK = {
           wave(cx, cy, 26 + V.length * 8, "#fff", 3);
           flashAt(cx, cy, 22 + V.length * 7, col, 0.22);
           for (const o of V) if (!o.dead) {
-            hit(u, o, 3 + (V.length - 1) * 2 + o.max * 0.04, { nr: 1 });
+            hit(u, o, 2 + (V.length - 1) * 1.5 + o.max * 0.03, { nr: 1 });
             o.stun = Math.max(o.stun, 0.7);
           }
         });
@@ -6077,12 +6060,12 @@ const SK = {
       if (u.dead || tg.dead || tg.oteam != null) return;
       tg.oteam = tg.team;
       tg.team = u.team;
-      tg.mind = 3.5;
+      tg.mind = 2.8;
       retarget(tg);
       wave(tg.x, tg.y, tg.r + 20, "#c9a7ff", 3);
       burst(tg.x, tg.y, "#c9a7ff", 12, 120, 0.45, 2.2);
       const ring = ce("circle", { fill: "none", stroke: "#c9a7ff", "stroke-width": 2.5, "stroke-dasharray": "7 5" });
-      fx(ring, 3.5, (k) => {
+      fx(ring, 2.8, (k) => {
         ring.setAttribute("cx", tg.x);
         ring.setAttribute("cy", tg.y);
         ring.setAttribute("r", tg.r + 8);
@@ -6113,6 +6096,41 @@ const SK = {
       fx(g, 4.2, () => g.setAttribute("opacity", WAL.includes(w) ? 1 : 0));
       shake = Math.max(shake, 2);
     });
+  },
+  element(u) {
+    const tg = bestOf(sitCtx(u).foes.filter((o) => !o.dead && !(o.egg > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 180), (o) => -Math.hypot(o.x - u.x, o.y - u.y)).o;
+    if (!tg) return;
+    u.skr = null;
+    const k = (u.elem = ((u.elem ?? -1) + 1) % 3), col = ["#ff8a3d", "#8fe35a", "#9fe4ff"][k];
+    return pre(u, 0.15, () => {
+      if (u.dead || tg.dead) return;
+      const x0 = u.x, y0 = u.y - u.r, FLY = 0.22;
+      const orb = ce("circle", { r: 5, fill: col, stroke: "#fff", "stroke-width": 1.2 });
+      fx(orb, FLY, (p) => {
+        const x = x0 + (tg.x - x0) * p, y = y0 + (tg.y - y0) * p;
+        orb.setAttribute("cx", x);
+        orb.setAttribute("cy", y);
+        pt1(x, y, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, col, 0.25, 2.2, 0);
+      });
+      later(FLY, () => {
+        if (tg.dead) return;
+        burst(tg.x, tg.y, col, 12, 130, 0.4, 2.4);
+        wave(tg.x, tg.y, tg.r + 14, col, 2);
+        hit(u, tg, [6, 3, 7][k], { nr: 1 });
+        if (k === 0 && !(tg.wet > 0)) {
+          tg.burn = Math.max(tg.burn || 0, 1.5);
+          tg.bsrc = u;
+          tg.bx = tg.bx || 1;
+        } else if (k === 1) {
+          for (let i = 1; i <= 6; i++) later(i * 0.5, () => {
+            if (tg.dead) return;
+            const d = hit(u, tg, 1.3, { dot: 1, nr: 1 });
+            if (d > 0) dn(tg, Math.max(1, Math.round(d)), "#fff", false, d, u);
+            pt1(tg.x + (Math.random() - 0.5) * tg.r * 2, tg.y, 0, -34, col, 0.6, 2.4, 0);
+          });
+        } else if (k === 2) tg.slow = Math.max(tg.slow, 1.8);
+      });
+    }, false, tg);
   },
   iaido(u, t, bd) {
     const foes = sitCtx(u).foes.filter((o) => !(o.egg > 0));
@@ -6780,19 +6798,20 @@ const SK = {
           let px = o.x, py = o.y, pt = clk, bled = 0, run = 0;
           for (let i = 1; i <= 28; i++) later(i * 0.07, () => {
             if (o.dead) return;
-            // 돌진·도약·그랩·넉백처럼 아주 빠른 이동만 센다 (걷기·접근·도주는 통과)
-            const L = Math.hypot(o.x - px, o.y - py);
-            if (L > 130 * Math.max(0.001, clk - pt)) run += L;
+                        const L = Math.hypot(o.x - px, o.y - py);
+            // 빠를수록 같은 거리에도 더 아프다: 걷기(초속 90 이하) 0.042/px → 돌진(250 이상) 0.15/px
+            const v = L / Math.max(0.001, clk - pt);
+            if (v > 10) run += L * (0.042 + 0.108 * Math.max(0, Math.min(1, (v - 90) / 160)));
             pt = clk;
             px = o.x;
             py = o.y;
             let n = 0;
-            while (run >= 8 && bled < 14) {
-              run -= 8;
+            while (run >= 0.95 && bled < 15) {
+              run -= 1;
               bled++;
               later(n++ * 0.04, () => {
                 if (o.dead) return;
-                const d = hit(u, o, 1.1, { dot: 1, nr: 1 });
+                const d = hit(u, o, 1, { dot: 1, nr: 1 });
               if (d > 0) dn(o, Math.max(1, Math.round(d)), "#fff", false, d, u);
               sparks(o.x, o.y, 0, "#e5484d", 3, 12, 6.28);
               pt1(o.x, o.y, (Math.random() - 0.5) * 140, -60 - Math.random() * 80, "#fff6d8", 0.35, 2.4, 260);
@@ -6833,9 +6852,9 @@ const SK = {
     u.skr = null;
     es.forEach((o) => {
       o.tgt = u;
-      o.rt = 1.6;
+      o.rt = 1.3;
     });
-    u.guard = 1.5;
+    u.guard = 1.1;
     wave(u.x, u.y, 100, TC[u.team], 2.5);
     u.bounce = 0.35;
     shake = Math.max(shake, 1.5);
@@ -6937,7 +6956,7 @@ const SK = {
     portal(u.x, u.y, "#8fdcff");
     u.x = h[0];
     u.y = h[1];
-    u.hp = h[2];
+    u.hp += (h[2] - u.hp) * (h[2] > u.hp ? 0.75 : 1);
     u.vx = u.vy = 0;
     u.hs = [];
     portal(u.x, u.y, "#8fdcff");
@@ -8406,7 +8425,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ======== UI: 유닛 목록 · 정보 패널 ========
-const ROLE = { mason: "지형", sparky: "포격", parcel: "감염", hypno: "제어", thief: "교란", rail: "돌파", shark: "사냥", crow: "교란", firefly: "섬광", boxer: "격투", iaido: "일섬", swallow: "기동", flail: "난타", tailor: "봉합", dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래", mimic: "복제", launcher: "발사", gambler: "도박", breaker: "해체", pyro: "폭죽", acro: "콤보", pinball: "핀볼" };
+const ROLE = { element: "마법", mason: "지형", sparky: "포격", parcel: "감염", hypno: "제어", thief: "교란", rail: "돌파", shark: "사냥", crow: "교란", firefly: "섬광", boxer: "격투", iaido: "일섬", swallow: "기동", flail: "난타", tailor: "봉합", dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래", mimic: "복제", launcher: "발사", gambler: "도박", breaker: "해체", pyro: "폭죽", acro: "콤보", pinball: "핀볼" };
 const II = { und: '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3"/>', red: '<path d="M15 14l5-5-5-5M20 9H10a6 6 0 1 0 0 12h3"/>', rnd: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>', clr: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', ff: '<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', rs: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', ed: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>' };
 let tab = "u", lastBuff = null, dirty = false, lastTeam = -1, HS = [], hi = -1;
 const $$ = (s) => document.querySelectorAll(s), fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
@@ -9204,12 +9223,13 @@ MOB.add("swallow");
 #boot>div:first-of-type{margin-top:3vh}
 </style><div><h1 aria-label="TFT"><svg viewBox="-4 -4 382 144"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff"/><stop offset=".36" stop-color="#c9d2e6"/><stop offset=".52" stop-color="#7d89a8"/><stop offset=".68" stop-color="#eef2fc"/><stop offset=".95" stop-color="#9aa5c0"/></linearGradient><linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="420 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs><g transform="translate(30 0) skewX(-12)">${["#3b4358 translate(0 5)", "url(#bm)", "url(#bs)"].map((v) => { const [f, ...t] = v.split(" "); return `<path transform="${t.join(" ")}" fill="${f}" d="M0 0H112V40H79V132H33V40H0ZM122 0H220V38H168V52H210V88H168V132H122ZM228 0H340V40H307V132H261V40H228Z"/>`; }).join("")}</g></svg></h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.1</span>`;
+<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.7</span>`;
   document.body.appendChild(el);
   // 유닛별 팁: 지금 싸우는 두 유닛부터 보여주고, 나머지는 섞어서 전부 돌린다
   const TIPS = {
     flail: "돌기 시작하면 슬금슬금 물러나세요. 마지막 한 방은 던지는 것이라, 도망쳤다고 생각할 때 날아옵니다.",
     mason: "허가 없이 담을 세웁니다. 철거는 4초만 기다려 주시면 됩니다.",
+    element: "불, 독, 얼음을 골고루 대접합니다. 순서는 정해져 있고, 거절은 받지 않습니다.",
     thief: "남의 차례를 가져갑니다. 한참 기다리던 분께는 진심으로 유감을 전합니다.",
     parcel: "받는 분의 동의 없이 배송합니다. 내용물은 옆 사람과 나누게 됩니다.",
     hypno: "잠시만 저희 편이 되어 주시면 됩니다. 정신이 드신 뒤의 어색함은 책임지지 않습니다.",
