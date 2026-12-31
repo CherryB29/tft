@@ -1259,6 +1259,8 @@ const D = {
   sparky: { n: "전격포", hp: 95, spd: 22, dmg: 35, range: 130, acd: 5.5, sz: 1.15, skcd: 99, acc: 4, ai: ["near", "kite", 85, 115], g: { b: 1, w: 3, f: 0.04 }, desc: "한참 충전해서 넓은 범위를 한 방에 터뜨려요. 맞으면 충전이 깎이고(피해 160이면 초기화), 기절하거나 뜨면 처음부터 다시 시작해요" },
   mason: { n: "석공", hp: 90, spd: 32, dmg: 5, range: 90, acd: 1.2, sz: 1.1, skcd: 8.5, acc: 6, ai: ["near", "kite", 65, 95], g: { b: 2, w: 3, f: 0.04 }, desc: "위태로운 아군 앞에 4초 동안 돌벽을 세워요. 아군도 적도 지나가지 못하고, 적의 탄은 막히지만 아군의 탄은 통과해요" },
   element: { n: "원소술사", hp: 52, spd: 36, dmg: 4, range: 140, acd: 1.1, sz: 0.95, skcd: 2.2, acc: 8, ai: ["near", "kite", 100, 135], g: { b: 2, w: 4, f: 0.06 }, desc: "불, 독, 얼음을 번갈아 빠르게 던져요. 불은 태우고, 독은 서서히 갉고, 얼음은 느리게 해요. 몸이 아주 약해요" },
+  balance: { n: "천칭", hp: 68, spd: 36, dmg: 3.5, range: 100, acd: 1.1, sz: 1, skcd: 11, acc: 7, ai: ["near", "kite", 70, 110], g: { h: 2.5, w: 3, f: 0.05 }, desc: "체력 비율이 가장 낮은 아군과 가장 높은 적을 저울에 올려요. 적에게서 덜어낸 만큼 아군이 회복해, 둘의 체력이 가까워져요" },
+  urchin: { n: "성게", hp: 56, spd: 40, dmg: 4, range: 130, acd: 0.9, sz: 1, skcd: 9, acc: 7, ai: ["near", "kite", 90, 135], g: { h: 2.5, w: 2.8, f: 0.05 }, desc: "유도 가시 10발을 한 발씩 쏴요. 적이 여럿이면 고르게 나눠 맞히고, 한 적에게 몰리면 두 번째 가시부터 피해가 줄어요" },
   mini: { n: "꼬마", hp: 18, spd: 62, dmg: 2, range: 6, acd: 0.7, sz: 0.6, skcd: 99, acc: 9, ai: ["near", "rush"], g: { b: 4, f: 0.1 }, desc: "" }
 };
 
@@ -1280,6 +1282,8 @@ const ARCH = {
 };
 // 유닛 → [기본 성격, 덮어쓰기]
 const MOT = {
+  urchin: ["agile", { b: 2, w: 4.5, ln: 4, atk: "recoil", imp: "spark", ib: 0.04 }],
+  balance: ["agile", { b: 1.6, w: 4, ln: 3, atk: "recoil", imp: "holy", ib: 0.04 }],
   dash: ["sprint", { ln: 18, f: 0.085 }],
   tank: ["heavy", { b: 2.2, q: 0.2, trr: 3.5 }],
   snipe: ["mech", { vib: 0.2, b: 0.5, tr: null, atk: "recoil", ib: 0.02 }],
@@ -1486,6 +1490,8 @@ function artP(t, c, r = 11) {
     acro: () => `<g class="mo" data-m="tent,3,2.4,0,0,1,4" data-d="7,-4,11,-8,14,-4,18,-7"><path d="M7 -4C11 -8 14 -4 18 -7" fill="none" stroke="${k}" stroke-width="3.6" stroke-linecap="round"/><path d="M7 -4C11 -8 14 -4 18 -7" fill="none" stroke="${l}" stroke-width="2" stroke-linecap="round"/></g>` + f("circle", 'cy="3" r="8.800"') + `<path d="M-8 -.5Q0 -5 8 -.5" fill="none" stroke="${k}" stroke-width="4.200" stroke-linecap="round"/><path d="M-8 -.5Q0 -5 8 -.5" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><g class="mo" data-m="blink,4.100,0,0,4.500"><circle cx="-3.200" cy="4.500" r="1.800" fill="#fff"/><circle cx="3.200" cy="4.500" r="1.800" fill="#fff"/><circle cx="-3.200" cy="4.800" r=".8" fill="${k}"/><circle cx="3.200" cy="4.800" r=".8" fill="${k}"/></g><path d="M-2.500 8Q1 10.200 4 7.800" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/><g class="mo" data-m="orb,9,2.600,0,-13,4,0"><circle cx="0" cy="-13" r="2.100" fill="#ff5d73" stroke="${k}" stroke-width=".8"/></g><g class="mo" data-m="orb,9,2.600,0,-13,4,1.1"><circle cx="0" cy="-13" r="2.100" fill="#ffd166" stroke="${k}" stroke-width=".8"/></g><g class="mo" data-m="orb,9,2.600,0,-13,4,2.2"><circle cx="0" cy="-13" r="2.100" fill="#6cc6ff" stroke="${k}" stroke-width=".8"/></g>`,
     pyro: () => `<g class="mo" data-m="sy,0,1,9,8,,,,,-0.3"><rect x="5.500" y="-9" width="7" height="18" rx="2.200" fill="#c9503d" stroke="${k}" stroke-width="1" transform="rotate(25 9 0)"/><rect x="5.500" y="-2" width="7" height="3" fill="#fff" opacity=".85" transform="rotate(25 9 0)"/><rect x="5" y="-10.500" width="8" height="3" rx="1" fill="#3a3f4f" stroke="${k}" stroke-width=".8" transform="rotate(25 9 0)"/></g>` + f("circle", 'cy="3" r="9"') + `<g class="mo" data-m="sway,4,1.4,0,-3"><path d="M-6.500 -3L0 -17.500L6.500 -3Z" fill="#ffd166" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/><path d="M-4.200 -8.800H4.200" stroke="#e5484d" stroke-width="2"/><path d="M-2.200 -13.500H2.200" stroke="#6cc6ff" stroke-width="2"/><g class="mo" data-m="bob,0.8,2.600"><circle cx="0" cy="-18" r="2.200" fill="#fff" stroke="${k}" stroke-width=".9"/></g></g>` + `<g class="mo" data-m="blink,4.300,0,0,5"><circle cx="-3.400" cy="5" r="1.800" fill="#fff"/><circle cx="3.400" cy="5" r="1.800" fill="#fff"/><circle cx="-3.400" cy="5.300" r=".8" fill="${k}"/><circle cx="3.400" cy="5.300" r=".8" fill="${k}"/></g><path d="M-2.800 8.600Q0 11 2.800 8.600" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/>`,
     breaker: () => `<g class="mo" data-m="fling,3,1.4,6,8,,,,,62"><path d="M6 8L15 -9" stroke="${k}" stroke-width="4.200" stroke-linecap="round"/><path d="M6 8L15 -9" stroke="#d9b27c" stroke-width="2.200" stroke-linecap="round"/><rect x="9" y="-12.500" width="12" height="7" rx="1.500" fill="#9aa3b5" stroke="${k}" stroke-width="1" transform="rotate(28 15 -9)"/><rect x="9" y="-10.700" width="12" height="3.400" fill="#6f788c" transform="rotate(28 15 -9)"/></g>` + f("circle", 'cy="3" r="9"') + `<path d="M-9.500 0A9.500 8.500 0 0 1 9.500 0Z" fill="#ffd166" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/><rect x="-11" y="-.5" width="22" height="3" rx="1.500" fill="#ffd166" stroke="${k}" stroke-width="1"/><path d="M0 -8.200V-1.500" stroke="#fff" stroke-width="1.200" stroke-linecap="round" opacity=".6"/>` + `<g class="mo" data-m="blink,4.200,0,0,5"><circle cx="-3.400" cy="5" r="1.800" fill="#fff"/><circle cx="3.400" cy="5" r="1.800" fill="#fff"/><circle cx="-3.400" cy="5.300" r=".8" fill="${k}"/><circle cx="3.400" cy="5.300" r=".8" fill="${k}"/></g>`,
+    balance: () => f("circle", 'cy="5" r="7.5"') + `<path d="M0 -2V-9" stroke="${k}" stroke-width="1.8"/><g class="mo" data-m="sway,9,1.6,0,-9"><path d="M-10 -9H10" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"/><path d="M-10 -9l-3 7h6zM10 -9l-3 7h6z" fill="none" stroke="#ffd36b" stroke-width="1"/><path d="M-13.500 -2q3.500 4 7 0zM6.500 -2q3.500 4 7 0z" fill="#ffd36b"/></g><circle cy="-9" r="1.800" fill="#fff"/><path d="M-3.500 4h2M1.500 4h2" stroke="#fff" stroke-width="1.600" stroke-linecap="round"/>`,
+    urchin: () => `<g class="mo" data-m="spin,40"><path d="M0 -15L2.500 -8L10 -11L8 -3.500L15 0L8 3.500L10 11L2.500 8L0 15L-2.500 8L-10 11L-8 3.500L-15 0L-8 -3.500L-10 -11L-2.500 -8Z" fill="${l}" stroke="${k}" stroke-width="1.200" stroke-linejoin="round"/></g>` + f("circle", 'r="8"') + `<circle cx="-3" cy="-1" r="2" fill="#fff"/><circle cx="3" cy="-1" r="2" fill="#fff"/>`,
     launcher: () => `<g class="mo" data-m="sy,0.08,3.600,0,12"><circle cx="-7.500" cy="12" r="3.400" fill="#3a3f4f" stroke="${k}" stroke-width="1"/><circle cx="7.500" cy="12" r="3.400" fill="#3a3f4f" stroke="${k}" stroke-width="1"/><circle cx="-7.500" cy="12" r="1" fill="#b7bfd0"/><circle cx="7.500" cy="12" r="1" fill="#b7bfd0"/></g>` + `<g class="mo" data-m="fling,3,1.4,-3,1,,,,,62"><path d="M-8 7L9 -13" stroke="${k}" stroke-width="4.600" stroke-linecap="round"/><path d="M-8 7L9 -13" stroke="#d9b27c" stroke-width="2.600" stroke-linecap="round"/><rect x="-11" y="4.500" width="6.500" height="6.500" rx="1.300" fill="#7b7f90" stroke="${k}" stroke-width="1" transform="rotate(-40 -8 7)"/><path d="M5 -14.500Q9.500 -10.500 14 -14.500L12.500 -17Q9.500 -15 6.500 -17Z" fill="#b08a57" stroke="${k}" stroke-width=".9" stroke-linejoin="round"/><circle cx="9.500" cy="-17.500" r="2.700" fill="#cfd6e6" stroke="${k}" stroke-width=".9"/></g>` + f("rect", 'x="-11" y="-1" width="22" height="13" rx="4.500"') + `<path d="M-8 2.500H8" stroke="${l}" stroke-width="1.200" stroke-linecap="round" opacity=".7"/><g class="mo" data-m="blink,4.4,0,0,6"><circle cx="-3.500" cy="6" r="1.700" fill="#fff"/><circle cx="3.500" cy="6" r="1.700" fill="#fff"/><circle cx="-3.500" cy="6.300" r=".8" fill="${k}"/><circle cx="3.500" cy="6.300" r=".8" fill="${k}"/></g><g class="mo" data-m="spin,45,0,7.500,2"><circle cx="7.500" cy="2" r="2.200" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1.300 1.100"/></g>` + ``,
     gambler: () => `<g class="mo" data-m="sway,3,1.6,0,1.500">` + f("rect", 'x="-9.500" y="-8" width="19" height="19" rx="5.500"') + `<g class="mo" data-m="pip,1" opacity="1"><circle cx="0" cy="1.5" r="1.500" fill="#fff"/></g><g class="mo" data-m="pip,2" opacity="0"><circle cx="-3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="3.8" cy="5.7" r="1.500" fill="#fff"/></g><g class="mo" data-m="pip,3" opacity="0"><circle cx="-3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="0" cy="1.5" r="1.500" fill="#fff"/><circle cx="3.8" cy="5.7" r="1.500" fill="#fff"/></g><g class="mo" data-m="pip,4" opacity="0"><circle cx="-3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="-3.8" cy="5.7" r="1.500" fill="#fff"/><circle cx="3.8" cy="5.7" r="1.500" fill="#fff"/></g><g class="mo" data-m="pip,5" opacity="0"><circle cx="-3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="0" cy="1.5" r="1.500" fill="#fff"/><circle cx="-3.8" cy="5.7" r="1.500" fill="#fff"/><circle cx="3.8" cy="5.7" r="1.500" fill="#fff"/></g><g class="mo" data-m="pip,6" opacity="0"><circle cx="-3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="-3.8" cy="1.5" r="1.500" fill="#fff"/><circle cx="-3.8" cy="5.7" r="1.500" fill="#fff"/><circle cx="3.8" cy="-2.7" r="1.500" fill="#fff"/><circle cx="3.8" cy="1.5" r="1.500" fill="#fff"/><circle cx="3.8" cy="5.7" r="1.500" fill="#fff"/></g></g>` + `<g class="mo" data-m="sway,4,1.4,0,-8"><ellipse cy="-8" rx="9" ry="2" fill="#2b2b3a" stroke="${k}" stroke-width="1"/><rect x="-5.500" y="-17" width="11" height="9.500" rx="1.800" fill="#2b2b3a" stroke="${k}" stroke-width="1"/><rect x="-5.500" y="-11.500" width="11" height="2.200" fill="${l}"/></g>` + `<g class="mo" data-m="bob,2,2.200"><g class="mo" data-m="flip,0,5.500,13,-9"><circle cx="13" cy="-9" r="2.800" fill="#ffd166" stroke="${k}" stroke-width=".9"/><circle cx="13" cy="-9" r="1.300" fill="none" stroke="${k}" stroke-width=".6" opacity=".6"/></g></g>`,
     mimic: () => `<g class="mo" data-m="echo,-3.2,1.1,0,0,2.4,5,1"><circle cx="-6.500" cy="-3" r="6.500" fill="#b39ddb" fill-opacity=".32" stroke="${k}" stroke-width=".6"/></g><g class="mo" data-m="echo,3.8,1.45,0,0,2.8,0,1"><circle cx="6" cy="-1" r="9" fill="#b39ddb" fill-opacity=".5" stroke="${k}" stroke-width=".8"/></g>` + f("circle", 'cx="-1" cy="2" r="9.500"') + `<g class="mo" data-m="glow,0.8,1.3"><path d="M-1 -7.500A9.500 9.500 0 0 1 -1 11.500Z" fill="#fff" fill-opacity=".24"/></g><g class="mo" data-m="blink,3.9,0,0,0"><ellipse cx="-5" cy="0" rx="2.600" ry="3" fill="#fff"/><ellipse cx="3" cy="0" rx="2.600" ry="3" fill="#fff"/><circle cx="-4.500" cy=".5" r="1.300" fill="${k}"/><circle cx="3.500" cy=".5" r="1.300" fill="${k}"/></g><path d="M-5.500 7Q-1 10.500 3.500 7" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round"/>` + `` + `<g class="mo" data-m="glitch,1,0,0,0,3.1,0,0.3"><rect x="-9.500" y="-1" width="19" height="2.400" fill="#fff" fill-opacity=".45"/></g>`,
@@ -1836,6 +1842,8 @@ const MOS = (() => {
 })();
 // ======== 유닛별 개성 몸짓 (가만히 있을 때 가끔 하는 행동) ========
 const QK = {
+  urchin: ["look", 5, 6],
+  balance: ["look", 5, 6],
   dash: ["shake", 3.2, 5], tank: ["thud", 6, 0.12], snipe: ["look", 5, 6], heal: ["hop", 4.5, 2.5], summon: ["spin", 7, 1], bomb: ["shake", 2.4, 7],
   hook: ["look", 4.2, 8], chain: ["shake", 3.6, 4], nova: ["stretch", 5.5, 1], trap: ["thud", 4.5, 0.14], orbit: ["look", 6.5, 5],
   leech: ["stretch", 4.8, 1.1], berserk: ["shake", 2.2, 8], phoenix: ["hop", 5.2, 3.5], aegis: ["thud", 5.8, 0.07], assassin: ["look", 3.4, 10],
@@ -2746,6 +2754,33 @@ function hit(s, u, a, o = {}) {
       }));
     }
   }
+}
+// 성게 가시: 표적 반대쪽으로 튀어나갔다가 크게 꺾여 박히는 3차 베지에 탄도
+function needle(p, i) {
+  const dx = p.x - p.tx, dy = p.y - p.ty, q = Math.hypot(dx, dy) || 1, bx = dx / q, by = dy / q;
+  // 한쪽 끝에서 반대쪽 끝으로 부채꼴을 훑으며 한 발씩 (좌우 짝이 생기지 않게)
+  const side = -88 + i * 19.5, back = 45 + Math.abs(side) * 0.3;
+  const pts = [p.x, p.y, p.x + bx * back - by * side, p.y + by * back + bx * side, p.x + bx * back * 0.3 - by * side * 1.7, p.y + by * back * 0.3 + bx * side * 1.7];
+  p.el.textContent = "";
+  const line = (w, c, o) => p.el.appendChild(ce("polyline", { fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "miter", opacity: o, points: "" }));
+  p.bz = { k: 0, dur: 0.52, pts, trail: [], glow: line(4.5, TC[p.src.team], 0.4), mid: line(2, sh(TC[p.src.team], 0.45), 0.95), tip: line(1.1, "#fff", 1) };
+}
+function needleStep(p, dt) {
+  const z = p.bz;
+  if (p.rfl) { delete p.bz; return true; }
+  if (p.t && !p.t.dead) { p.tx = p.t.x; p.ty = p.t.y; }
+  z.k = Math.min(1, z.k + dt / z.dur);
+  // 처음엔 튀고, 꺾이는 구간에서 잠깐 늦췄다가, 마지막에 가속
+  const k = z.k, e = k < 0.35 ? 0.42 * (1 - (1 - k / 0.35) ** 2) : 0.42 + 0.58 * ((k - 0.35) / 0.65) ** 2.2, m = 1 - e, a = z.pts;
+  const bez = (o, t) => m * m * m * a[o] + 3 * m * m * e * a[o + 2] + 3 * m * e * e * a[o + 4] + e * e * e * t;
+  p.x = bez(0, p.tx);
+  p.y = bez(1, p.ty);
+  z.trail.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
+  if (z.trail.length > 10) z.trail.shift();
+  z.glow.setAttribute("points", z.trail.join(" "));
+  z.mid.setAttribute("points", z.trail.slice(-7).join(" "));
+  z.tip.setAttribute("points", z.trail.slice(-3).join(" "));
+  return k >= 1;
 }
 function shoot(u, t, dmg, big, straight) {
   const e = ce("g", {}), pc = big ? "#fff" : TC[u.team], pw = big ? 3.5 : 2.4;
@@ -4005,6 +4040,46 @@ function steer(u, tg, bd, dt, hl, hd) {
 
 // ======== 유닛별 스킬 ========
 const SK = {
+  // 성게: 유도 가시 10발을 사거리 안 적에게 돌아가며 분배. 같은 적의 추가 타는 60%
+  urchin(u) {
+    const foes = (r = 200) => units.filter((o) => !o.dead && !(o.egg > 0) && o.team !== u.team && Math.hypot(o.x - u.x, o.y - u.y) < r).sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y));
+    if (!foes(150).length) return;
+    return pre(u, 0.35, () => {
+      const got = new Map();
+      for (let i = 0; i < 10; i++) later(i * 0.07, () => {
+        const list = foes();
+        if (u.dead || !list.length) return;
+        const t = list.reduce((b, o) => ((got.get(o) || 0) < (got.get(b) || 0) ? o : b)), n = got.get(t) || 0;
+        got.set(t, n + 1);
+        shoot(u, t, n ? 1.6 : 2.7, true);
+        const p = P[P.length - 1];
+        needle(p, i);
+      });
+    });
+  },
+  // 천칭: 체력 비율 차이가 25%p 이상인 (다친 아군, 멀쩡한 적) 짝의 균형을 맞춤
+  balance(u) {
+    const live = units.filter((o) => !o.dead && !(o.egg > 0) && Math.hypot(o.x - u.x, o.y - u.y) < 230);
+    const rate = (o) => o.hp / o.max;
+    const a = live.filter((o) => o.team === u.team).sort((p, q) => rate(p) - rate(q))[0];
+    const e = live.filter((o) => o.team !== u.team).sort((p, q) => rate(q) - rate(p))[0];
+    if (!a || !e || rate(e) - rate(a) < 0.25) return;
+    return pre(u, 0.4, () => {
+      if (u.dead || a.dead || e.dead) return;
+      const d = Math.min(0.2, (rate(e) - rate(a)) / 2);
+      if (!(d > 0)) return;
+      const col = "#ffd36b";
+      beam(u.x, u.y - 14, e.x, e.y, col, 1.6, 0.5);
+      beam(u.x, u.y - 14, a.x, a.y, col, 1.6, 0.5);
+      burst(e.x, e.y, col, 8, 70, 0.4, 2);
+      dmgT(e, Math.min(20, e.max * d), col, u);
+      const n = Math.min(a.max - a.hp, 20, a.max * d) * (a.pois > 0 ? 0.5 : 1) * (a.wd > 0 ? 0.5 : 1);
+      a.hp += n;
+      u.sts.h += n;
+      if (n >= 1) dn(a, "+" + Math.round(n), "#58d68d");
+      burst(a.x, a.y, "#58d68d", 8, 50, 0.5, 2);
+    });
+  },
   // 돌진: 위협/저체력이면 빈 방향으로 빠지는 후퇴 돌진, 아니면 가치가 높은 적(원거리·처치 가능·약한 적)을 노려 돌진
   dash(u, t, bd) {
     const c = sitCtx(u);
@@ -8154,6 +8229,7 @@ function step(dt) {
   }
   for (const p of P) {
     if (p.done) continue;
+      if (p.bz && !needleStep(p, dt)) continue;
     if (p.str) {
       const m2 = 300 * dt;
       p.x += p.vx * dt;
@@ -8425,7 +8501,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ======== UI: 유닛 목록 · 정보 패널 ========
-const ROLE = { element: "마법", mason: "지형", sparky: "포격", parcel: "감염", hypno: "제어", thief: "교란", rail: "돌파", shark: "사냥", crow: "교란", firefly: "섬광", boxer: "격투", iaido: "일섬", swallow: "기동", flail: "난타", tailor: "봉합", dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래", mimic: "복제", launcher: "발사", gambler: "도박", breaker: "해체", pyro: "폭죽", acro: "콤보", pinball: "핀볼" };
+const ROLE = { urchin: "난사", balance: "균형", element: "마법", mason: "지형", sparky: "포격", parcel: "감염", hypno: "제어", thief: "교란", rail: "돌파", shark: "사냥", crow: "교란", firefly: "섬광", boxer: "격투", iaido: "일섬", swallow: "기동", flail: "난타", tailor: "봉합", dash: "돌격", tank: "탱커", snipe: "원거리", heal: "지원", summon: "소환", bomb: "자폭", hook: "제압", spin: "근접", chain: "원거리", nova: "제어", trap: "설치", orbit: "탱커", leech: "흡혈", berserk: "근접", phoenix: "부활", aegis: "지원", assassin: "암살", mortar: "포격", magnet: "제어", jelly: "탱커", boomer: "원거리", bat: "흡혈", laser: "관통", counter: "반격", bubble: "제어", gunner: "연사", shotgun: "근접", curse: "저주", clock: "시공", rewind: "생존", lava: "지대", spike: "제어", taunt: "탱커", meteor: "포격", frost: "제어", cloud: "제어", engi: "설치", sentry: "설치물", siren: "매혹", shroom: "혼란", wraith: "공포", mute: "침묵", tide: "젖음", tempest: "낙뢰", oil: "기름", link: "연결", tow: "견인", net: "포획", crush: "분쇄", volley: "원거리", blink: "암살", twister: "제어", reaper: "처형", banner: "지원", carpet: "포격", swap: "제압", sanct: "지원", windwall: "차단", plague: "중독", portal: "순간이동", arcane: "점멸", cage: "구속", requiem: "전역", grave: "유예", bard: "노래", mimic: "복제", launcher: "발사", gambler: "도박", breaker: "해체", pyro: "폭죽", acro: "콤보", pinball: "핀볼" };
 const II = { und: '<path d="M9 14L4 9l5-5M4 9h10a6 6 0 1 1 0 12h-3"/>', red: '<path d="M15 14l5-5-5-5M20 9H10a6 6 0 1 0 0 12h3"/>', rnd: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>', clr: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', ff: '<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', rs: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', ed: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>' };
 let tab = "u", lastBuff = null, dirty = false, lastTeam = -1, HS = [], hi = -1;
 const $$ = (s) => document.querySelectorAll(s), fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
@@ -9223,10 +9299,12 @@ MOB.add("swallow");
 #boot>div:first-of-type{margin-top:3vh}
 </style><div><h1 aria-label="TFT"><svg viewBox="-4 -4 382 144"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff"/><stop offset=".36" stop-color="#c9d2e6"/><stop offset=".52" stop-color="#7d89a8"/><stop offset=".68" stop-color="#eef2fc"/><stop offset=".95" stop-color="#9aa5c0"/></linearGradient><linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="420 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs><g transform="translate(30 0) skewX(-12)">${["#3b4358 translate(0 5)", "url(#bm)", "url(#bs)"].map((v) => { const [f, ...t] = v.split(" "); return `<path transform="${t.join(" ")}" fill="${f}" d="M0 0H112V40H79V132H33V40H0ZM122 0H220V38H168V52H210V88H168V132H122ZM228 0H340V40H307V132H261V40H228Z"/>`; }).join("")}</g></svg></h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.7</span>`;
+<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.12</span>`;
   document.body.appendChild(el);
   // 유닛별 팁: 지금 싸우는 두 유닛부터 보여주고, 나머지는 섞어서 전부 돌린다
   const TIPS = {
+    urchin: "가시를 열 발이나 쏘고도 안 쏜 척합니다. 다음 날이면 다시 빽빽합니다.",
+    balance: "공평함을 추구합니다. 다만 저울은 늘 우리 편이 가벼울 때만 꺼냅니다.",
     flail: "돌기 시작하면 슬금슬금 물러나세요. 마지막 한 방은 던지는 것이라, 도망쳤다고 생각할 때 날아옵니다.",
     mason: "허가 없이 담을 세웁니다. 철거는 4초만 기다려 주시면 됩니다.",
     element: "불, 독, 얼음을 골고루 대접합니다. 순서는 정해져 있고, 거절은 받지 않습니다.",
