@@ -2010,9 +2010,9 @@ function vis(u) {
   const Qk = quirk(u, v), Z = u.z + Qk.z + (u.oz || 0) + (g.b ? Math.pow(Math.abs(Math.sin(u.ph)), g.bp || 1) * g.b * sp : 0) + (g.h ? Math.sin(clk * (g.hf || 2.2) + u.id) * g.h : 0), brt = g.ib ? g.ib * Math.sin(clk * (g.ibf || 2.4) + u.id) * (1 - sp * 0.6) : 0, sq = u.sq + Qk.s + (u.cnt > 0 ? 0.12 : 0) + brt + (u.chm > 0 ? 0.11 * Math.pow(Math.max(0, Math.sin(clk * 12)), 4) : 0) + (u.root > 0 ? 0.13 * Math.sin(clk * 17 + u.id) : 0) + (u.cfs > 0 ? 0.09 * Math.sin(clk * 7 + u.id) : 0) + (u.air > 0 ? -0.32 * Math.abs(1 - 2 * (1 - Math.max(0, u.air) / u.airT)) : 0) + (g.q ? g.q * (Math.sin(u.ph * 2) * sp + 0.25 * Math.sin(clk * 3 + u.id)) : 0);
   const ez = u.rsk > 0 ? u.rsk < 0.5 ? 2 * u.rsk * u.rsk : 1 - Math.pow(-2 * u.rsk + 2, 2) / 2 : 0, zs = 1 + Z / 110, sx = (1 + sq * 0.6) * br * sb * zs, sy = (1 - sq * 0.5) * br * sb * zs;
   const tl = u.tl + Qk.t + (u.ot || 0) + (g.ln ? g.ln * Math.max(-1, Math.min(1, u.vx / 55)) : 0) + (g.vib ? g.vib * Math.sin(clk * 57 + u.id) * (0.35 + sp) : 0) + (g.w ? g.w * Math.sin(u.ph) * sp : 0) + (g.r ? u.rollA : 0) + (u.d.aim == "body" ? u.fa : 0) + (u.spin > 0 ? clk * 1100 : 0) + 360 * ez;
-  u.el.setAttribute("transform", `translate(${(u.x + u.lx + (u.ox || 0)).toFixed(1)},${(u.y + u.ly + (u.oy || 0)).toFixed(1)})`);
+  sa(u.el, "transform", `translate(${(u.x + u.lx + (u.ox || 0)).toFixed(1)},${(u.y + u.ly + (u.oy || 0)).toFixed(1)})`);
   sa(u.el, "opacity", u.cloak > 0 ? 0.3 : 1);
-  u.E.bd.setAttribute("transform", `translate(0,${(-Z).toFixed(1)}) rotate(${(tl + (u.stun > 0 ? Math.sin(clk * 14) * 7 : 0) + (u.cfs > 0 ? Math.sin(clk * 9 + u.id) * 16 : 0) + (u.fear > 0 ? Math.sin(clk * 45) * 5 : 0) + (u.air > 0 ? (() => {
+  sa(u.E.bd, "transform", `translate(0,${(-Z).toFixed(1)}) rotate(${(tl + (u.stun > 0 ? Math.sin(clk * 14) * 7 : 0) + (u.cfs > 0 ? Math.sin(clk * 9 + u.id) * 16 : 0) + (u.fear > 0 ? Math.sin(clk * 45) * 5 : 0) + (u.air > 0 ? (() => {
     const k = 1 - Math.max(0, u.air) / u.airT, e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
     return 360 * e + 10 * Math.sin(k * 20);
   })() : 0)).toFixed(1)}) scale(${sx.toFixed(3)},${sy.toFixed(3)})`);
@@ -2020,7 +2020,7 @@ function vis(u) {
   const sc = Math.max(0.45, 1 - Z / 70), cy = u.r * 0.9;
   sa(u.E.sd, "transform", `translate(0,${cy}) scale(${sc.toFixed(2)}) translate(0,${-cy})`);
   sa(u.E.sd, "opacity", Math.max(0.12, 0.35 - Z / 160).toFixed(2));
-  u.hb.setAttribute("transform", `translate(${u.x.toFixed(1)},${(u.y - u.r * u.top - 5 - Z * 0.6).toFixed(1)})`);
+  sa(u.hb, "transform", `translate(${u.x.toFixed(1)},${(u.y - u.r * u.top - 5 - Z * 0.6).toFixed(1)})`);
   sa(u.hb, "opacity", u.cloak > 0 ? 0.3 : 1);
   const hr = Math.max(0, Math.min(1, u.hp / u.max));
   sa(u.hbf, "width", (24 * hr).toFixed(1));
@@ -2063,6 +2063,7 @@ function vis(u) {
 
 // ======== 상태이상 시각 효과 (기절/둔화/화상/중독/흡수/표식) ========
 function statusFx(u, Z) {
+  if (!(u.stun > 0 || u.slow > 0 || u.burn > 0 || u.pois > 0 || u.drn > 0 || u.mk > 0 || u.chm > 0 || u.cfs > 0 || u.fear > 0 || u.root > 0 || u.sil > 0 || u.wet > 0) && u.sfs && !u.sfs.any) return;
   const E = u.E, r = u.r, hy = -r * 1.15 - Z * 0.6, fy = r * 0.9, S = u.sfs || (u.sfs = {}), q = E.sf.children, fr2 = q[0], fz = q[1], fb = q[2], fp = q[3], fd = q[4], fm = q[5], fh = q[6], fw = q[12], fq = q[7], ff = q[8], fo = q[9], fsl = q[10], fa = q[11], A = (e, o) => sa(e, "opacity", o);
   const on = { s: u.stun > 0, z: u.slow > 0, b: u.burn > 0, p: u.pois > 0, d: u.drn > 0, m: u.mk > 0, h: u.chm > 0, qq: u.cfs > 0, f: u.fear > 0, o: u.root > 0, l: u.sil > 0, w: u.wet > 0 };
   const any = on.s || on.z || on.b || on.p || on.d || on.m || on.h || on.qq || on.f || on.o || on.l || on.w;
@@ -8293,7 +8294,9 @@ function step(dt) {
     if (a.dead || a.hop || a.pl) continue;
     for (const b of units) {
       if (a === b || b.dead) continue;
-      const dx = a.x - b.x, dy = a.y - b.y, q = Math.hypot(dx, dy), m = a.r + b.r;
+      const dx = a.x - b.x, dy = a.y - b.y, m = a.r + b.r;
+      if (dx >= m || dx <= -m || dy >= m || dy <= -m) continue;
+      const q = Math.hypot(dx, dy);
       if (q < m && q > 0) {
         const p = (m - q) * 0.5 * Math.min(1, dt * 10);
         a.x += dx / q * p;
@@ -9303,7 +9306,7 @@ $("#pz").onclick = () => {
   $("#pz").innerHTML = bl(paused ? "play" : "pause", paused ? "재개" : "정지");
 };
 $("#sp").onclick = () => {
-  spd = spd == 1 ? 2 : spd == 2 ? 4 : 1;
+  spd = spd == 1 ? 2 : spd == 2 ? 4 : spd == 4 ? 0.5 : 1;
   $("#sp").innerHTML = bl("ff", "배속 x" + spd);
 };
 refresh();
@@ -9434,7 +9437,7 @@ MOB.add("swallow");
 #boot>div:first-of-type{margin-top:3vh}
 </style><div><h1 aria-label="TFT"><svg viewBox="-4 -4 382 144"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff"/><stop offset=".36" stop-color="#c9d2e6"/><stop offset=".52" stop-color="#7d89a8"/><stop offset=".68" stop-color="#eef2fc"/><stop offset=".95" stop-color="#9aa5c0"/></linearGradient><linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="420 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs><g transform="translate(30 0) skewX(-12)">${["#3b4358 translate(0 5)", "url(#bm)", "url(#bs)"].map((v) => { const [f, ...t] = v.split(" "); return `<path transform="${t.join(" ")}" fill="${f}" d="M0 0H112V40H79V132H33V40H0ZM122 0H220V38H168V52H210V88H168V132H122ZM228 0H340V40H307V132H261V40H228Z"/>`; }).join("")}</g></svg></h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.33</span>`;
+<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.34</span>`;
   document.body.appendChild(el);
   // 유닛별 팁: 지금 싸우는 두 유닛부터 보여주고, 나머지는 섞어서 전부 돌린다
   const TIPS = {
