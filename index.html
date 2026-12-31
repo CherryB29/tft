@@ -3421,7 +3421,7 @@ function flyStep(u, dt) {
   if (!b.got && !o.dead && Math.hypot(o.x - u.x, o.y - u.y) < o.r + u.r + 10) {
     b.got = true;
     for (let i = 0; i < 7; i++) pt1(o.x, o.y, b.ux * (60 + Math.random() * 90) + (Math.random() - 0.5) * 70, b.uy * (60 + Math.random() * 90) + (Math.random() - 0.5) * 70, i % 2 ? "#fff" : TC[u.team], 0.3, 2, 40);
-    hit(u, o, 4, { nr: 1 });
+    hit(u, o, 3.2, { nr: 1 });
   }
   if (k >= 1) {
     u.fly = null;
@@ -9303,7 +9303,7 @@ MOB.add("swallow");
 #boot>div:first-of-type{margin-top:3vh}
 </style><div><h1 aria-label="TFT"><svg viewBox="-4 -4 382 144"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff"/><stop offset=".36" stop-color="#c9d2e6"/><stop offset=".52" stop-color="#7d89a8"/><stop offset=".68" stop-color="#eef2fc"/><stop offset=".95" stop-color="#9aa5c0"/></linearGradient><linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="420 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs><g transform="translate(30 0) skewX(-12)">${["#3b4358 translate(0 5)", "url(#bm)", "url(#bs)"].map((v) => { const [f, ...t] = v.split(" "); return `<path transform="${t.join(" ")}" fill="${f}" d="M0 0H112V40H79V132H33V40H0ZM122 0H220V38H168V52H210V88H168V132H122ZM228 0H340V40H307V132H261V40H228Z"/>`; }).join("")}</g></svg></h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.24</span>`;
+<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.25</span>`;
   document.body.appendChild(el);
   // 유닛별 팁: 지금 싸우는 두 유닛부터 보여주고, 나머지는 섞어서 전부 돌린다
   const TIPS = {
