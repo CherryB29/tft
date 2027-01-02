@@ -1139,11 +1139,29 @@ button {
   height: 40px;
 }
 .cd{position:relative}.cd i{word-break:keep-all}.cd .no{position:absolute;top:4px;left:6px;font:600 9px/1 system-ui,sans-serif;font-style:normal;opacity:.4;pointer-events:none}.nm .no2{font-size:11px;font-style:normal;font-weight:500;opacity:.5;margin-left:5px}
+#betb{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:5;pointer-events:auto;height:34px;padding:0 14px;border-radius:6px;border:1px solid #ffd36b66;background:#1d1a12ee;color:#ffd36b;font:800 13px system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 16px #0008}
+#betx{display:none;position:fixed;inset:0;z-index:60;background:#0a0c12;justify-content:center;font:14px system-ui,sans-serif;color:#eef1f8;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.bi{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+#betx button,.betr button{font:inherit;color:inherit;border:0;cursor:pointer}
+#betx .bc{display:flex;flex-direction:column;gap:10px;width:min(100vw,430px);height:100%;box-sizing:border-box;padding:12px}
+#betx header{display:flex;justify-content:space-between;align-items:center}
+#betx .bx{width:40px;height:40px;border-radius:6px;background:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:#aab0bf}
+#betx .sc{color:#8b92a5;font-size:12px}#betx .sc b{margin-left:6px;font-size:20px;color:#fff;vertical-align:-2px}
+#betx .mw{flex:1;min-height:0;position:relative}#betx .map{position:absolute;inset:0;width:100%;height:100%}#betx .map g[data-u]{cursor:pointer}
+#betx .info{margin:0;height:38px;overflow:hidden;font-size:12px;line-height:1.55;color:#8b92a5;text-align:center;word-break:keep-all}#betx .info b{color:#fff;margin-right:4px}
+#betx .pk{display:grid;grid-template-columns:1fr 1fr;gap:8px}#betx .pk button{height:54px;border-radius:6px;background:var(--c);color:#fff;font-weight:800;font-size:16px}#betx .pk button:active{filter:brightness(.8)}
+#betb,#bpk,#bq,.betr button{gap:6px;justify-content:center;align-items:center}#betb,.betr button{display:flex}#bpk b{color:var(--c)}
+.betr{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px;padding:12px;width:100%;box-sizing:border-box;border-radius:8px;background:#ffffff0d;animation:betin .4s both}.betr b{font-size:15px}.betr strong{font-size:34px;line-height:1.1}.betr.ok strong,.betr.ok b{color:#ffd36b}.betr.no strong,.betr.no b{color:#ff7a7a}.betr span{opacity:.6}.betr button{margin-top:6px;padding:10px 22px;border-radius:6px;background:#ffd36b;color:#222;font-weight:800}
+#bq{display:none}#bpk{display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 60px);z-index:20;padding:7px 14px;border-radius:6px;background:#0d101ae6;font:800 13px system-ui,sans-serif;color:#fff;border:1px solid var(--c);white-space:nowrap;pointer-events:none}
+body.betting #bpk{display:flex}body.betting #bq{display:flex;flex-direction:column;font-size:11px}#bq .bi{width:18px;height:18px}
+body.betting #ee,body.betting #rs,body.betting #cm,body.betting #zt,body.betting #res .rc>*:has(#re){display:none!important}
+.betr .ghost{background:#ffffff14!important;color:#fff!important}
+@keyframes betin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 16 -6"/></filter><filter id="lglow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>
 <div id="app">
 <div id="hud">
-<div id="hed" class="hrow"><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="ttl">TFT<small id="sub"></small></div><div class="sp"></div><button class="ib" id="und"></button><button class="ib" id="red"></button><div class="rg"><button class="ib big" id="rnd" aria-label="랜덤 배치"></button><button class="ib sm" id="rst" aria-label="랜덤 배치 설정"></button></div><button class="ib" id="clr"></button></div>
+<div id="hed" class="hrow"><button id="betb" type="button"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span>승부 예측</span></button><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="ttl">TFT<small id="sub"></small></div><div class="sp"></div><button class="ib" id="und"></button><button class="ib" id="red"></button><div class="rg"><button class="ib big" id="rnd" aria-label="랜덤 배치"></button><button class="ib sm" id="rst" aria-label="랜덤 배치 설정"></button></div><button class="ib" id="clr"></button></div>
 <div id="hbt" class="hrow" style="display:none"><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="pills" id="pills"></div><div class="tmr" id="tm">0:00</div></div>
 </div>
 <div id="fw"><svg id="field" viewBox="0 0 360 400">
@@ -1160,7 +1178,7 @@ button {
 <input id="uq" type="search" placeholder="유닛 검색" aria-label="유닛 검색" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" style="box-sizing:border-box;width:100%;height:44px;margin:6px 0;padding:0 14px 0 40px;border-radius:22px;border:1px solid #ffffff22;background:#ffffff0d url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23889' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M12 12l4 4'/%3E%3C/svg%3E&quot;) no-repeat 14px center;color:inherit;font:inherit;font-size:16px;outline:none"><div class="cards" id="rt"></div><div class="cards" id="rb" style="display:none"></div>
 <div class="info" id="cap"></div>
 </div>
-<div id="bp"><button class="cb" id="pz"></button><button class="cb" id="sp"></button><button class="cb" id="cm"></button><button class="cb" id="rs"></button><button class="cb pri" id="ee"></button></div>
+<div id="bp"><button class="cb" id="pz"></button><button class="cb" id="sp"></button><button class="cb" id="cm"></button><button class="cb" id="rs"></button><button class="cb" id="bq" type="button"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4M5 4h11l-2 4 2 4H5"/></svg><span>포기</span></button><button class="cb pri" id="ee"></button></div>
 </div>
 <div id="rset"></div>
 <script>
@@ -4710,7 +4728,7 @@ const SK = {
       u.grav = 1.5;
       if (u.core) u.core.remove();
       u.core = ce("g", {});
-      u.core.innerHTML = `<circle r="15" fill="#05060a" fill-opacity=".7"/><circle r="15" fill="none" stroke="${TC[u.team]}" stroke-width="2.4"/><circle r="24" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 6"/>`;
+      u.core.innerHTML = `<circle r="13" fill="#05060a" fill-opacity=".6"/><circle r="13" fill="none" stroke="${TC[u.team]}" stroke-width="1.800" stroke-opacity=".8"/>`;
       $mn.appendChild(u.core);
       return 1;
     }
@@ -7782,7 +7800,7 @@ function step(dt) {
     if (u.grav > 0) {
       u.grav -= dt;
       dmp(u, dt);
-      if (u.core) u.core.setAttribute("transform", `translate(${u.x.toFixed(1)} ${u.y.toFixed(1)}) scale(${(1 + 0.12 * Math.sin(clk * 22)).toFixed(2)}) rotate(${(clk * 140).toFixed(0)})`);
+      if (u.core) u.core.setAttribute("transform", `translate(${u.x.toFixed(1)} ${u.y.toFixed(1)}) scale(${(1 + 0.08 * Math.sin(clk * 14)).toFixed(2)}) rotate(${(clk * 140).toFixed(0)})`);
       for (const o of units) {
         if (o.dead || o.team === u.team) continue;
         const q = Math.hypot(o.x - u.x, o.y - u.y);
@@ -7792,6 +7810,22 @@ function step(dt) {
           o.ky += (u.y - o.y) / q * fo;
         }
       }
+      // 은은한 끌림: 소용돌이치며 빨려 드는 작은 입자 + 천천히 조여드는 옅은 고리
+      if (Math.random() < dt * 18) {
+        const a = Math.random() * 6.28;
+        pt1(u.x + Math.cos(a) * 140, u.y + Math.sin(a) * 140, -Math.cos(a) * 180 - Math.sin(a) * 130, -Math.sin(a) * 180 + Math.cos(a) * 130, TC[u.team], 0.5, 1.6);
+      }
+      if (!u.gw || u.gw <= 0) {
+        u.gw = 0.4;
+        const e = ce("circle", { cx: u.x, cy: u.y, fill: "none", stroke: TC[u.team], "stroke-width": 1 });
+        fx(e, 0.6, (k) => {
+          e.setAttribute("cx", u.x);
+          e.setAttribute("cy", u.y);
+          e.setAttribute("r", (150 * (1 - k) + 14).toFixed(1));
+          e.setAttribute("opacity", (0.4 * Math.sin(k * Math.PI)).toFixed(2));
+        });
+      }
+      u.gw -= dt;
       if (u.grav <= 0) {
         if (u.core) {
           u.core.remove();
@@ -9073,6 +9107,10 @@ function clear() {
   LT = [];
   ZN.forEach((z) => zrm(z));
   ZN = [];
+  LNK.length = 0;
+  WAL.length = 0;
+  $fx.textContent = "";
+  $mn.textContent = "";
 }
 $("#clr").onclick = () => {
   if (mode == "edit") {
@@ -9192,6 +9230,7 @@ function showResult(t) {
   const cf = Array.from({ length: 44 }, () => `<span style="left:${(Math.random() * 100).toFixed(0)}%;background:${R(cols)};animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * 0.7).toFixed(2)}s"></span>`).join("");
   r.style.setProperty("--rc", c);
   r.innerHTML = (t >= 0 ? `<div class="cf">${cf}</div>` : "") + `<div class="rc"><div class="crown">${t >= 0 ? `<svg viewBox="0 0 48 32"><path d="M4 28L8 8l10 10L24 3l6 15L40 8l4 20z" fill="${c}" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>` : ""}</div><h2>${t >= 0 ? TN[t] + " 팀 승리" : "무승부"}</h2><p>${t >= 0 ? "남은 유닛 " + units.length + " · 전투 시간 " + fmt(bT) : "모두 쓰러졌어요"}</p><div class="rrow"><button class="rb2 sec" id="re">편집</button><button class="rb2 sec" id="rx">통계</button><button class="rb2 pri" id="rr">다시 하기</button></div></div>`;
+  betSettle(t);
   r.style.display = "flex";
   $("#re").onclick = edit;
   $("#rx").onclick = showStats;
@@ -9236,6 +9275,8 @@ const hideRes = () => {
 
 // ======== 전투 시작 / 편집 모드 전환 ========
 function begin() {
+  if (!betGo) { betForfeit(); document.body.classList.remove("betting"); } // 예측 전투를 중간에 그만두면 틀린 것으로 처리
+  betGo = false;
   cursor(0, false);
   if (mode == "edit") {
     const c = tot();
@@ -9280,6 +9321,8 @@ function begin() {
   counts();
 }
 function edit() {
+  betForfeit();
+  document.body.classList.remove("betting");
   clear();
   units = snap.map(mk);
   mode = "edit";
@@ -9298,6 +9341,136 @@ function edit() {
   refresh();
   commit();
 }
+// ======== 승부 예측 ========
+var bet = null, betGo = false, betTeams = null, betKeep = null; // 시작 시 edit()가 먼저 불려서 var 사용
+const BPT = 100, bank = { score: 0, win: 0, lose: 0, streak: 0, best: 0 };
+try { Object.assign(bank, JSON.parse(localStorage.getItem("tftPick") || "{}")); } catch (e) {}
+const betSave = () => { try { localStorage.setItem("tftPick", JSON.stringify(bank)); } catch (e) {} };
+// 적중·실패 반영. 점수는 0 아래로 내려가지 않음
+function betScore(win) {
+  const before = bank.score;
+  bank.score = Math.max(0, before + (win ? BPT : -BPT));
+  bank[win ? "win" : "lose"]++;
+  bank.streak = win ? bank.streak + 1 : 0;
+  bank.best = Math.max(bank.best, bank.streak);
+  betSave();
+  return bank.score - before;
+}
+function betForfeit() {
+  if (!bet) return;
+  bet = null;
+  betScore(false);
+  toast("예측 포기 · 틀린 것으로 처리했어요");
+}
+const betBox = document.createElement("div");
+betBox.id = "betx";
+document.body.appendChild(betBox);
+let betPos = null, betSel = null;
+function betRoll() {
+  const pool = shuf(Object.keys(D).filter((k) => k != "mini" && k != "sentry"));
+  betTeams = [pool.slice(0, 5), pool.slice(5, 10)];
+  betPos = [0, 1].map((t) => {
+    const g = RSREG(2, t), out = [];
+    while (out.length < 5) {
+      let p, n = 0;
+      do p = [g[0] + Math.random() * (g[1] - g[0]), g[2] + Math.random() * (g[3] - g[2])];
+      while (n++ < 40 && out.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 60));
+      out.push(p);
+    }
+    return out;
+  });
+  betSel = null;
+}
+function betRender() {
+  const sel = betSel && betTeams[betSel[0]][betSel[1]];
+  const dots = betTeams.map((list, t) => list.map((k, n) => {
+    const [x, y] = betPos[t][n], on = betSel && betSel[0] == t && betSel[1] == n;
+    return `<g data-u="${t},${n}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="34" fill="#fff" fill-opacity="${on ? 0.12 : 0}" stroke="#fff" stroke-opacity="${on ? 0.9 : 0}" stroke-width="2"/><g transform="scale(2)">${art(k, TC[t], 11)}</g></g>`;
+  }).join("")).join("");
+  const map = `<svg class="map" viewBox="0 0 ${W} ${H}"><path d="M0 ${H / 2}H${W}" stroke="#ffffff1c" stroke-width="2"/>${dots}</svg>`;
+  betBox.innerHTML = `<div class="bc"><header><button type="button" class="bx" data-x aria-label="닫기"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sc">점수 <b>${bank.score.toLocaleString()}</b></div><button type="button" class="bx" data-re aria-label="다른 대진"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></header><div class="mw">${map}</div><p class="info">${sel ? `<b>${D[sel].n}</b> ${D[sel].desc}` : "어느 팀이 이길까요?"}</p><div class="pk">${[0, 1].map((t) => `<button type="button" data-pick="${t}" style="--c:${TC[t]}">${TN[t]} 승리</button>`).join("")}</div></div>`;
+}
+function betOpen() {
+  if (mode != "edit") edit();
+  if (!betTeams) betRoll();
+  betRender();
+  betBox.style.display = "flex";
+}
+function betPlay(pick) {
+  if (mode != "edit") edit();
+  if (!betKeep) betKeep = units.map((u) => ({ x: u.x, y: u.y, team: u.team, type: u.type, buffs: [...u.buffs], lv: u.lv }));
+  clear();
+  units = [];
+  betTeams.forEach((list, t) => {
+    list.forEach((type, n) => units.push(mk({ x: betPos[t][n][0], y: betPos[t][n][1], team: t, type, buffs: [] })));
+  });
+  refresh();
+  commit();
+  bet = { pick };
+  betTeams = null;
+  betBox.style.display = "none";
+  betGo = true;
+  begin();
+  document.body.classList.add("betting");
+  betTag.style.setProperty("--c", TC[pick]);
+  betTag.innerHTML = `<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span>내 예측 <b>${TN[pick]} 팀</b></span>`;
+  betQuit(false);
+}
+function betSettle(t) {
+  if (!bet) return;
+  const win = t === bet.pick;
+  bet = null;
+  const diff = t < 0 ? 0 : betScore(win);
+  const d = document.createElement("div");
+  d.className = "betr " + (t < 0 ? "" : win ? "ok" : "no");
+  d.innerHTML = `<b>${t < 0 ? "무승부" : win ? "예측 적중!" : "예측 실패"}</b><strong>${diff > 0 ? "+" : ""}${diff}</strong><span>내 점수 ${bank.score.toLocaleString()}</span><button type="button"><span>다음 승부</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+  d.querySelector("button").onclick = () => { edit(); betOpen(); };
+  const x = d.appendChild(document.createElement("button"));
+  x.type = "button";
+  x.className = "ghost";
+  x.textContent = "나가기";
+  x.onclick = betExit;
+  $("#bp").style.display = "none"; // 승부가 끝나면 정지·포기 바는 필요 없음
+  $("#res .rc").appendChild(d);
+}
+betBox.addEventListener("click", (e) => {
+  const b = e.target.closest("button, [data-u]");
+  if (!b) return;
+  if (b.dataset.u) { betSel = b.dataset.u.split(",").map(Number); betRender(); }
+  else if (b.dataset.pick) betPlay(+b.dataset.pick);
+  else if ("re" in b.dataset) { betRoll(); betRender(); }
+  else betExit();
+});
+const betTag = document.body.appendChild(document.createElement("div"));
+betTag.id = "bpk";
+// 예측 모드를 나가면 원래 편집하던 배치를 되돌림
+function betExit() {
+  betBox.style.display = "none";
+  if (mode != "edit") edit();
+  if (!betKeep) return;
+  clear();
+  units = betKeep.map(mk);
+  betKeep = null;
+  refresh();
+  commit();
+}
+// 포기는 실수 방지로 두 번 눌러야 함
+const BFLAG = '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4M5 4h11l-2 4 2 4H5"/></svg><span>포기</span>';
+let betArm = 0;
+function betQuit(press) {
+  const b = $("#bq");
+  clearTimeout(betArm);
+  betArm = 0;
+  if (press && b.dataset.arm) { delete b.dataset.arm; b.innerHTML = BFLAG; betOpen(); return; }
+  delete b.dataset.arm;
+  b.innerHTML = BFLAG;
+  if (!press) return;
+  b.dataset.arm = "1";
+  b.textContent = "한 번 더";
+  betArm = setTimeout(() => betQuit(false), 2500);
+}
+$("#bq").onclick = () => betQuit(true);
+$("#betb").onclick = betOpen;
 $("#go").onclick = begin;
 $("#rs").onclick = begin;
 $("#ee").onclick = edit;
@@ -9437,7 +9610,7 @@ MOB.add("swallow");
 #boot>div:first-of-type{margin-top:3vh}
 </style><div><h1 aria-label="TFT"><svg viewBox="-4 -4 382 144"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff"/><stop offset=".36" stop-color="#c9d2e6"/><stop offset=".52" stop-color="#7d89a8"/><stop offset=".68" stop-color="#eef2fc"/><stop offset=".95" stop-color="#9aa5c0"/></linearGradient><linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="420 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs><g transform="translate(30 0) skewX(-12)">${["#3b4358 translate(0 5)", "url(#bm)", "url(#bs)"].map((v) => { const [f, ...t] = v.split(" "); return `<path transform="${t.join(" ")}" fill="${f}" d="M0 0H112V40H79V132H33V40H0ZM122 0H220V38H168V52H210V88H168V132H122ZM228 0H340V40H307V132H261V40H228Z"/>`; }).join("")}</g></svg></h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.34</span>`;
+<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.41</span>`;
   document.body.appendChild(el);
   // 유닛별 팁: 지금 싸우는 두 유닛부터 보여주고, 나머지는 섞어서 전부 돌린다
   const TIPS = {
