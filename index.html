@@ -1139,29 +1139,44 @@ button {
   height: 40px;
 }
 .cd{position:relative}.cd i{word-break:keep-all}.cd .no{position:absolute;top:4px;left:6px;font:600 9px/1 system-ui,sans-serif;font-style:normal;opacity:.4;pointer-events:none}.nm .no2{font-size:11px;font-style:normal;font-weight:500;opacity:.5;margin-left:5px}
-#betb{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:5;pointer-events:auto;height:34px;padding:0 14px;border-radius:6px;border:1px solid #ffd36b66;background:#1d1a12ee;color:#ffd36b;font:800 13px system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 16px #0008}
-#betx{display:none;position:fixed;inset:0;z-index:60;background:#0a0c12;justify-content:center;font:14px system-ui,sans-serif;color:#eef1f8;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+
+#betx{display:none;position:fixed;inset:0;z-index:60;flex-direction:column;font:14px system-ui,sans-serif;color:#eef1f8}
 .bi{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 #betx button,.betr button{font:inherit;color:inherit;border:0;cursor:pointer}
-#betx .bc{display:flex;flex-direction:column;gap:10px;width:min(100vw,430px);height:100%;box-sizing:border-box;padding:12px}
-#betx header{display:flex;justify-content:space-between;align-items:center}
+body.picking #hed,body.picking #ep,body.picking #zt,body.picking #tools,body.picking #md{display:none!important}
+#betx .tools2{display:flex;gap:8px;margin-top:10px}#betx .tools2 button{flex:1;height:40px;border-radius:6px;background:#ffffff0f;color:#aab0bf;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px}
+#betx header{display:flex;justify-content:center;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:#0a0c12}
 #betx .bx{width:40px;height:40px;border-radius:6px;background:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:#aab0bf}
 #betx .sc{color:#8b92a5;font-size:12px}#betx .sc b{margin-left:6px;font-size:20px;color:#fff;vertical-align:-2px}
-#betx .mw{flex:1;min-height:0;position:relative}#betx .map{position:absolute;inset:0;width:100%;height:100%}#betx .map g[data-u]{cursor:pointer}
-#betx .info{margin:0;height:38px;overflow:hidden;font-size:12px;line-height:1.55;color:#8b92a5;text-align:center;word-break:keep-all}#betx .info b{color:#fff;margin-right:4px}
+#betx .mid{flex:1}
+#betx footer{padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 12px);background:#0a0c12}
+#betx .binfo{margin:0 0 8px;height:38px;overflow:hidden;font-size:12px;line-height:1.55;color:#8b92a5;text-align:center;word-break:keep-all}#betx .binfo b{margin-right:4px}
 #betx .pk{display:grid;grid-template-columns:1fr 1fr;gap:8px}#betx .pk button{height:54px;border-radius:6px;background:var(--c);color:#fff;font-weight:800;font-size:16px}#betx .pk button:active{filter:brightness(.8)}
-#betb,#bpk,#bq,.betr button{gap:6px;justify-content:center;align-items:center}#betb,.betr button{display:flex}#bpk b{color:var(--c)}
-.betr{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px;padding:12px;width:100%;box-sizing:border-box;border-radius:8px;background:#ffffff0d;animation:betin .4s both}.betr b{font-size:15px}.betr strong{font-size:34px;line-height:1.1}.betr.ok strong,.betr.ok b{color:#ffd36b}.betr.no strong,.betr.no b{color:#ff7a7a}.betr span{opacity:.6}.betr button{margin-top:6px;padding:10px 22px;border-radius:6px;background:#ffd36b;color:#222;font-weight:800}
+.betr .row{display:flex;gap:6px;margin-top:6px;width:100%}.betr .row button{flex:1;margin:0!important;padding:10px 4px!important;white-space:nowrap}
+#bpk,#bq,.betr button{gap:6px;justify-content:center;align-items:center}.betr button{display:flex}#bpk b{color:var(--c)}
+.betr{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px;padding:12px;width:100%;box-sizing:border-box;border-radius:8px;background:#ffffff0d;animation:betin .4s both}.betr b{font-size:15px}.betr strong{font-size:34px;line-height:1.1}.betr.ok strong,.betr.ok b{color:#ffd36b}.betr.no strong,.betr.no b{color:#ff7a7a}.betr>span{opacity:.6}.betr button{margin-top:6px;padding:10px 22px;border-radius:6px;background:#ffd36b;color:#222;font-weight:800}
 #bq{display:none}#bpk{display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 60px);z-index:20;padding:7px 14px;border-radius:6px;background:#0d101ae6;font:800 13px system-ui,sans-serif;color:#fff;border:1px solid var(--c);white-space:nowrap;pointer-events:none}
 body.betting #bpk{display:flex}body.betting #bq{display:flex;flex-direction:column;font-size:11px}#bq .bi{width:18px;height:18px}
-body.betting #ee,body.betting #rs,body.betting #cm,body.betting #zt,body.betting #res .rc>*:has(#re){display:none!important}
+body.betting #ee,body.betting #rs,body.betting #zt,body.betting #res .rc>*:has(#re){display:none!important}
 .betr .ghost{background:#ffffff14!important;color:#fff!important}
+#md{position:absolute;left:10px;bottom:10px;z-index:8;display:flex;align-items:center;gap:8px;pointer-events:none}
+#md button{pointer-events:auto;height:42px;border-radius:8px;border:1px solid #ffffff22;background:#141826ee;color:#eef1f8;display:flex;align-items:center;justify-content:center;gap:6px;font:700 13px system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#mdt{width:42px;font-size:20px!important}#mdt .bi{transition:transform .3s}#md.open #mdt .bi{transform:rotate(135deg)}
+#mdl{display:flex;gap:6px}#mdl button{padding:0 12px;opacity:0;visibility:hidden;transform:translateX(-14px);transition:opacity .22s,transform .22s,visibility .22s}#md.open #mdl button{opacity:1;visibility:visible;transform:none}#md.open #mdl button:nth-child(2){transition-delay:.05s}#md.open #mdl button:nth-child(3){transition-delay:.1s}
+#betb{color:#ffd36b!important;border-color:#ffd36b66!important}#mdl .soon{opacity:0;color:#6f7690}#md.open #mdl .soon{opacity:.7}
+/* 결과 창: 안쪽 상자를 없애고 버튼을 넉넉하게 */
+#res .rc .betr{background:none;padding:0;margin-top:18px;gap:6px;border-radius:0}
+#res .rc .betr>b{font-size:16px}#res .rc .betr>span{font-size:13px}
+#res .rc .betr>button{width:100%;height:52px;margin-top:16px;padding:0!important;border-radius:8px;font-size:16px}
+#res .rc .betr .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+#res .rc .betr .row button{height:46px;padding:0!important;border-radius:8px;font-size:14px;font-weight:700}
+#res .rc .betr .row button:last-child{grid-column:1/-1;height:40px;background:none!important;color:#8b92a5!important}
 @keyframes betin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 16 -6"/></filter><filter id="lglow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>
 <div id="app">
 <div id="hud">
-<div id="hed" class="hrow"><button id="betb" type="button"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span>승부 예측</span></button><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="ttl">TFT<small id="sub"></small></div><div class="sp"></div><button class="ib" id="und"></button><button class="ib" id="red"></button><div class="rg"><button class="ib big" id="rnd" aria-label="랜덤 배치"></button><button class="ib sm" id="rst" aria-label="랜덤 배치 설정"></button></div><button class="ib" id="clr"></button></div>
+<div id="hed" class="hrow"><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="ttl">TFT<small id="sub"></small></div><div class="sp"></div><button class="ib" id="und"></button><button class="ib" id="red"></button><div class="rg"><button class="ib big" id="rnd" aria-label="랜덤 배치"></button><button class="ib sm" id="rst" aria-label="랜덤 배치 설정"></button></div><button class="ib" id="clr"></button></div>
 <div id="hbt" class="hrow" style="display:none"><div class="logo"><i style="background:#e5484d"></i><i style="background:#3e8ef7"></i><i style="background:#f5a524"></i><i style="background:#30a46c"></i></div><div class="pills" id="pills"></div><div class="tmr" id="tm">0:00</div></div>
 </div>
 <div id="fw"><svg id="field" viewBox="0 0 360 400">
@@ -1171,7 +1186,7 @@ body.betting #ee,body.betting #rs,body.betting #cm,body.betting #zt,body.betting
 <path d="M4 320H556" stroke="#fff" stroke-opacity=".06"/><circle cx="280" cy="320" r="74" fill="none" stroke="#fff" stroke-opacity=".06"/><circle cx="280" cy="320" r="4" fill="#fff" fill-opacity=".08"/><path d="M280 292l28 28-28 28-28-28z" fill="none" stroke="#fff" stroke-opacity=".05"/><rect x="11" y="11" width="538" height="618" rx="13" fill="none" stroke="#fff" stroke-opacity=".05"/>
 <circle cx="110" cy="160" r="34" fill="none" stroke="#fff" stroke-opacity=".04"/><circle cx="450" cy="160" r="34" fill="none" stroke="#fff" stroke-opacity=".04"/><circle cx="110" cy="480" r="34" fill="none" stroke="#fff" stroke-opacity=".04"/><circle cx="450" cy="480" r="34" fill="none" stroke="#fff" stroke-opacity=".04"/>
 <g stroke="#4a5570" stroke-width="1.5" fill="none"><path d="M16 40V16H40M520 16H544V40M544 600V624H520M40 624H16V600"/></g>
-<g id="amb"></g><g id="gd"></g><g id="lvg" filter="url(#lglow)" opacity=".3" style="mix-blend-mode:screen"></g><g id="lvw" opacity=".72"><g id="lv1" filter="url(#goo)"></g><g id="lv2" filter="url(#goo)"></g><g id="lv3" filter="url(#goo)"></g><g id="lv4" filter="url(#goo)"></g></g><g id="mn"></g><g id="ul"></g><g id="fx"></g><g id="hl"></g><g id="tx"></g><g id="cur" opacity="0" pointer-events="none"></g><rect id="flash" width="560" height="640" fill="#fff" opacity="0" pointer-events="none"/></g></g></svg><div id="armbar"></div><div id="tools" class="dock"></div><div id="zt" class="dock"></div><div id="res"></div><div id="sx"><div class="sx-h"><b>전투 통계</b><span id="sxt"></span><button id="sxc" aria-label="닫기">✕</button></div><div id="sxs"></div><div class="sx-tabs" id="sxm"></div><div class="sx-flt" id="sxf"></div><div class="sx-list" id="sxl"></div></div><div id="toast"></div></div>
+<g id="amb"></g><g id="gd"></g><g id="lvg" filter="url(#lglow)" opacity=".3" style="mix-blend-mode:screen"></g><g id="lvw" opacity=".72"><g id="lv1" filter="url(#goo)"></g><g id="lv2" filter="url(#goo)"></g><g id="lv3" filter="url(#goo)"></g><g id="lv4" filter="url(#goo)"></g></g><g id="mn"></g><g id="ul"></g><g id="fx"></g><g id="hl"></g><g id="tx"></g><g id="cur" opacity="0" pointer-events="none"></g><rect id="flash" width="560" height="640" fill="#fff" opacity="0" pointer-events="none"/></g></g></svg><div id="armbar"></div><div id="md"><button type="button" id="mdt" aria-label="게임 모드" aria-expanded="false"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="mdl"><button id="betb" type="button"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span>승부 예측</span></button></div></div><div id="tools" class="dock"></div><div id="zt" class="dock"></div><div id="res"></div><div id="sx"><div class="sx-h"><b>전투 통계</b><span id="sxt"></span><button id="sxc" aria-label="닫기">✕</button></div><div id="sxs"></div><div class="sx-tabs" id="sxm"></div><div class="sx-flt" id="sxf"></div><div class="sx-list" id="sxl"></div></div><div id="toast"></div></div>
 <div class="sheet" id="ep"><div class="tbar" id="tms"></div><button class="grab" id="grab" aria-label="접기"></button>
 <div class="r1"><div class="tabs"><button class="tab on" data-k="tab" data-v="u">유닛</button><button class="tab" data-k="tab" data-v="b">버프</button></div><button class="go" id="go"></button></div>
 <div class="hint" id="hint"></div>
@@ -2813,6 +2828,11 @@ function needleStep(p, dt) {
 function spotOf(team) {
   return units.find((o) => !o.dead && o.spotBy === team && o.spot > clk && !(o.cloak > 0));
 }
+// 표적이 있으면 날아가는 좌표를 w(0~1)만큼 표적 쪽으로 휘게 함
+function lure(team, x, y, w) {
+  const m = spotOf(team);
+  return m ? [x + (m.x - x) * w, y + (m.y - y) * w] : [x, y];
+}
 function shoot(u, t, dmg, big, straight) {
   const e = ce("g", {}), pc = big ? "#fff" : TC[u.team], pw = big ? 3.5 : 2.4;
   e.a = ce("line", { stroke: pc, "stroke-width": pw * 2.2, "stroke-linecap": "round", opacity: 0.28 });
@@ -3175,13 +3195,15 @@ function zrm(z) {
   if (z.gl) z.gl.remove();
 }
 function toss(u, tx, ty, c, cb) {
+  const mk = spotOf(u.team);
+  if (mk) { tx = mk.x; ty = mk.y; }
   const m = mzp(u), sx = m[0], sy = m[1], e = ce("polygon", { points: "0,-5 3.5,0 0,5 -3.5,0", fill: c, stroke: "#fff", "stroke-width": 1 });
   fx(e, 0.4, (k) => {
     const x = sx + (tx - sx) * k, y = sy + (ty - sy) * k - Math.sin(k * Math.PI) * 40;
     e.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(k * 540).toFixed(0)}) scale(1.4)`);
     if (Math.random() < 0.6) pt1(x, y, 0, 0, c, 0.3, 1.4);
   });
-  later(0.4, cb);
+  later(0.4, () => cb(tx, ty));
 }
 function zone(x, y, team, r, dur, c, fn, q, kd, op) {
   let src = null;
@@ -3302,13 +3324,13 @@ function graveRise(u) {
 // 대상 주위를 도는 음표
 function songNotes(a, col, n, R, D, sc) {
   const g = ce("g", {});
-  g.innerHTML = `<circle r="${R}" fill="${col}" fill-opacity=".1" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 5"/>` + `<g><path d="M2 3V-9Q8 -8 8 -2" fill="none" stroke="#111" stroke-width="3.6"/><path d="M2 3V-9Q8 -8 8 -2" fill="none" stroke="${col}" stroke-width="2"/><ellipse cx="-1" cy="4" rx="4" ry="3" fill="${col}" stroke="#111"/></g>`.repeat(n);
+  g.innerHTML = `<g><path d="M2.500 3V-8Q7 -7 7 -2.500" fill="none" stroke="${col}" stroke-width="1.600" stroke-linecap="round"/><ellipse cx="0" cy="3.500" rx="3" ry="2.300" fill="${col}"/></g>`.repeat(n);
   fx(g, D, (k) => {
-    const t = k * D, [, ...N] = g.children;
+    const t = k * D, N = [...g.children];
     g.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`);
     g.setAttribute("opacity", a.dead ? 0 : Math.min(1, (D - t) / 0.4).toFixed(2));
     N.forEach((e, i) => {
-      const th = t * 3 + i * 6.283 / n;
+      const th = t * 2.4 + i * 6.283 / n;
       e.setAttribute("transform", `translate(${(Math.cos(th) * R).toFixed(1)} ${(Math.sin(th) * R * 0.6 - 4).toFixed(1)}) scale(${sc})`);
     });
   });
@@ -3847,6 +3869,8 @@ function shock(u) {
   u.guard = 2.5;
 }
 function lob(u, tx, ty, ox, oy) {
+  const mk = spotOf(u.team);
+  if (mk) { tx = mk.x; ty = mk.y; }
   const x0 = ox === void 0 ? u.x : ox, y0 = oy === void 0 ? u.y : oy, dur = 0.8, c = TC[u.team], e = ce("circle", { cx: tx, cy: ty, r: 34, fill: c, "fill-opacity": 0.07, stroke: c, "stroke-width": 1.5, "stroke-dasharray": "4 4" });
   fx(e, dur, (k) => e.setAttribute("opacity", (0.45 + 0.55 * Math.abs(Math.sin(k * 12))).toFixed(2)));
   const s = ce("circle", { r: 4, fill: "#fff", stroke: c, "stroke-width": 1.5 });
@@ -4805,7 +4829,7 @@ const SK = {
     return pre(u, 0.25, () => {
       if (tt.dead) return;
       const tx = tt.x + tt.vx * 0.3, ty = tt.y + tt.vy * 0.3;
-      toss(u, tx, ty, "#8fdcff", () => zone(tx, ty, u, 46, 3.8, "#8fdcff", (o, z) => {
+      toss(u, tx, ty, "#8fdcff", (tx, ty) => zone(tx, ty, u, 46, 3.8, "#8fdcff", (o, z) => {
         if (o.team !== z.team) {
           dmgT(o, 2, "#bfe9ff", z.src);
           o.slow = Math.max(o.slow, 0.8);
@@ -4828,10 +4852,11 @@ const SK = {
       const q = Math.hypot(o.x - u.x, o.y - u.y);
       return q > 30 && q < 150 && !(o.chm > 0) && !(o.stun > 0);
     }), (o) => o.dmg * 3 + (o.d.range >= 70 ? 10 : 0) + (o.pre ? 30 : 0) + (o.tgt && o.tgt !== u && !o.tgt.dead && o.tgt.team == u.team && o.tgt.hp < o.tgt.max * 0.5 ? 25 : 0) + c.als.filter((a) => Math.hypot(a.x - u.x, a.y - u.y) < 120).length * 6 + (o === t ? 6 : 0));
-    const tt = r.o;
+    let tt = r.o;
     if (!tt || c.foes.length > 1 && r.v < 15 && idleT(u) < 2.5) return;
     u.skr = null;
     return pre(u, 0.25, () => {
+      tt = spotOf(u.team) || tt;
       if (tt.dead) return;
       const sx = u.x, sy = u.y - u.r, e = ce("path", { d: HEART, fill: "#ff8fc0" });
       u.sq = -0.3;
@@ -4865,7 +4890,7 @@ const SK = {
     return pre(u, 0.25, () => {
       if (tt.dead) return;
       const tx = tt.x + tt.vx * 0.3, ty = tt.y + tt.vy * 0.3;
-      toss(u, tx, ty, "#d9a6ff", () => {
+      toss(u, tx, ty, "#d9a6ff", (tx, ty) => {
         wave(tx, ty, 50, "#c792ff", 2.5);
         flashAt(tx, ty, 44, "#c792ff", 0.3);
         for (let i = 0; i < 12; i++) {
@@ -4949,7 +4974,7 @@ const SK = {
     const tt = r.o.o;
     return pre(u, 0.25, () => {
       const tx = r.o.x, ty = r.o.y;
-      toss(u, tx, ty, "#6ec8ff", () => {
+      toss(u, tx, ty, "#6ec8ff", (tx, ty) => {
         wave(tx, ty, 48, "#6ec8ff", 2.5);
         flashAt(tx, ty, 40, "#6ec8ff", 0.3);
         for (let i = 0; i < 12; i++) {
@@ -5018,7 +5043,7 @@ const SK = {
     return pre(u, 0.25, () => {
       if (tt.dead) return;
       const tx = tt.x + tt.vx * 0.25, ty = tt.y + tt.vy * 0.25;
-      toss(u, tx, ty, "#3b2a1d", () => {
+      toss(u, tx, ty, "#3b2a1d", (tx, ty) => {
         if (ZN.length < 110) zone(tx, ty, u, 46, 8, "#3b2a1d", (o, z) => {
           if (o.team !== z.team) {
             o.slow = Math.max(o.slow || 0, 1.2);
@@ -5132,7 +5157,7 @@ const SK = {
     return pre(u, 0.25, () => {
       if (tt.dead) return;
       const tx = tt.x + tt.vx * 0.2, ty = tt.y + tt.vy * 0.2;
-      toss(u, tx, ty, "#cfd6e4", () => {
+      toss(u, tx, ty, "#cfd6e4", (tx, ty) => {
         wave(tx, ty, 42, "#cfd6e4", 2.2);
         for (const o of near(tx, ty, u.team, 42)) {
           const caught = o.pld > clk || o.stun > 0 || o.air > 0 || o.root > 0;
@@ -5838,7 +5863,7 @@ const SK = {
           u.x = tt.x + Math.cos(th) * 24;
           u.y = tt.y + Math.sin(th) * 24;
           beam(u.x, u.y, tt.x - (u.x - tt.x) * 0.9, tt.y - (u.y - tt.y) * 0.9, "#fff", 1.6, 0.18);
-          hit(u, tt, 2, { nr: 1 });
+          hit(u, tt, 1.5, { nr: 1 });
           burst(tt.x, tt.y, "#fff", 5, 110, 0.25, 1.8);
         });
         // 마무리 내려찍기
@@ -5849,9 +5874,9 @@ const SK = {
           wave(tt.x, tt.y, 42, "#fff", 3);
           flashAt(tt.x, tt.y, 44, "#fff", 0.25);
           sparks(tt.x, tt.y, 0, "#ffd166", 10, 26, 6.28);
-          if (!tt.dead) hit(u, tt, 4, { nr: 1 });
+          if (!tt.dead) hit(u, tt, 3, { nr: 1 });
           for (const o of enemiesNear({ x: tt.x, y: tt.y, team: u.team, r: 0 }, 38)) if (o !== tt) {
-            hit(u, o, 2.5, { nr: 1 });
+            hit(u, o, 2, { nr: 1 });
             push(o, tt, 140);
           }
         });
@@ -6326,8 +6351,8 @@ const SK = {
     const k = (u.elem = ((u.elem ?? -1) + 1) % 3), col = ["#ff8a3d", "#8fe35a", "#9fe4ff"][k];
     return pre(u, 0.15, () => {
       if (u.dead || tg.dead) return;
-      const x0 = u.x, y0 = u.y - u.r, dx = tg.x - x0, dy = tg.y - y0, L = Math.hypot(dx, dy) || 1, ex = dx / L, ey = dy / L;
-      const SPD = 620, FLY = Math.min(280, L + 60) / SPD, deg = Math.atan2(dy, dx) * 57.3;
+      const x0 = u.x, y0 = u.y - u.r, aim = spotOf(u.team) || tg, dx = aim.x - x0, dy = aim.y - y0, L = Math.hypot(dx, dy) || 1, ex = dx / L, ey = dy / L;
+      const SPD = 620, FLY = Math.min(aim === tg ? 280 : 900, L + 60) / SPD, deg = Math.atan2(dy, dx) * 57.3;
       const orb = ce("g", { "pointer-events": "none" });
       // 둥근 구체: 번지는 후광 → 속성 색 → 흰 심
       for (const [r, fill, o] of [[11, col, 0.22], [7, col, 0.6], [4.5, col, 1], [2.2, "#fff", 0.95]]) orb.appendChild(ce("circle", { r, fill, "fill-opacity": o }));
@@ -6540,10 +6565,12 @@ const SK = {
     const tt = r.o;
     if (!tt) return;
     u.skr = null;
-    const cx = tt.x + (tt.vx || 0) * 0.4, cy = tt.y + (tt.vy || 0) * 0.4;
+    let cx = tt.x + (tt.vx || 0) * 0.4, cy = tt.y + (tt.vy || 0) * 0.4;
     return pre(u, 0.4, () => {
       if (u.dead) return;
       u.bounce = 0.3;
+      const mk = spotOf(u.team);
+      if (mk) { cx = mk.x; cy = mk.y; }
       const sx = u.x, sy = u.y - 8, COL = ["#ff5d73", "#ffd166", "#7be0a0", "#6cc6ff", "#c58bff"], tot = new Map();
       const rk = ce("circle", { r: 2.4, fill: "#fff" });
       fx(rk, 0.55, (k) => {
@@ -6565,7 +6592,8 @@ const SK = {
         const ls = [...g.querySelectorAll("line")], hd = [...g.querySelectorAll("circle")], th = Array.from({ length: n }, (_, i) => rot + i * 6.283 / n);
         const pos = (i, tau) => {
           const rr = Math.min(range, spd * tau), a = th[i] + omega * tau;
-          return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, rr];
+          const [x, y] = lure(u.team, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, Math.min(1, Math.max(0, tau / life - 0.2) / 0.6) ** 2);
+          return [x, y, rr];
         };
         fx(g, life, (k) => {
           const tau = k * life, op = Math.max(0, 1 - Math.pow(k, 2.2)).toFixed(2);
@@ -6803,13 +6831,9 @@ const SK = {
     const song = best == heal ? "heal" : best == power ? "power" : "haste", col = song == "heal" ? "#58d68d" : song == "power" ? "#ff9a4d" : "#8fdcff";
     return pre(u, 0.2, () => {
       if (u.dead) return;
-      wave(u.x, u.y, 170, col, 5);
-      later(0.14, () => wave(u.x, u.y, 130, col, 3.5));
-      later(0.28, () => wave(u.x, u.y, 90, "#fff", 2.5));
-      flashAt(u.x, u.y, 90, col, 0.4);
-      shake = Math.max(shake, 1.5);
+      wave(u.x, u.y, 80, col, 2);
       u.bounce = 0.5;
-      songNotes(u, col, 6, 34, 1.4, 1.5);
+      songNotes(u, col, 3, 20, 1.2, 0.9);
       for (const a of al) {
         if (a.dead) continue;
         if (song == "heal") {
@@ -6822,8 +6846,8 @@ const SK = {
           a.th = Math.max(a.th, 5);
           a.thm = 1.7;
         }
-        if (a !== u) beam(u.x, u.y, a.x, a.y, col, 2.2, 0.35);
-        songNotes(a, col, 3, a.r + 9, song == "heal" ? 1.2 : song == "power" ? 6 : 5, 1);
+        if (a !== u) beam(u.x, u.y, a.x, a.y, col, 1, 0.25);
+        songNotes(a, col, 1, a.r + 6, song == "heal" ? 1 : song == "power" ? 6 : 5, 0.75);
       }
     }, 1);
   },
@@ -6933,7 +6957,7 @@ const SK = {
     return pre(u, 0.25, () => {
       if (tt.dead) return;
       const tx = tt.x + tt.vx * 0.3, ty = tt.y + tt.vy * 0.3;
-      toss(u, tx, ty, "#9ccc65", () => zone(tx, ty, u, 54, 5, "#8bc34a", (o, z) => {
+      toss(u, tx, ty, "#9ccc65", (tx, ty) => zone(tx, ty, u, 54, 5, "#8bc34a", (o, z) => {
         if (o.team !== z.team) {
           dmgT(o, 1.2, "#b6e36b", z.src);
           if (!(o.pois > 0)) o.px = 1;
@@ -7005,22 +7029,24 @@ const SK = {
     return pre(u, 0.35, () => {
       if (u.dead) return;
       const col = TC[u.team], FLY = 0.22, STUCK = 2;
-      wave(u.x, u.y, u.r + 26, col, 3);
-      burst(u.x, u.y, "#fff6d8", 16, 220, 0.35, 2.6);
+      wave(u.x, u.y, u.r + 10, col, 1.5);
+      burst(u.x, u.y, "#fff6d8", 5, 110, 0.25, 1.6);
       near3().forEach((o) => {
         const A = [-0.7, 0, 0.7].map((d) => Math.atan2(u.y - o.y, u.x - o.x) + d);
-        const g = ce("g", {}), q = ce("path", { fill: "#fff6d8", stroke: col, "stroke-width": 2, "stroke-linejoin": "round" }), th = ce("path", { fill: "none", stroke: col, "stroke-width": 2.4, "stroke-linecap": "round" });
+        const g = ce("g", {}), q = ce("path", { fill: "#fff6d8", stroke: col, "stroke-width": 1.2, "stroke-linejoin": "round" }), th = ce("path", { fill: "none", stroke: col, "stroke-width": 1.2, "stroke-linecap": "round" });
         g.appendChild(th);
         g.appendChild(q);
-        let ex = o.x, ey = o.y;
+        let ex = o.x, ey = o.y, cut = false;
+        const gone = () => cut || (cut = u.dead || o.dead || o.hp <= 0 || u.hp <= 0);
         fx(g, FLY + STUCK + 0.25, (k) => {
           const tm = k * (FLY + STUCK + 0.25), f = Math.min(1, tm / FLY), back = Math.max(0, (tm - FLY - STUCK) / 0.25);
-          if (!o.dead) ex = o.x, ey = o.y;
+          if (gone()) { g.setAttribute("opacity", 0); return; }
+          ex = o.x, ey = o.y;
           let d = "", t = "";
           for (const a of A) {
             const sx = ex + Math.cos(a) * o.r * 0.6, sy = ey + Math.sin(a) * o.r * 0.6;
             const x = u.x + (sx - u.x) * f * (1 - back), y = u.y + (sy - u.y) * f * (1 - back);
-            const cx = Math.cos(a), cy = Math.sin(a), L2 = 22, w = 4.5;
+            const cx = Math.cos(a), cy = Math.sin(a), L2 = 12, w = 2.4;
             d += `M${(x - cx * 4).toFixed(1)} ${(y - cy * 4).toFixed(1)}L${(x + cx * L2 * 0.35 - cy * w).toFixed(1)} ${(y + cy * L2 * 0.35 + cx * w).toFixed(1)}L${(x + cx * L2).toFixed(1)} ${(y + cy * L2).toFixed(1)}L${(x + cx * L2 * 0.35 + cy * w).toFixed(1)} ${(y + cy * L2 * 0.35 - cx * w).toFixed(1)}Z`;
             if (tm > FLY + STUCK - 0.35) t += `M${u.x.toFixed(1)} ${u.y.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`;
           }
@@ -7028,13 +7054,12 @@ const SK = {
           th.setAttribute("d", t || "M0 0");
         });
         later(FLY, () => {
-          if (o.dead) return;
+          if (gone()) return;
           hit(u, o, 6, { nr: 1 });
-          flashAt(o.x, o.y, o.r + 14, col, 0.25);
-          sparks(o.x, o.y, 0, "#fff6d8", 10, 24, 6.28);
+          sparks(o.x, o.y, 0, "#fff6d8", 4, 12, 6.28);
           let px = o.x, py = o.y, pt = clk, bled = 0, run = 0;
           for (let i = 1; i <= 28; i++) later(i * 0.07, () => {
-            if (o.dead) return;
+            if (gone()) return;
                         const L = Math.hypot(o.x - px, o.y - py);
             // 빠를수록 같은 거리에도 더 아프다: 걷기(초속 90 이하) 0.042/px → 돌진(250 이상) 0.15/px
             const v = L / Math.max(0.001, clk - pt);
@@ -7047,25 +7072,21 @@ const SK = {
               run -= 1;
               bled++;
               later(n++ * 0.04, () => {
-                if (o.dead) return;
+                if (gone()) return;
                 const d = hit(u, o, 1, { dot: 1, nr: 1 });
               if (d > 0) dn(o, Math.max(1, Math.round(d)), "#fff", false, d, u);
-              sparks(o.x, o.y, 0, "#e5484d", 3, 12, 6.28);
+              sparks(o.x, o.y, 0, "#e5484d", 2, 8, 6.28);
               pt1(o.x, o.y, (Math.random() - 0.5) * 140, -60 - Math.random() * 80, "#fff6d8", 0.35, 2.4, 260);
               o.sq = 0.15;
-                shake = Math.max(shake, 1);
               });
             }
           });
           later(STUCK, () => {
-            if (o.dead || u.dead) return;
+            if (gone()) return;
             hit(u, o, 5, { nr: 1 });
             push(o, { x: 2 * o.x - u.x, y: 2 * o.y - u.y }, 260);
-            beam(o.x, o.y, u.x, u.y, col, 4, 0.3);
-            wave(o.x, o.y, o.r + 22, col, 3);
-            flashAt(o.x, o.y, o.r + 18, "#fff6d8", 0.3);
-            burst(o.x, o.y, "#e5484d", 12, 170, 0.45, 2.6);
-            shake = Math.max(shake, 2.5);
+            beam(o.x, o.y, u.x, u.y, col, 1.5, 0.2);
+            burst(o.x, o.y, "#e5484d", 6, 110, 0.35, 2);
           });
         });
       });
@@ -7457,9 +7478,9 @@ function step(dt) {
     const d = u.d, ty = u.type, g = d.g || {};
     u.cd -= dt;
     if (ty === "sparky") {
-      // 충전: 처음에는 빈 상태로 시작하고, 기절하거나 뜨면 다시 처음부터
-      if (!u.charged || u.stun > 0 || u.air > 0) { u.charged = 1; u.cd = d.acd; }
-      else if (u.hp < u.lhp) u.cd = Math.min(d.acd, Math.max(0, u.cd) + d.acd * (u.lhp - u.hp) / 160);
+      // 충전: 처음에는 빈 상태로 시작하고, 기절·공중·매혹·공포·혼란이면 다시 처음부터
+      if (!u.charged || u.stun > 0 || u.air > 0 || u.chm > 0 || u.fear > 0 || u.cfs > 0) { u.charged = 1; u.cd = d.acd; }
+      else if (u.hp < u.lhp) u.cd = Math.min(d.acd, Math.max(0, u.cd) + d.acd * (u.lhp - u.hp) * 1.08 / 160);
       u.lhp = u.hp;
       const p = Math.max(0, Math.min(1, 1 - u.cd / d.acd));
       if (Math.random() < p * 0.7) {
@@ -8169,7 +8190,7 @@ function step(dt) {
   }
   for (const b of BM) {
     b.t += dt;
-    const k = b.t / b.dur, s = Math.sin(Math.PI * Math.min(1, k)), src = b.src, x = (src.dead ? b.ox : src.x) + b.dx * b.L * s, y = (src.dead ? b.oy : src.y) + b.dy * b.L * s;
+    const k = b.t / b.dur, s = Math.sin(Math.PI * Math.min(1, k)), src = b.src, bx = (src.dead ? b.ox : src.x) + b.dx * b.L * s, y0 = (src.dead ? b.oy : src.y) + b.dy * b.L * s, [x, y] = lure(src.team, bx, y0, s);
     b.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(b.t * 900).toFixed(0)})`);
     if (k > 0.5 && !b.half) {
       b.half = 1;
@@ -9275,6 +9296,7 @@ const hideRes = () => {
 
 // ======== 전투 시작 / 편집 모드 전환 ========
 function begin() {
+  $("#md").style.display = "none";
   if (!betGo) { betForfeit(); document.body.classList.remove("betting"); } // 예측 전투를 중간에 그만두면 틀린 것으로 처리
   betGo = false;
   cursor(0, false);
@@ -9321,8 +9343,9 @@ function begin() {
   counts();
 }
 function edit() {
+  $("#md").style.display = "";
   betForfeit();
-  document.body.classList.remove("betting");
+  document.body.classList.remove("betting", "picking");
   clear();
   units = snap.map(mk);
   mode = "edit";
@@ -9343,13 +9366,13 @@ function edit() {
 }
 // ======== 승부 예측 ========
 var bet = null, betGo = false, betTeams = null, betKeep = null; // 시작 시 edit()가 먼저 불려서 var 사용
-const BPT = 100, bank = { score: 0, win: 0, lose: 0, streak: 0, best: 0 };
+const BPTS = { 3: 80, 4: 100, 5: 120 }, bank = { score: 0, win: 0, lose: 0, streak: 0, best: 0 };
 try { Object.assign(bank, JSON.parse(localStorage.getItem("tftPick") || "{}")); } catch (e) {}
 const betSave = () => { try { localStorage.setItem("tftPick", JSON.stringify(bank)); } catch (e) {} };
 // 적중·실패 반영. 점수는 0 아래로 내려가지 않음
-function betScore(win) {
+function betScore(win, pt) {
   const before = bank.score;
-  bank.score = Math.max(0, before + (win ? BPT : -BPT));
+  bank.score = Math.max(0, before + (win ? pt : -pt));
   bank[win ? "win" : "lose"]++;
   bank.streak = win ? bank.streak + 1 : 0;
   bank.best = Math.max(bank.best, bank.streak);
@@ -9358,8 +9381,9 @@ function betScore(win) {
 }
 function betForfeit() {
   if (!bet) return;
+  const { pt } = bet;
   bet = null;
-  betScore(false);
+  betScore(false, pt);
   toast("예측 포기 · 틀린 것으로 처리했어요");
 }
 const betBox = document.createElement("div");
@@ -9368,10 +9392,11 @@ document.body.appendChild(betBox);
 let betPos = null, betSel = null;
 function betRoll() {
   const pool = shuf(Object.keys(D).filter((k) => k != "mini" && k != "sentry"));
-  betTeams = [pool.slice(0, 5), pool.slice(5, 10)];
+  const size = 3 + Math.floor(Math.random() * 3); // 3대3 ~ 5대5
+  betTeams = [pool.slice(0, size), pool.slice(size, size * 2)];
   betPos = [0, 1].map((t) => {
     const g = RSREG(2, t), out = [];
-    while (out.length < 5) {
+    while (out.length < size) {
       let p, n = 0;
       do p = [g[0] + Math.random() * (g[1] - g[0]), g[2] + Math.random() * (g[3] - g[2])];
       while (n++ < 40 && out.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 60));
@@ -9381,32 +9406,43 @@ function betRoll() {
   });
   betSel = null;
 }
+// 뽑은 대진을 실제 전장에 그대로 배치 (전투 직전 모습, 기본 모션 포함)
+function betPlace() {
+  clear();
+  units = [];
+  betTeams.forEach((list, t) => list.forEach((type, n) => units.push(mk({ x: betPos[t][n][0], y: betPos[t][n][1], team: t, type, buffs: [] }))));
+  refresh();
+  autoCam = false;
+  updCm();
+  setCam(W / 2, H / 2, FIT, true);
+}
+// 미리보기에서는 전장 윗변이 점수 줄 바로 아래에 오도록 카메라만 내림
+function betLift() {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const head = betBox.querySelector("header"), m = $cam.getScreenCTM();
+    if (!head || !m || !document.body.classList.contains("picking")) return;
+    const gap = m.f - head.getBoundingClientRect().bottom - 12;
+    if (gap > 1) setCam(W / 2, H / 2 + gap / m.d, FIT, true);
+  }));
+}
 function betRender() {
-  const sel = betSel && betTeams[betSel[0]][betSel[1]];
-  const dots = betTeams.map((list, t) => list.map((k, n) => {
-    const [x, y] = betPos[t][n], on = betSel && betSel[0] == t && betSel[1] == n;
-    return `<g data-u="${t},${n}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="34" fill="#fff" fill-opacity="${on ? 0.12 : 0}" stroke="#fff" stroke-opacity="${on ? 0.9 : 0}" stroke-width="2"/><g transform="scale(2)">${art(k, TC[t], 11)}</g></g>`;
-  }).join("")).join("");
-  const map = `<svg class="map" viewBox="0 0 ${W} ${H}"><path d="M0 ${H / 2}H${W}" stroke="#ffffff1c" stroke-width="2"/>${dots}</svg>`;
-  betBox.innerHTML = `<div class="bc"><header><button type="button" class="bx" data-x aria-label="닫기"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sc">점수 <b>${bank.score.toLocaleString()}</b></div><button type="button" class="bx" data-re aria-label="다른 대진"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></header><div class="mw">${map}</div><p class="info">${sel ? `<b>${D[sel].n}</b> ${D[sel].desc}` : "어느 팀이 이길까요?"}</p><div class="pk">${[0, 1].map((t) => `<button type="button" data-pick="${t}" style="--c:${TC[t]}">${TN[t]} 승리</button>`).join("")}</div></div>`;
+  const u = betSel;
+  betBox.innerHTML = `<header><div class="sc">점수 <b>${bank.score.toLocaleString()}</b></div></header><div class="mid"></div><footer><p class="binfo">${u ? `<b style="color:${TC[u.team]}">${D[u.type].n}</b> ${D[u.type].desc}` : `${betTeams[0].length} 대 ${betTeams[1].length} · 적중 +${BPTS[betTeams[0].length]} · 실패 -${BPTS[betTeams[0].length]}`}</p><div class="pk">${[0, 1].map((t) => `<button type="button" data-pick="${t}" style="--c:${TC[t]}">${TN[t]} 승리</button>`).join("")}</div><div class="tools2"><button type="button" data-x><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>닫기</span></button></div></footer>`;
 }
 function betOpen() {
   if (mode != "edit") edit();
+  if (!betKeep) betKeep = units.map((u) => ({ x: u.x, y: u.y, team: u.team, type: u.type, buffs: [...u.buffs], lv: u.lv }));
   if (!betTeams) betRoll();
+  betPlace();
+  document.body.classList.add("picking");
   betRender();
   betBox.style.display = "flex";
+  betLift();
 }
 function betPlay(pick) {
-  if (mode != "edit") edit();
-  if (!betKeep) betKeep = units.map((u) => ({ x: u.x, y: u.y, team: u.team, type: u.type, buffs: [...u.buffs], lv: u.lv }));
-  clear();
-  units = [];
-  betTeams.forEach((list, t) => {
-    list.forEach((type, n) => units.push(mk({ x: betPos[t][n][0], y: betPos[t][n][1], team: t, type, buffs: [] })));
-  });
-  refresh();
-  commit();
-  bet = { pick };
+  document.body.classList.remove("picking");
+  setCam(W / 2, H / 2, FIT, true);
+  bet = { pick, pt: BPTS[betTeams[0].length] };
   betTeams = null;
   betBox.style.display = "none";
   betGo = true;
@@ -9418,27 +9454,37 @@ function betPlay(pick) {
 }
 function betSettle(t) {
   if (!bet) return;
-  const win = t === bet.pick;
+  const win = t === bet.pick, { pt } = bet;
   bet = null;
-  const diff = t < 0 ? 0 : betScore(win);
+  const diff = t < 0 ? 0 : betScore(win, pt);
   const d = document.createElement("div");
   d.className = "betr " + (t < 0 ? "" : win ? "ok" : "no");
-  d.innerHTML = `<b>${t < 0 ? "무승부" : win ? "예측 적중!" : "예측 실패"}</b><strong>${diff > 0 ? "+" : ""}${diff}</strong><span>내 점수 ${bank.score.toLocaleString()}</span><button type="button"><span>다음 승부</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+  d.innerHTML = `<b>${t < 0 ? "무승부" : win ? "예측 적중!" : "예측 실패"}</b>${diff ? `<strong>${diff > 0 ? "+" : ""}${diff}</strong>` : ""}<span>내 점수 ${bank.score.toLocaleString()}</span><button type="button"><span>다음 승부</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
   d.querySelector("button").onclick = () => { edit(); betOpen(); };
-  const x = d.appendChild(document.createElement("button"));
-  x.type = "button";
-  x.className = "ghost";
-  x.textContent = "나가기";
-  x.onclick = betExit;
+  const row = d.appendChild(document.createElement("div"));
+  row.className = "row";
+  // 불러오기: 이번 전투의 시작 배치를 편집기에 남김
+  for (const [label, fn] of [["통계", showStats], ["전투 불러오기", () => { betKeep = null; edit(); commit(); toast("전투를 불러왔어요"); }], ["나가기", betExit]]) {
+    const x = row.appendChild(document.createElement("button"));
+    x.type = "button";
+    x.className = "ghost";
+    x.textContent = label;
+    x.onclick = fn;
+  }
   $("#bp").style.display = "none"; // 승부가 끝나면 정지·포기 바는 필요 없음
   $("#res .rc").appendChild(d);
 }
 betBox.addEventListener("click", (e) => {
-  const b = e.target.closest("button, [data-u]");
-  if (!b) return;
-  if (b.dataset.u) { betSel = b.dataset.u.split(",").map(Number); betRender(); }
-  else if (b.dataset.pick) betPlay(+b.dataset.pick);
-  else if ("re" in b.dataset) { betRoll(); betRender(); }
+  const b = e.target.closest("button");
+  if (!b) {
+    // 전장의 유닛을 누르면 설명 표시
+    if (!e.target.closest(".mid")) return;
+    const p = wp(vp(e)), near = units.map((u) => [u, Math.hypot(u.x - p.x, u.y - p.y)]).sort((a, c) => a[1] - c[1])[0];
+    betSel = near && near[1] < 40 ? near[0] : null;
+    betRender();
+    return;
+  }
+  if (b.dataset.pick) betPlay(+b.dataset.pick);
   else betExit();
 });
 const betTag = document.body.appendChild(document.createElement("div"));
@@ -9446,6 +9492,8 @@ betTag.id = "bpk";
 // 예측 모드를 나가면 원래 편집하던 배치를 되돌림
 function betExit() {
   betBox.style.display = "none";
+  setCam(W / 2, H / 2, FIT, true);
+  document.body.classList.remove("picking");
   if (mode != "edit") edit();
   if (!betKeep) return;
   clear();
@@ -9470,7 +9518,13 @@ function betQuit(press) {
   betArm = setTimeout(() => betQuit(false), 2500);
 }
 $("#bq").onclick = () => betQuit(true);
-$("#betb").onclick = betOpen;
+function modeMenu(open) {
+  $("#md").classList.toggle("open", open);
+  $("#mdt").setAttribute("aria-expanded", String(open));
+}
+$("#mdt").onclick = () => modeMenu(!$("#md").classList.contains("open"));
+$("#betb").onclick = () => { modeMenu(false); betOpen(); };
+
 $("#go").onclick = begin;
 $("#rs").onclick = begin;
 $("#ee").onclick = edit;
@@ -9610,7 +9664,7 @@ MOB.add("swallow");
 #boot>div:first-of-type{margin-top:3vh}
 </style><div><h1 aria-label="TFT"><svg viewBox="-4 -4 382 144"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#fff"/><stop offset=".36" stop-color="#c9d2e6"/><stop offset=".52" stop-color="#7d89a8"/><stop offset=".68" stop-color="#eef2fc"/><stop offset=".95" stop-color="#9aa5c0"/></linearGradient><linearGradient id="bs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="30"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="420 0" dur="2.2s" repeatCount="indefinite"/></linearGradient></defs><g transform="translate(30 0) skewX(-12)">${["#3b4358 translate(0 5)", "url(#bm)", "url(#bs)"].map((v) => { const [f, ...t] = v.split(" "); return `<path transform="${t.join(" ")}" fill="${f}" d="M0 0H112V40H79V132H33V40H0ZM122 0H220V38H168V52H210V88H168V132H122ZM228 0H340V40H307V132H261V40H228Z"/>`; }).join("")}</g></svg></h1></div>
 <div class="vs">${[a, b].map((k, i) => `<div class="sd" style="color:${TC[i]};text-align:${i ? "right" : "left"}"><div class="who"><div>${D[k].n}<small>${ROLE[k] || ""}</small></div></div><div class="bhp"><b></b><i style="background:${TC[i]}"></i></div></div>`).join("<span>VS</span>")}</div>
-<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.41</span>`;
+<div class="st"></div><div class="sub"><button type="button" class="again">↻ 새로고침</button><button type="button" class="load">이 전투 불러오기</button></div><p class="tip"><b></b><span></span></p><small>화면을 눌러 시작하기</small><span class="ver">v2.49</span>`;
   document.body.appendChild(el);
   // 유닛별 팁: 지금 싸우는 두 유닛부터 보여주고, 나머지는 섞어서 전부 돌린다
   const TIPS = {
